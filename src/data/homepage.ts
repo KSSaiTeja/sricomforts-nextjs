@@ -170,11 +170,11 @@ export const fullscreenFeatures = {
 } as const;
 
 export const quoteSection = {
-  text: "Sri\u00A0Comforts has always been proactive in maintaining our systems… their responsive service is the reason we trust them across every facility.",
-  author: "Facilities Director",
-  role: "Commercial Client",
-  company: "South India",
-  image: "/images/team/testimonial/quote-portrait.webp",
+  text: "Your tireless commitment to completions of work and adherence to high standard of quality and safety is highly appreciated. I feel honored to be associated with such a wonderful team.",
+  author: "T. V. Ganesh",
+  role: "MEP - Head, Hyderabad Metro Rail Project",
+  company: "Larsen & Toubro Construction",
+  image: "/images/team/executive/venkatesh-rao.webp",
 } as const;
 
 export const formSection = {
@@ -247,78 +247,138 @@ export const projectShowcase = {
       location: "Chennai",
       href: "/solutions/it-services",
       image: {
-        src: solutionFeatureImagePath("it-services", 0),
-        alt: "HVAC project for Tech Mahindra campus at Sholinganallur, Chennai",
+        src: "/images/projects/tech-mahindra-sholinganallur.webp",
+        alt: "Tech Mahindra campus at Sholinganallur, Chennai",
+      },
+    },
+    {
+      sector: "Mega Infrastructure",
+      title: "L&T Metro Rail — All 64 Stations",
+      location: "Hyderabad",
+      href: "/solutions/commercial",
+      image: {
+        src: "/images/projects/hyderabad-metro-stations.webp",
+        alt: "L&T Hyderabad Metro Rail stations across the transit network",
       },
     },
     {
       sector: "Healthcare",
-      title: "Apollo Hospitals — Jayanagar & Bannerghatta",
-      location: "Bengaluru",
+      title: "Apollo Hospitals — Jubilee Hills",
+      location: "Hyderabad",
       href: "/solutions/healthcare",
       image: {
-        src: solutionFeatureImagePath("healthcare", 1),
-        alt: "Healthcare HVAC delivery for Apollo Hospitals in Bengaluru",
+        src: "/images/projects/apollo-hospitals.webp",
+        alt: "Apollo Hospitals Health City flagship campus in Jubilee Hills, Hyderabad",
       },
     },
     {
-      sector: "Hospitality",
-      title: "Holiday Inn Express — Yeshwanthpur",
-      location: "Bengaluru",
-      href: "/solutions/hospitality-retail",
-      image: {
-        src: solutionFeatureImagePath("hospitality-retail", 0),
-        alt: "Guest comfort HVAC for Holiday Inn Express, Yeshwanthpur",
-      },
-    },
-    {
-      sector: "Government",
-      title: "Telangana Secretariat — chillers",
+      sector: "Government Landmark",
+      title: "Dr. B.R. Ambedkar Telangana Secretariat",
       location: "Hyderabad",
       href: "/solutions/commercial",
       image: {
-        src: solutionFeatureImagePath("commercial", 2),
-        alt: "Chiller systems for Telangana Secretariat, Hyderabad",
+        src: "/images/projects/telangana-secretariat.webp",
+        alt: "Dr. B.R. Ambedkar Telangana State Secretariat complex, Hyderabad",
       },
     },
     {
-      sector: "Chillers",
-      title: "TIMS Sanathnagar — MEIL",
-      location: "Hyderabad",
-      href: "/solutions/healthcare",
+      sector: "Retail Chain",
+      title: "Ratnadeep Supermarket — 140+ Stores",
+      location: "Across South India",
+      href: "/solutions/hospitality-retail",
       image: {
-        src: solutionFeatureImagePath("healthcare", 3),
-        alt: "TIMS Sanathnagar chiller project delivered with MEIL",
+        src: "/images/projects/ratnadeep-supermarket.webp",
+        alt: "Ratnadeep Supermarket retail chain stores across South India",
       },
     },
     {
-      sector: "Retail",
-      title: "Ideal Mall — Moula Ali",
+      sector: "Data Centers & IT",
+      title: "CtrlS Datacenters — Tier 4 Facility",
+      location: "Hyderabad",
+      href: "/solutions/it-services",
+      image: {
+        src: "/images/projects/ctrls-datacenter.webp",
+        alt: "CtrlS Tier 4 Datacenter facility in Hyderabad",
+      },
+    },
+    {
+      sector: "Hospitality & Dining",
+      title: "Café Niloufer — Hitec City",
       location: "Hyderabad",
       href: "/solutions/hospitality-retail",
       image: {
-        src: solutionFeatureImagePath("hospitality-retail", 2),
-        alt: "Retail cooling project at Ideal Mall, Moula Ali",
-      },
-    },
-    {
-      sector: "Builders",
-      title: "Appaswamy Real Estates — Azure & Clover",
-      location: "Chennai",
-      href: "/solutions/residential",
-      image: {
-        src: solutionFeatureImagePath("residential", 1),
-        alt: "Residential HVAC for Appaswamy developments in Chennai",
+        src: "/images/projects/cafe-niloufer-hitec-city.webp",
+        alt: "Café Niloufer premium lounge at Hitec City, Hyderabad",
       },
     },
     {
       sector: "IT & Software",
-      title: "Broadridge — chillers",
+      title: "Google — Campus & Offices",
       location: "Hyderabad",
       href: "/solutions/it-services",
       image: {
-        src: solutionFeatureImagePath("it-services", 2),
-        alt: "Chiller systems for Broadridge facilities in Hyderabad",
+        src: "/images/projects/google-office-hyderabad.webp",
+        alt: "Google campus and offices in Kondapur, Hyderabad",
+      },
+    },
+    {
+      sector: "Entertainment & Tourism",
+      title: "Ramoji Film City",
+      location: "Hyderabad",
+      href: "/solutions/hospitality-retail",
+      image: {
+        src: "/images/projects/ramoji-film-city.webp",
+        alt: "Ramoji Film City iconic landmark entrance in Hyderabad",
+      },
+    },
+    {
+      sector: "Judiciary & Government",
+      title: "High Court for the State of Telangana",
+      location: "Hyderabad",
+      href: "/solutions/commercial",
+      image: {
+        src: "/images/projects/telangana-high-court.webp",
+        alt: "Historic High Court for the State of Telangana building in Hyderabad",
+      },
+    },
+    {
+      sector: "Healthcare & Chillers",
+      title: "TIMS Sanathnagar — MEIL",
+      location: "Hyderabad",
+      href: "/solutions/healthcare",
+      image: {
+        src: "/images/projects/tims-sanathnagar.webp",
+        alt: "TIMS Sanathnagar hospital project delivered with MEIL, Hyderabad",
+      },
+    },
+    {
+      sector: "Hospitality & Luxury",
+      title: "The Golkonda Resort & Spa",
+      location: "Hyderabad",
+      href: "/solutions/hospitality-retail",
+      image: {
+        src: "/images/projects/golkonda-resorts.webp",
+        alt: "The Golkonda Resort & Spa luxury retreat in Gandipet, Hyderabad",
+      },
+    },
+    {
+      sector: "Luxury Residential",
+      title: "Appaswamy Real Estates — Azure & Clover",
+      location: "Chennai",
+      href: "/solutions/residential",
+      image: {
+        src: "/images/projects/appaswamy-real-estates.webp",
+        alt: "Appaswamy Real Estates luxury Azure residential development in Chennai",
+      },
+    },
+    {
+      sector: "Commercial Retail",
+      title: "Ideal Mall — Moula Ali",
+      location: "Hyderabad",
+      href: "/solutions/hospitality-retail",
+      image: {
+        src: "/images/projects/ideal-mall-moula-ali.webp",
+        alt: "Retail cooling project at Ideal Mall, Moula Ali",
       },
     },
     {
@@ -327,38 +387,18 @@ export const projectShowcase = {
       location: "Amaravati",
       href: "/solutions/commercial",
       image: {
-        src: solutionFeatureImagePath("commercial", 4),
+        src: "/images/projects/apcrda-amaravati.webp",
         alt: "Government HVAC project for APCRDA, Amaravati",
       },
     },
     {
-      sector: "Hospitality",
-      title: "Golkonda Resorts — chiller upgrade",
-      location: "Hyderabad",
-      href: "/solutions/hospitality-retail",
-      image: {
-        src: aboutWorkImage(0),
-        alt: "Chiller upgrade for Golkonda Resorts, Hyderabad",
-      },
-    },
-    {
-      sector: "Retail",
-      title: "Ratnadeep Supermarket — multi-site",
-      location: "Bengaluru",
-      href: "/solutions/hospitality-retail",
-      image: {
-        src: solutionFeatureImagePath("hospitality-retail", 4),
-        alt: "Multi-site HVAC for Ratnadeep Supermarket across Bengaluru",
-      },
-    },
-    {
-      sector: "Industrial",
-      title: "Pokarna — chillers",
+      sector: "Industrial & Manufacturing",
+      title: "Pokarna Engineered Stone",
       location: "Hyderabad",
       href: "/solutions/industrial-pharma",
       image: {
-        src: solutionFeatureImagePath("industrial-pharma", 2),
-        alt: "Industrial chiller project for Pokarna",
+        src: "/images/projects/pokarna-granite.webp",
+        alt: "Industrial chiller and HVAC systems for Pokarna in Hyderabad",
       },
     },
   ] satisfies ProjectShowcaseItem[],
@@ -404,14 +444,24 @@ export const footerSection = {
   ],
   networks: [
     {
-      label: "LinkedIn",
-      href: "https://in.linkedin.com/company/sricomforts",
-      icon: "/static/images/linkedin.svg",
+      label: "Facebook",
+      href: "https://www.facebook.com/sricomforts?fref=ts",
+      network: "facebook",
     },
     {
       label: "Twitter",
-      href: "https://www.x.com/sricomforts/",
-      icon: "/static/images/x.svg",
+      href: "https://twitter.com/Sricomforts",
+      network: "twitter",
+    },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/sricomfortsindia/",
+      network: "instagram",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/sricomforts/",
+      network: "linkedin",
     },
   ],
   copyright: "Copyright Sri\u00A0Comforts © 2026 All Rights Reserved ",

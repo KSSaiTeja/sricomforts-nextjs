@@ -141,7 +141,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  max-width: 18rem;
+  max-width: 100%;
 }
 
 .projects-carousel__title {
@@ -198,9 +198,9 @@
   }
 
   .projects-carousel__title {
-    font-size: 1.625rem !important;
-    letter-spacing: -0.028em !important;
-    max-width: 15.5rem;
+    font-size: 1.5rem !important;
+    letter-spacing: -0.025em !important;
+    max-width: 100%;
   }
 
   .projects-carousel__card:hover .projects-carousel__image,
