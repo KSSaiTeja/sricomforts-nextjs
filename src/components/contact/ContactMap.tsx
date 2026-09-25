@@ -1,4 +1,4 @@
-import { contactMap } from "@/data/contact";
+import { contactMap, contactOffices } from "@/data/contact";
 
 export function ContactMap() {
   return (
@@ -9,16 +9,16 @@ export function ContactMap() {
           <h2 id="contact-map-title" className="title-h3">
             {contactMap.title}
           </h2>
-          <p className="contact-map__address">{contactMap.address}</p>
-          <a
-            href={contactMap.mapsUrl}
-            className="contact-map__directions label-4"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {contactMap.directionsLabel}
-          </a>
         </header>
+
+        <ul className="contact-map__offices">
+          {contactOffices.map((office) => (
+            <li key={office.id} className="contact-map__office">
+              <h3 className="contact-map__office-title">{office.title}</h3>
+              <p className="contact-map__address">{office.address}</p>
+            </li>
+          ))}
+        </ul>
 
         <div className="contact-map__frame-wrap">
           <iframe

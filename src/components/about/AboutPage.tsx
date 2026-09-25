@@ -3,8 +3,7 @@
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutSectionIntro } from "@/components/about/AboutSectionIntro";
 import { AboutFeaturesGrid } from "@/components/about/AboutFeaturesGrid";
-import { AboutLeaders } from "@/components/about/AboutLeaders";
-import { AboutLogoGrid } from "@/components/about/AboutLogoGrid";
+import { TeamHierarchy } from "@/components/about/TeamHierarchy";
 import { AboutStoryValues } from "@/components/about/AboutStoryValues";
 import { StatsBento } from "@/components/home/StatsBento";
 import { AwardsAchievements } from "@/components/shared/AwardsAchievements";
@@ -12,18 +11,11 @@ import { TestimonialsSection } from "@/components/shared/TestimonialsSection";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import {
-  aboutAdvisors,
-  aboutAdvisoryIntro,
-  aboutBrandLogos,
-  aboutBrandPartners,
-  aboutExecutiveLeaders,
   aboutFeaturesGrid,
   aboutHero,
   aboutLeadersIntro,
-  aboutPartnersIntro,
   aboutSectionAnchors,
   aboutStoryValues,
-  aboutTeamCta,
 } from "@/data/about";
 import { useHashScroll } from "@/hooks/useHashScroll";
 import { useSvh } from "@/hooks/useSvh";
@@ -43,13 +35,7 @@ export function AboutPage() {
             <AboutStoryValues data={aboutStoryValues} />
             <StatsBento />
             <AboutSectionIntro data={aboutLeadersIntro} />
-            <AboutLeaders data={aboutExecutiveLeaders} />
-            <AboutSectionIntro data={aboutPartnersIntro} />
-            <AboutLeaders data={aboutBrandPartners} />
-            <AboutLogoGrid data={aboutBrandLogos} />
-            <AboutSectionIntro data={aboutAdvisoryIntro} />
-            <AboutLeaders data={aboutAdvisors} />
-            <AboutSectionIntro data={aboutTeamCta} />
+            <TeamHierarchy />
           </div>
           <TestimonialsSection />
           <AwardsAchievements id={aboutSectionAnchors.awards} />

@@ -28,17 +28,7 @@
   min-height: 0;
   height: auto;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 8% 30%,
-      var(--color-brand-accent-tint) 0%,
-      transparent 58%
-    ),
-    linear-gradient(
-      180deg,
-      var(--color-neutral-white) 0%,
-      var(--color-neutral-off-white) 100%
-    );
+  background: var(--color-neutral-white);
   padding: var(--section-band-pad-y) var(--spacing);
 }
 
@@ -57,23 +47,8 @@
   justify-content: center;
 }
 
-.yearsFrame {
-  position: relative;
-  width: min(100%, 18.5rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0.85rem;
-  background:
-    linear-gradient(var(--awards-ink), var(--awards-ink)) top left / 70% 1px no-repeat,
-    linear-gradient(var(--awards-ink), var(--awards-ink)) top left / 1px 70% no-repeat,
-    linear-gradient(var(--awards-ink), var(--awards-ink)) bottom right / 70% 1px no-repeat,
-    linear-gradient(var(--awards-ink), var(--awards-ink)) bottom right / 1px 70% no-repeat;
-}
-
 .yearsBadge {
-  width: 100%;
+  width: min(100%, 18.5rem);
   height: auto;
   display: block;
 }
@@ -167,26 +142,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.35 !important;
-}
-
-.signature {
-  margin-top: 0.65rem;
-  padding-top: 0.25rem;
-}
-
-.signatureName {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.015em;
-  color: var(--awards-ink);
-}
-
-.signatureMeta {
-  margin: 0.4rem 0 0;
-  color: var(--awards-muted);
-  letter-spacing: 0.1em;
 }
 
 /* ——— Awards ——— */
@@ -318,7 +273,7 @@
   flex-direction: column;
   gap: 1rem;
   height: 100%;
-  min-height: clamp(14rem, 34svh, 18rem);
+  min-height: 31rem;
   padding: 1.25rem 1.15rem;
   border-radius: 1rem;
   background: var(--color-neutral-white);
@@ -331,14 +286,115 @@
 
 .awardCardTop {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.awardCardTopLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .awardIndex {
   color: var(--color-eyebrow);
   letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.awardCategory {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgb(0 123 192 / 7%);
+  border: 1px solid rgb(0 123 192 / 14%);
+  color: var(--color-brand-primary);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.awardImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 13.5rem;
+  border-radius: 0.75rem;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid rgb(5 24 36 / 6%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.awardImage {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgb(5 24 36 / 12%));
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.awardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.15rem;
+}
+
+.awardPresenter {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-brand-primary);
+}
+
+.awardScope {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--awards-muted);
+  background: rgb(5 24 36 / 4%);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.awardCitationBox {
+  margin: 0.35rem 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: rgb(5 24 36 / 3%);
+  border-left: 2px solid var(--color-brand-primary);
+}
+
+.awardCitationLabel {
+  display: block;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-brand-primary);
+  margin-bottom: 0.15rem;
+}
+
+.awardCitationText {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--awards-ink);
+  line-height: 1.35;
 }
 
 .laurel {
@@ -400,6 +456,10 @@
     box-shadow: 0 18px 40px rgb(5 24 36 / 7%);
   }
 
+  .awardCard:hover .awardImage {
+    transform: scale(1.05);
+  }
+
   .awardCard:hover .laurelSvg {
     transform: translateY(-2px);
   }
@@ -407,12 +467,16 @@
 
 @media (min-width: 768px) {
   .awards {
-    --awards-card-width: calc(var(--svw, 1vw) * 42);
+    --awards-card-width: calc(var(--svw, 1vw) * 44);
   }
 
   .awardCard {
-    min-height: clamp(15rem, 32svh, 19rem);
+    min-height: 33rem;
     padding: 1.5rem 1.4rem;
+  }
+
+  .awardImageWrapper {
+    height: 14.5rem;
   }
 
   .awardTitle {
@@ -443,22 +507,21 @@
   .stats {
     max-width: 36rem;
   }
-
-  .signature {
-    align-self: flex-end;
-    text-align: right;
-    margin-left: auto;
-  }
 }
 
 @media (min-width: 1024px) {
   .awards {
-    --awards-card-width: calc(var(--svw, 1vw) * 30);
-    --awards-gap: 0.75rem;
+    --awards-card-width: min(24rem, calc(var(--svw, 1vw) * 30));
+    --awards-gap: 0.85rem;
   }
 
   .awardCard {
+    min-height: 34rem;
     padding: 1.65rem 1.5rem;
+  }
+
+  .awardImageWrapper {
+    height: 15rem;
   }
 }
 

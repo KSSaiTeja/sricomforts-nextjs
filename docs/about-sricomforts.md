@@ -11,7 +11,9 @@ Key details about the company include:
 
 Local Presence & Contact: 
 
-• Head Office: 12-5-21/1, Vijayapuri Colony, South Lalaguda, Tarnaka, Secunderabad. 
+• Admin Office Tarnaka: 12-5-21/1, Vijayapuri Colony, Tarnaka, Secunderabad, Telangana 500017. 
+• Regd Office: Road Number 2, Ayyappa Society, Sri Nagar Colony, Aurora Colony, Banjara Hills, Hyderabad, Telangana. 
+• Experience Centre: Ground floor, HMRL commercial complex, Sardar Patel Rd, opp. Paradise Metro Station, Sappu Bagh Apartment, Jogani, Ramgopalpet, Secunderabad, Hyderabad, Telangana 500003. 
 • Operations: Branches in Bengaluru, Chennai, Visakhapatnam, Vijayawada, Rajahmundry, and Tirupati. 
 • Phone: +91-40-27001342 [2, 4, 5, 16, 17]  
 

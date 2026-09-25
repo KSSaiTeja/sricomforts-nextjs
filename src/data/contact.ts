@@ -17,15 +17,46 @@ export const contactCtaSection = {
   cta: { label: "Talk to us", href: "/contact" },
 } as const;
 
-/** Head office — Sri Comfort Air Products & Services, Tarnaka / Secunderabad */
+export type ContactOffice = {
+  id: string;
+  title: string;
+  address: string;
+  mapsUrl: string;
+};
+
+export const contactOffices: ContactOffice[] = [
+  {
+    id: "admin-tarnaka",
+    title: "Admin Office Tarnaka",
+    address:
+      "12-5-21/1, Vijayapuri Colony, Tarnaka, Secunderabad, Telangana 500017",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=12-5-21/1+Vijayapuri+Colony+Tarnaka+Secunderabad+Telangana+500017",
+  },
+  {
+    id: "regd-office",
+    title: "Regd Office",
+    address:
+      "Road Number 2, Ayyappa Society, Sri Nagar Colony, Aurora Colony, Banjara Hills, Hyderabad, Telangana",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Road+Number+2+Ayyappa+Society+Sri+Nagar+Colony+Aurora+Colony+Banjara+Hills+Hyderabad+Telangana",
+  },
+  {
+    id: "experience-centre",
+    title: "Experience Centre",
+    address:
+      "Ground floor, HMRL commercial complex, Sardar Patel Rd, opp. Paradise Metro Station, Sappu Bagh Apartment, Jogani, Ramgopalpet, Secunderabad, Hyderabad, Telangana 500003",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=HMRL+commercial+complex+Sardar+Patel+Rd+Paradise+Metro+Station+Ramgopalpet+Secunderabad",
+  },
+];
+
+/** Primary map — Admin Office Tarnaka */
 export const contactMap = {
-  eyebrow: "Visit our office",
+  eyebrow: "Visit our offices",
   title: "Find us in Hyderabad",
-  address:
-    "12-5-21/1, Vijayapuri Colony, South Lalaguda, Tarnaka, Secunderabad, Telangana 500017, India",
   directionsLabel: "Open in Google Maps",
-  mapsUrl: "https://share.google/1wWT1mM7pfIvlNPNV",
-  iframeTitle: "Sri\u00A0Comforts head office on Google Maps",
+  iframeTitle: "Sri\u00A0Comforts Admin Office Tarnaka on Google Maps",
   embedUrl:
     "https://www.google.com/maps?q=Sri+Comfort+Air+Products+%26+Services,+12-5-21/1,+Vijayapuri+Colony,+Tarnaka,+Secunderabad,+Telangana+500017&hl=en&z=16&output=embed",
 } as const;

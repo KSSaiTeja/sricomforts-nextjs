@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BrandText } from "@/components/brand/BrandText";
 import { FullLogo } from "@/components/brand/FullLogo";
 import { FooterPathBackground } from "@/components/layout/FooterPathBackground";
+import { SocialIcon } from "@/components/layout/SocialIcon";
 import { SvgMask } from "@/components/preloader/SvgMask";
+import { contactOffices } from "@/data/contact";
 import { footerSection } from "@/data/homepage";
 import { useIsLargeViewport } from "@/hooks/useMediaQuery";
 import { registerGsap } from "@/lib/gsap/register";
@@ -219,18 +219,28 @@ export function SiteFooter({ static: isStatic = true }: SiteFooterProps) {
                             className="network-link"
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label={network.label}
                           >
-                            <Image
-                              src={network.icon}
-                              alt={network.label.trim() || "social"}
-                              width={24}
-                              height={24}
-                            />
-                            <span className="network-label link-active">{network.label}</span>
+                            <SocialIcon network={network.network} />
+                            <span className="network-label">{network.label}</span>
                           </Link>
                         </li>
                       ))}
                     </ul>
+                  </div>
+                </div>
+
+                <div className="footer-offices">
+                  <p className="label label-4">
+                    <span> Our Offices </span>
+                  </p>
+                  <div className="offices-grid">
+                    {contactOffices.map((office) => (
+                      <div key={office.id} className="office-col">
+                        <h4 className="office-title">{office.title}</h4>
+                        <address className="office-address">{office.address}</address>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>

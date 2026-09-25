@@ -236,26 +236,52 @@
   height: auto;
   max-height: min(48svh, calc(var(--svh, 1svh) * 48));
   padding: 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.solutions-page .card-content__wrapper .top__wrapper h2 {
+  text-shadow: 0 1px 4px rgba(5, 24, 36, 0.85), 0 2px 10px rgba(5, 24, 36, 0.6);
+}
+
+.solutions-page .card-content__wrapper .top__wrapper p {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(5, 24, 36, 0.9), 0 2px 8px rgba(5, 24, 36, 0.7);
 }
 
 .solutions-page .features-card__wrapper .rollover__wrapper {
-  border-radius: 1.25rem;
-  filter: blur(0.5rem);
-  inset: 0;
-  opacity: 0.3;
-  overflow: hidden;
-  position: absolute;
-  transform: scale(1.2);
+  border-radius: 1.25rem !important;
+  filter: none !important;
+  inset: 0 !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  transform: none !important;
   transition:
-    opacity 0.9s cubic-bezier(0.19, 1, 0.22, 1),
-    transform 1.2s cubic-bezier(0.19, 1, 0.22, 1),
-    filter 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+    opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+  width: 100% !important;
+  height: 100% !important;
 }
 
-.solutions-page .features-card__wrapper:hover .rollover__wrapper {
-  filter: blur(0);
-  opacity: 1;
-  transform: scale(1);
+.solutions-page .features-card__wrapper .rollover__wrapper::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* 30% dark blue brand ink overlay for improved text readability */
+.solutions-page .features-card__wrapper .rollover__wrapper::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgb(5 24 36 / 30%) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  transition: background 0.4s ease;
+}
+
+.solutions-page .features-card__wrapper:hover .rollover__wrapper::after {
+  background: rgb(5 24 36 / 20%) !important;
 }
 
 .solutions-page .features-card__wrapper .media-el.image {
@@ -266,6 +292,11 @@
 
 .solutions-page .features-card__wrapper .media-el.image img {
   object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.solutions-page .features-card__wrapper:hover .media-el.image img {
+  transform: scale(1.05);
 }
 
 .solutions-page .features-card__container {
@@ -274,10 +305,18 @@
 
 .solutions-page .features-card__wrapper .bottom__wrapper {
   opacity: 0;
+  text-shadow: 0 1px 4px rgba(5, 24, 36, 0.85);
+  transition: opacity 0.4s ease;
 }
 
 .solutions-page .features-card__wrapper:hover .bottom__wrapper {
   opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .solutions-page .features-card__wrapper .bottom__wrapper {
+    opacity: 1;
+  }
 }
 
 .solutions-page .carousel__wrapper.is-dragging {

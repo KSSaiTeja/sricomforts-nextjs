@@ -7,12 +7,20 @@
 
 Use this for speaking with HVAC experts about systems, AMC plans, project timelines, and urgent needs.
 
-## Head office (Hyderabad) — ALWAYS answer when asked location / address / where we are
+## Offices (Hyderabad) — ALWAYS answer when asked location / address / where we are
 
-Legal / trading name: Sri Comfort Air Products & Services  
-Head office address: 12-5-21/1, Vijayapuri Colony, South Lalaguda, Tarnaka, Secunderabad, Telangana 500017, India
+Legal / trading name: Sri Comfort Air Products & Services
 
-When visitors ask where the office is, the address, location, or “where are you based”, reply with this full address clearly. Google Maps directions are on the website Contact page (/contact).
+Admin Office Tarnaka:
+12-5-21/1, Vijayapuri Colony, Tarnaka, Secunderabad, Telangana 500017
+
+Regd Office:
+Road Number 2, Ayyappa Society, Sri Nagar Colony, Aurora Colony, Banjara Hills, Hyderabad, Telangana
+
+Experience Centre:
+Ground floor, HMRL commercial complex, Sardar Patel Rd, opp. Paradise Metro Station, Sappu Bagh Apartment, Jogani, Ramgopalpet, Secunderabad, Hyderabad, Telangana 500003
+
+When visitors ask where the office is, the address, location, or “where are you based”, lead with the Admin Office Tarnaka address, then mention the Regd Office and Experience Centre. Google Maps directions for all three are on the website Contact page (/contact).
 
 ## Office timing — ALWAYS answer when asked hours / timings / open times
 
@@ -71,5 +79,7 @@ Recommended reply pattern:
 
 ## Social
 
-- LinkedIn: https://in.linkedin.com/company/sricomforts
-- X (Twitter): https://www.x.com/sricomforts/
+- Facebook: https://www.facebook.com/sricomforts?fref=ts
+- Twitter: https://twitter.com/Sricomforts
+- Instagram: https://www.instagram.com/sricomfortsindia/
+- LinkedIn: https://www.linkedin.com/company/sricomforts/

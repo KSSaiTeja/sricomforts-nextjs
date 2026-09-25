@@ -58,11 +58,37 @@ function AwardCard({ item, index }: { item: AwardItem; index: number }) {
   return (
     <article className={styles.awardCard} data-motion-item>
       <div className={styles.awardCardTop}>
-        <span className={`label-5 ${styles.awardIndex}`}>{order}</span>
+        <div className={styles.awardCardTopLeft}>
+          <span className={`label-5 ${styles.awardIndex}`}>{order}</span>
+          <span className={styles.awardCategory}>{item.category}</span>
+        </div>
         <LaurelBadge year={item.year} />
       </div>
+
+      <div className={styles.awardImageWrapper}>
+        <Image
+          src={item.image}
+          alt={item.alt}
+          width={400}
+          height={400}
+          className={styles.awardImage}
+          sizes="(max-width: 768px) 82vw, (max-width: 1024px) 44vw, 30vw"
+        />
+      </div>
+
       <div className={styles.awardCopy}>
+        <div className={styles.awardMeta}>
+          <span className={styles.awardPresenter}>{item.presenter}</span>
+          <span className={styles.awardScope}>{item.scope}</span>
+        </div>
+
         <h3 className={`title-h3 ${styles.awardTitle}`}>{item.title}</h3>
+
+        <div className={styles.awardCitationBox}>
+          <span className={styles.awardCitationLabel}>Official Citation</span>
+          <p className={styles.awardCitationText}>&ldquo;{item.citation}&rdquo;</p>
+        </div>
+
         <p className={`body-4 ${styles.awardDescription}`}>
           <BrandText>{item.description}</BrandText>
         </p>
@@ -146,17 +172,15 @@ export function AwardsAchievements({ id }: AwardsAchievementsProps) {
       >
         <div className={styles.experienceInner}>
           <div className={styles.yearsCard} data-motion-item>
-            <div className={styles.yearsFrame}>
-              <Image
-                src={experienceSection.yearsImage}
-                alt="25 years since 2001"
-                width={1024}
-                height={933}
-                className={styles.yearsBadge}
-                sizes="(max-width: 960px) 70vw, 22rem"
-                priority={false}
-              />
-            </div>
+            <Image
+              src={experienceSection.yearsImage}
+              alt="25 years since 2001"
+              width={512}
+              height={512}
+              className={styles.yearsBadge}
+              sizes="(max-width: 960px) 60vw, 20rem"
+              priority={false}
+            />
           </div>
 
           <div className={styles.experienceContent}>
@@ -180,15 +204,6 @@ export function AwardsAchievements({ id }: AwardsAchievementsProps) {
                   <p className={`body-6 ${styles.statLabel}`}>{stat.label}</p>
                 </div>
               ))}
-            </div>
-
-            <div className={styles.signature} data-motion-item>
-              <p className={styles.signatureName}>
-                {experienceSection.signatureName}
-              </p>
-              <p className={`body-6 ${styles.signatureMeta}`}>
-                {experienceSection.signatureRole}
-              </p>
             </div>
           </div>
         </div>

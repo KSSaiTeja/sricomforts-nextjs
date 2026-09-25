@@ -1,9 +1,7 @@
 import { aboutSectionAnchors } from "@/data/about";
 import {
-  aboutWorkImage,
   FEATURES_STEP_VIDEOS,
   homeFullscreenImage,
-  solutionFeatureImagePath,
 } from "@/lib/assets/localPaths";
 
 export const heroTitles = [

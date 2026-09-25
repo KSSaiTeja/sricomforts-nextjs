@@ -113,11 +113,11 @@ export const aboutLeadersIntro = {
   paragraphs: [
     [
       {
-        text: "Sri\u00A0Comforts leaders drive towards a combined mission with extreme ownership, smart execution, and passionate innovation.",
+        text: "Sri\u00A0Comforts is powered by dedicated executive leadership and specialized divisions across Projects, Service, Sales, and IT.",
         color: "var(--color-neutral-mid)",
       },
       {
-        text: "Meet the specialists at the helm:",
+        text: "Explore our organizational structure and the specialists leading 280+ HVAC professionals across South India:",
         color: "var(--color-neutral-mid)",
         breakBefore: true,
       },

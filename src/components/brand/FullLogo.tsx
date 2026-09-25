@@ -3,8 +3,8 @@ import type { CSSProperties } from "react";
 import { BRAND_NAME } from "@/lib/brand";
 import { LOGO_LOCKUP } from "@/components/brand/logoDimensions";
 
-/** Exact brand lockup — do not point elsewhere */
-export const BRAND_LOGO_SRC = "/assets/brand/sricomforts-logo.png";
+/** Site lockup — header/footer only; favicon stays unchanged */
+export const BRAND_LOGO_SRC = "/logo/full-logo-white.png";
 
 type FullLogoProps = {
   className?: string;
@@ -22,9 +22,10 @@ export function FullLogo({ className, style, priority }: FullLogoProps) {
       className={className}
       style={style}
       priority={priority}
+      loading={priority ? "eager" : undefined}
       // Avoid Next image optimizer crushing the thin ® strokes
       unoptimized
-      sizes="(min-width: 1600px) 270px, (min-width: 1024px) 240px, 200px"
+      sizes="(min-width: 1600px) 351px, (min-width: 1024px) 312px, 260px"
     />
   );
 }

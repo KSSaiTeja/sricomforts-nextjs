@@ -40,26 +40,41 @@
   text-wrap: balance;
 }
 
+.contact-map__offices {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.contact-map__office {
+  background: var(--color-neutral-white);
+  border: 1px solid var(--color-brand-ink-alpha-05);
+  border-radius: 1rem;
+  padding: 1.35rem 1.25rem 1.5rem;
+  text-align: center;
+}
+
+.contact-map__office-title {
+  color: var(--color-brand-ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0;
+}
+
 .contact-map__address {
   color: var(--color-neutral-charcoal);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   letter-spacing: -0.01em;
-  line-height: 1.45;
-  margin: 1rem auto 0;
-  max-width: 36rem;
+  line-height: 1.5;
+  margin: 0.75rem auto 0;
+  max-width: 22rem;
 }
 
-.contact-map__directions {
-  color: var(--color-brand-ink);
-  display: inline-block;
-  margin-top: 1.25rem;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.contact-map__directions:hover {
-  color: var(--color-brand-accent);
-}
 
 .contact-map__frame-wrap {
   border-radius: 1.0625rem;
@@ -76,11 +91,31 @@
   width: 100%;
 }
 
+@media (min-width: 720px) and (max-width: 1023px) {
+  .contact-map__offices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .contact-map {
     padding-left: var(--page-gutter-inline);
     padding-right: var(--page-gutter-inline);
   }
+
+  .contact-map__offices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .contact-map__office {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.4rem 1.75rem;
+  }
+
 
   .contact-map__frame {
     height: min(72svh, 38rem);

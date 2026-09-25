@@ -17,9 +17,9 @@
 
 .site-header .logo-link .logo {
   display: block;
-  width: clamp(180px, 50vw, 220px);
+  width: clamp(234px, 65vw, 286px);
   height: auto;
-  max-width: min(240px, 68vw);
+  max-width: min(312px, 72vw);
   overflow: visible;
   object-fit: contain;
   object-position: left center;
@@ -27,16 +27,16 @@
 
 @media (min-width: 1024px) {
   .site-header .logo-link .logo {
-    width: clamp(230px, 16vw, 270px);
-    max-width: 270px;
+    width: clamp(299px, 20.8vw, 351px);
+    max-width: 351px;
   }
 }
 
 .mobile-drawer-logo-link .mobile-drawer-logo-icon {
   display: block;
-  width: clamp(180px, 55vw, 220px);
+  width: clamp(234px, 71.5vw, 286px);
   height: auto;
-  max-width: 220px;
+  max-width: 286px;
   overflow: visible;
   object-fit: contain;
 }
@@ -51,9 +51,9 @@
 
 .site-footer .logo-section .brand-logo {
   display: block;
-  width: clamp(240px, 18vw, 300px);
+  width: clamp(312px, 23.4vw, 390px);
   height: auto;
-  max-width: min(300px, 78vw);
+  max-width: min(390px, 86vw);
   overflow: visible;
   object-fit: contain;
   object-position: left center;

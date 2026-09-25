@@ -232,17 +232,17 @@ function buildCommercial(): SolutionPageData {
     },
     caseStudy: {
       label: "Case Study",
-      title: "Leading commercial tower reduces cooling downtime",
+      title: "Agromech Industries: Total turnkey HVAC for new facility",
       description:
-        "Legacy chillers and reactive maintenance led to frequent comfort complaints and emergency costs. Sri\u00A0Comforts deployed a phased VRV upgrade with structured AMC, cutting breakdowns and stabilizing temperatures across 12 floors.",
+        "Expanding commercial and domestic kitchenware leader Agromech Industries selected Sri\u00A0Comforts for total turnkey HVAC engineering, equipment supply, ducting, and commissioning — delivered with transparent pricing and professional execution.",
       quote:
-        "We have not seen this kind of consistency from an HVAC partner before — this is a significant milestone in how we manage comfort across our campus.",
+        "We have taken the services of Sri\u00A0Comforts for the total turnkey project of installing HVAC for our new project. We are very much pleased with their professional attitude in terms of service and pricing.",
       stats: [
-        { value: "40%", label: "Reduction in Breakdown Calls" },
-        { value: "25%", label: "Energy Savings Year One" },
+        { value: "Turnkey", label: "Complete HVAC Installation" },
+        { value: "100%", label: "Commercial & Domestic Scope" },
       ],
       cta: { label: "View Our Work", href: "/about#our-work" },
-      logo: { src: clientLogo(10), alt: "Client logo" },
+      logo: { src: clientLogo(10), alt: "Agromech Industries client logo" },
     },
   };
 }
@@ -378,17 +378,17 @@ export const solutionPages: Record<string, SolutionPageData> = {
     },
     caseStudy: {
       label: "Case Study",
-      title: "Tech campus stabilizes server room temperatures",
+      title: "Hyderabad Metro Rail Project: Station HVAC execution",
       description:
-        "Inconsistent precision cooling caused alarm trips and emergency call-outs. Sri\u00A0Comforts redesigned airflow, deployed redundant units, and instituted 24-hour AMC — restoring stable operations.",
+        "High-density mass-transit stations require uncompromising adherence to safety, engineering precision, and tight delivery schedules. Larsen & Toubro Construction partnered with Sri\u00A0Comforts for HVAC work across Stage 1 & 2 stations.",
       quote:
-        "Precision cooling stability changed how we operate our server halls — Sri\u00A0Comforts delivered exactly what our uptime requirements demanded.",
+        "Your tireless commitment to completions of work and adherence to high standard of quality and safety is highly appreciated. We sincerely appreciate the role of Sri\u00A0Comforts in the success of the project.",
       stats: [
-        { value: "Zero", label: "Unplanned Outages (12 mo)" },
-        { value: "35%", label: "Cooling Efficiency Gain" },
+        { value: "Stage 1 & 2", label: "Metro Stations Commissioned" },
+        { value: "100%", label: "Quality & Safety Compliance" },
       ],
       cta: { label: "View Our Work", href: "/about#our-work" },
-      logo: { src: clientLogo(11), alt: "Client logo" },
+      logo: { src: clientLogo(11), alt: "Larsen & Toubro client logo" },
     },
   }),
   "industrial-pharma": adaptPage(commercial, {
@@ -618,17 +618,17 @@ export const solutionPages: Record<string, SolutionPageData> = {
     },
     caseStudy: {
       label: "Case Study",
-      title: "Hospital reduces OT temperature excursions",
+      title: "Southern Gem Hospital: Zero OT downtime across 30+ Daikin units",
       description:
-        "Unreliable legacy units caused OT delays and staff concern. Sri\u00A0Comforts installed redundant precision cooling with structured maintenance — stabilizing conditions across critical zones.",
+        "Critical healthcare spaces like operation theatres and deluxe rooms cannot tolerate cooling downtime. When unexpected breakdown struck, Sri\u00A0Comforts dispatched technicians the same day to restore cooling and perform full deep servicing — transitioning all 30+ units to a reliable AMC.",
       quote:
-        "Critical zones finally hold temperature — our clinical teams can focus on patients, not HVAC alarms.",
+        "When two ACs went down in our operation theatre and deluxe room, Sri\u00A0Comforts arrived the same day and sorted them out the real way. We placed all 30+ hospital units under their AMC and never looked back.",
       stats: [
-        { value: "0", label: "OT Delays from HVAC (6 mo)" },
-        { value: "30%", label: "Faster Service Response" },
+        { value: "30+", label: "Daikin Units Under AMC" },
+        { value: "Same-Day", label: "Emergency Breakdown Response" },
       ],
       cta: { label: "View Our Work", href: "/about#our-work" },
-      logo: { src: clientLogo(13), alt: "Client logo" },
+      logo: { src: clientLogo(13), alt: "Southern Gem Hospital client logo" },
     },
   }),
   "hospitality-retail": adaptPage(commercial, {
@@ -738,17 +738,17 @@ export const solutionPages: Record<string, SolutionPageData> = {
     },
     caseStudy: {
       label: "Case Study",
-      title: "Hotel group cuts guest comfort complaints",
+      title: "Driven Cafe: High-capacity VRV for popular cafe destinations",
       description:
-        "Inconsistent room temperatures drove negative reviews across a three-property portfolio. Sri\u00A0Comforts standardized VRV and AMC — improving ratings within two seasons.",
+        "High-footfall dining spots face rapid heat surges from kitchens and patrons. Sri\u00A0Comforts engineered and installed central Daikin VRV plants across Driven Cafe locations in Hyderabad (2,300 sft) and Bangalore (4,000 sft) with long-term service excellence.",
       quote:
-        "Guest reviews turned around once room temperatures stabilized — invisible comfort is exactly what hospitality needs.",
+        "The performance of Daikin VRV Technology and their amazing service levels are commendable across our office, residence, and Driven Cafe branches in Hyderabad and Bangalore.",
       stats: [
-        { value: "60%↓", label: "Comfort Complaints" },
-        { value: "4.8★", label: "Average Review Score" },
+        { value: "10+ Yrs", label: "Client Relationship" },
+        { value: "6,300+", label: "Sq. Ft. Cafe Spaces Cooled" },
       ],
       cta: { label: "View Our Work", href: "/about#our-work" },
-      logo: { src: clientLogo(14), alt: "Client logo" },
+      logo: { src: clientLogo(14), alt: "Driven Cafe client logo" },
     },
   }),
   residential: adaptPage(commercial, {
@@ -859,17 +859,17 @@ export const solutionPages: Record<string, SolutionPageData> = {
     },
     caseStudy: {
       label: "Case Study",
-      title: "Villa owner cuts electricity bills with right-sized VRV",
+      title: "10,000 sft Banjara Hills luxury residence & office central VRV",
       description:
-        "Oversized splits cycled constantly and never dehumidified properly. Sri\u00A0Comforts resized with VRV and seasonal AMC — delivering even comfort at lower monthly cost.",
+        "Large private residences demand whisper-quiet, zone-controlled cooling that operates flawlessly year after year. Sri\u00A0Comforts engineered and maintained a 10,000 sft central Daikin VRV plant with 10+ years of commendable performance.",
       quote:
-        "Right-sized VRV finally gave us even comfort in every room — and the bills dropped noticeably the first summer.",
+        "They installed a central AC plant for my office & residence covering an area of 10,000 sft in Banjara Hills 9 years back. The performance of Daikin VRV Technology and their amazing service levels are commendable.",
       stats: [
-        { value: "32%↓", label: "Electricity Bill" },
-        { value: "100%", label: "Room Comfort Coverage" },
+        { value: "10,000", label: "Sq. Ft. Residence & Office" },
+        { value: "10+ Yrs", label: "Reliable VRV Operation" },
       ],
       cta: { label: "View Our Work", href: "/about#our-work" },
-      logo: { src: clientLogo(1), alt: "Client logo" },
+      logo: { src: clientLogo(1), alt: "Residential VRV client logo" },
     },
   }),
 };

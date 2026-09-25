@@ -37,7 +37,7 @@ Head office (Tarnaka / Secunderabad): Monday to Saturday, 8:00 AM – 6:00 PM. S
 Call +91 40 2700 1342 or use the contact page: /contact.
 
 **Where is your office?**  
-Sri Comfort Air Products & Services — 12-5-21/1, Vijayapuri Colony, South Lalaguda, Tarnaka, Secunderabad, Telangana 500017, India. Directions: /contact.
+We have three Hyderabad locations. Admin Office Tarnaka: 12-5-21/1, Vijayapuri Colony, Tarnaka, Secunderabad, Telangana 500017. Regd Office: Road Number 2, Ayyappa Society, Sri Nagar Colony, Aurora Colony, Banjara Hills, Hyderabad, Telangana. Experience Centre: Ground floor, HMRL commercial complex, Sardar Patel Rd, opp. Paradise Metro Station, Sappu Bagh Apartment, Jogani, Ramgopalpet, Secunderabad, Hyderabad, Telangana 500003. Directions: /contact.
 
 **Can I get a same-day response?**  
 Contact CTAs on the website state same-day response and site assessment calls. For fastest help, call +91 40 2700 1342.

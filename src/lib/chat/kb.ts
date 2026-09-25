@@ -264,7 +264,10 @@ export function retrieveKnowledge(query: string, limit = 6): {
         hay.includes("8:00");
       const isLocationChunk =
         hay.includes("head office") ||
+        hay.includes("admin office") ||
         hay.includes("vijayapuri") ||
+        hay.includes("experience centre") ||
+        hay.includes("banjara") ||
         hay.includes("where is your office");
       if (
         ((asksHours && isHoursChunk) || (asksLocation && isLocationChunk)) &&

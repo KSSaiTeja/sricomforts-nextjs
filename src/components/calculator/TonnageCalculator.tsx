@@ -189,6 +189,11 @@ export function TonnageCalculator() {
                 ) : null}
               </div>
 
+              <p className="tonnage-calculator__reference-note">
+                This is only for your reference. For an exact calculation,{" "}
+                <Link href={siteContact.contactHref}>Contact us</Link>.
+              </p>
+
               <div className="tonnage-calculator__cta">
                 <div className="tonnage-calculator__cta-header">
                   <p className="tonnage-calculator__cta-title">Want a site assessment?</p>
