@@ -90,7 +90,7 @@ export const productCatalogItems: ProductCatalogItem[] = [
       { label: "Refrigerant", value: "R-32" },
     ],
     isNewLaunch: true,
-    image: "/images/products/new/vrv.png",
+    image: "/images/products/new/vrv-s.png",
     imageAlt: "Daikin VRV S series outdoor unit",
     href: "/solutions/commercial",
   },

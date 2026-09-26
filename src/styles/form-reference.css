@@ -18,3 +18,14 @@
     padding-bottom: clamp(1.5rem, 3.5svh, 2.5rem);
   }
 }
+
+.form-title h2.title-h2 {
+  line-height: 1.18 !important;
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .form-title h2.title-h2 {
+    font-size: clamp(1.65rem, 6.5vw, 2.25rem) !important;
+  }
+}

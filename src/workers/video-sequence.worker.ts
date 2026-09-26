@@ -22,11 +22,14 @@ self.addEventListener("message", (event: MessageEvent<FramesMessage>) => {
           const response = await fetch(frame);
           if (!response.ok) return null;
           const blob = await response.blob();
-          const bitmap = await createImageBitmap(blob, {
-            resizeWidth: 1280,
-            resizeHeight: 720,
-            resizeQuality: "medium",
-          });
+          const isMobile = frame.includes("/mobile/");
+          const bitmap = isMobile
+            ? await createImageBitmap(blob)
+            : await createImageBitmap(blob, {
+                resizeWidth: 1280,
+                resizeHeight: 721,
+                resizeQuality: "medium",
+              });
           return { frame, bitmap };
         } catch {
           return null;

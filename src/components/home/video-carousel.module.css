@@ -1,15 +1,17 @@
 .videoCarousel {
   position: relative;
   overflow: clip;
-  background-color: var(--color-neutral-white);
+  background-color: #071018;
 }
 
 .wrapper {
   position: relative;
+  background-color: #071018;
 }
 
 .videoSequenceScroll {
   position: relative;
+  background-color: #071018;
 }
 
 .videoSequenceBackground {
@@ -17,6 +19,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  background-color: #071018;
 }
 
 .sequenceBackgroundWrapper {
@@ -156,6 +159,7 @@
   gap: 1.25rem;
   color: #fff;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .scrollIndicatorMobile p {

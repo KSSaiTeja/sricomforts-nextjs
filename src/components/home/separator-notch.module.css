@@ -1,21 +1,16 @@
 .separator {
   position: relative;
   top: 0;
-  height: 0;
+  height: clamp(2rem, 4svh, 3.5rem);
   width: 100%;
+  background: linear-gradient(180deg, #071018 0%, var(--color-neutral-white) 100%);
+  pointer-events: none;
 }
 
 .notch {
-  pointer-events: none;
-  position: absolute;
-  top: 1px;
-  width: 100%;
-  transform: translateY(-100%);
+  display: none;
 }
 
 .bg {
-  height: 100%;
-  height: 3rem;
-  width: 100%;
-  background: var(--color-neutral-white);
+  display: none;
 }

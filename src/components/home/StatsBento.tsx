@@ -74,11 +74,15 @@ export function StatsBento() {
       return;
     }
 
-    const viewportScale =
-      window.innerWidth < 768 ? 0.5 : window.innerWidth < 1024 ? 0.7 : 1;
+    const isMobile = window.innerWidth < 768;
+    const viewportScale = isMobile ? 0.5 : window.innerWidth < 1024 ? 0.7 : 1;
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    const offsets = cards.map((card) => getGatherOffset(card, grid, viewportScale));
+    const offsets = cards.map((card) =>
+      isMobile
+        ? { x: 0, y: 24, rotation: 0 }
+        : getGatherOffset(card, grid, viewportScale)
+    );
 
     const onMove = (event: PointerEvent) => {
       const card = event.currentTarget as HTMLElement;
@@ -127,7 +131,8 @@ export function StatsBento() {
         gsap.set(card, {
           x: offset.x,
           y: offset.y,
-          scale: 0.86,
+          autoAlpha: isMobile ? 0 : 1,
+          scale: isMobile ? 0.98 : 0.86,
           rotate: offset.rotation,
           transformOrigin: "50% 50%",
         });
@@ -136,7 +141,7 @@ export function StatsBento() {
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: "top 84%",
+          start: isMobile ? "top 90%" : "top 84%",
           once: true,
         },
         onComplete: enableInteraction,
@@ -148,12 +153,13 @@ export function StatsBento() {
           {
             x: 0,
             y: 0,
+            autoAlpha: 1,
             scale: 1,
             rotate: 0,
-            duration: 1.1,
-            ease: "expo.out",
+            duration: isMobile ? 0.6 : 1.1,
+            ease: isMobile ? "power2.out" : "expo.out",
           },
-          index * 0.05,
+          index * (isMobile ? 0.07 : 0.05),
         );
       });
     }, section);

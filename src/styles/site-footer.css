@@ -75,10 +75,10 @@
 
 .site-footer .footer-title h1 {
   margin: 0;
-  font-size: clamp(2rem, 7.692vw, 3.25rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  font-size: clamp(1.75rem, 6.5vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -123,37 +123,44 @@
   grid-column: span 2;
 }
 
+.site-footer .content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 5vw, 3.25rem);
+  width: 100%;
+}
+
 .site-footer .footer-links {
   width: 100%;
 }
 
 .site-footer .logo-section {
   grid-column: span 2;
-  margin-bottom: 2.625rem;
-  margin-top: 8.4375rem;
-}
-
-.site-footer .credentials-section {
   margin-bottom: 0;
   margin-top: 0;
 }
 
+.site-footer .credentials-section {
+  margin-bottom: 0;
+  margin-top: 0.5rem;
+}
+
 .site-footer .credentials-section .credentials-text {
   color: #fff;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.5;
   margin: 0;
+  opacity: 0.85;
 }
 
 .site-footer .links-wrapper {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: flex-start;
-  justify-content: center;
-  gap: 2rem;
+  justify-content: flex-start;
+  gap: 2rem 2.5rem;
   width: 100%;
-  margin-inline: auto;
 }
 
 .site-footer .links-wrapper .link {
@@ -209,7 +216,7 @@
 
 .site-footer .footer-contact {
   grid-column: span 2;
-  margin-top: 8.125rem;
+  margin-top: 0;
 }
 
 .site-footer .contact-col {
@@ -514,11 +521,12 @@
   }
 
   .site-footer .logo-section {
-    margin-top: clamp(3.5rem, 12vw, 8.4375rem);
+    margin-top: 0;
+    margin-bottom: 0;
   }
 
   .site-footer .footer-contact {
-    margin-top: clamp(3rem, 10vw, 8.125rem);
+    margin-top: 0;
   }
 
   .site-footer .credits {
@@ -537,57 +545,97 @@
   }
 
   .site-footer .links-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.75rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    width: 100%;
   }
 
   .site-footer .links-wrapper .link {
-    font-size: 1.0625rem;
-    white-space: nowrap;
+    font-size: 1rem;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   .site-footer .offices-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.75rem;
     align-items: start;
   }
 }
 
 @media (max-width: 639px) {
-  .site-footer .links-wrapper {
+  .site-footer .content-wrapper {
+    display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1.75rem;
-    text-align: center;
+    gap: 2.25rem;
+  }
+
+  .site-footer .logo-section {
+    margin-top: 0;
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  .site-footer .links-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    width: 100%;
+    text-align: left;
   }
 
   .site-footer .links-list {
-    align-items: center;
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .site-footer .links-list:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer .links-wrapper .link {
+    font-size: 0.9375rem;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   .site-footer .label {
-    justify-content: center;
+    justify-content: flex-start;
+    margin-bottom: 0.85rem;
+  }
+
+  .site-footer .footer-contact {
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .site-footer .networks-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
   }
 
   .site-footer .footer-offices {
-    text-align: center;
+    text-align: left;
+    margin-top: 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgb(255 255 255 / 10%);
   }
 
   .site-footer .offices-grid {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1.75rem;
+    align-items: flex-start;
+    gap: 1.5rem;
   }
 
   .site-footer .office-col {
-    align-items: center;
-    text-align: center;
-    max-width: 22rem;
-    margin-inline: auto;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 100%;
+    margin-inline: 0;
   }
 }
 

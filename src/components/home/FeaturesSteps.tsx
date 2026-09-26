@@ -446,6 +446,7 @@ export function FeaturesSteps() {
 
       const onScroll = () => {
         const index = nearestSnapIndex(list.scrollLeft, snapPointsRef.current);
+        activeIndexRef.current = index;
         setActiveIndex(index);
         const position = notchPositionForIndex(index);
         setNotchPosition(position);
@@ -454,8 +455,11 @@ export function FeaturesSteps() {
 
       list.addEventListener("scroll", onScroll, { passive: true });
       requestAnimationFrame(() => {
-        const snapPoint = snapPointsRef.current[0] ?? 0;
-        list.scrollTo({ left: snapPoint, behavior: "instant" });
+        const currentIndex = activeIndexRef.current ?? 0;
+        const snapPoint = snapPointsRef.current[currentIndex] ?? snapPointsRef.current[0] ?? 0;
+        if (Math.abs(list.scrollLeft - snapPoint) > 2) {
+          list.scrollTo({ left: snapPoint, behavior: "instant" });
+        }
       });
 
       return () => {

@@ -140,10 +140,6 @@ function requestSharedLoad(state: SharedState) {
   const sendNext = () => {
     if (remaining.length === 0) return;
     if (state.paused) return;
-    if (scrollActive) {
-      setTimeout(sendNext, 80);
-      return;
-    }
     const batch = remaining.splice(0, BATCH_SIZE);
     state.worker.postMessage({ type: "frames", payload: { frames: batch } });
     if (remaining.length > 0) {
@@ -173,12 +169,19 @@ function resolveBitmap(state: SharedState, targetIndex: number) {
   const exact = state.bitmapCache.get(state.frames[targetIndex]!);
   if (exact) return exact;
 
-  for (let offset = 1; offset <= MAX_FRAME_FALLBACK; offset += 1) {
-    const forward = state.bitmapCache.get(state.frames[targetIndex + offset]!);
-    if (forward) return forward;
+  // Search backward first (prefer prior rendered motion), then forward
+  for (let offset = 1; offset < state.frames.length; offset += 1) {
+    const backwardIndex = targetIndex - offset;
+    if (backwardIndex >= 0) {
+      const backward = state.bitmapCache.get(state.frames[backwardIndex]!);
+      if (backward) return backward;
+    }
 
-    const backward = state.bitmapCache.get(state.frames[targetIndex - offset]!);
-    if (backward) return backward;
+    const forwardIndex = targetIndex + offset;
+    if (forwardIndex < state.frames.length) {
+      const forward = state.bitmapCache.get(state.frames[forwardIndex]!);
+      if (forward) return forward;
+    }
   }
 
   return null;
@@ -275,8 +278,9 @@ export function createVideoSequence({
     if (lastDrawnIndex === targetIndex && !force) return;
     lastDrawnIndex = targetIndex;
 
-    const displayWidth = canvas.offsetWidth;
-    const displayHeight = canvas.offsetHeight;
+    const parent = canvas.parentElement;
+    const displayWidth = parent?.clientWidth || canvas.clientWidth || canvas.offsetWidth;
+    const displayHeight = parent?.clientHeight || canvas.clientHeight || canvas.offsetHeight;
     if (displayWidth === 0 || displayHeight === 0) return;
 
     const fitted = fitAndPosition(
@@ -287,24 +291,32 @@ export function createVideoSequence({
       `${fit.top}%`,
     );
 
+    ctx.clearRect(0, 0, displayWidth, displayHeight);
     ctx.drawImage(bitmap, fitted.x, fitted.y, fitted.width, fitted.height);
   };
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const displayWidth = canvas.offsetWidth;
-    const displayHeight = canvas.offsetHeight;
+    const parent = canvas.parentElement;
+    const displayWidth = parent?.clientWidth || canvas.clientWidth || canvas.offsetWidth;
+    const displayHeight = parent?.clientHeight || canvas.clientHeight || canvas.offsetHeight;
 
     if (displayWidth === 0 || displayHeight === 0) return;
 
-    canvas.width = displayWidth * dpr;
-    canvas.height = displayHeight * dpr;
-    canvas.style.width = `${displayWidth}px`;
-    canvas.style.height = `${displayHeight}px`;
+    const targetWidth = Math.round(displayWidth * dpr);
+    const targetHeight = Math.round(displayHeight * dpr);
 
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.scale(dpr, dpr);
-    lastDrawnIndex = -1;
+    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      lastDrawnIndex = -1;
+    }
+
     onUpdate(true);
   };
 

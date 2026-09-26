@@ -118,6 +118,10 @@ export function SiteHeader() {
     const reveal = isAnimating || isLoaded;
     const rightGroup = [actions, toggle].filter(Boolean);
 
+    const isMobile = window.innerWidth < 1024;
+    const logoX = isMobile ? 0 : -40;
+    const rightX = isMobile ? 0 : 40;
+
     if (!isHome) {
       gsap.set([header, logo, nav, ...rightGroup].filter(Boolean), {
         clearProps: "all",
@@ -131,8 +135,8 @@ export function SiteHeader() {
 
     if (!reveal) {
       gsap.set(header, { y: -56, autoAlpha: 0 });
-      gsap.set(logo, { x: -40, autoAlpha: 0 });
-      gsap.set(rightGroup, { x: 40, autoAlpha: 0 });
+      gsap.set(logo, { x: logoX, autoAlpha: 0 });
+      gsap.set(rightGroup, { x: rightX, autoAlpha: 0 });
       if (nav) gsap.set(nav, { autoAlpha: 0 });
       setIntroReady(false);
       return;
@@ -151,7 +155,12 @@ export function SiteHeader() {
 
     const timeline = gsap.timeline({
       defaults: { ease: "power3.out" },
-      onComplete: () => setIntroReady(true),
+      onComplete: () => {
+        setIntroReady(true);
+        gsap.set([header, logo, nav, ...rightGroup].filter(Boolean), {
+          clearProps: "transform",
+        });
+      },
     });
 
     timeline.fromTo(
@@ -161,13 +170,13 @@ export function SiteHeader() {
     );
     timeline.fromTo(
       logo,
-      { x: -40, autoAlpha: 0 },
+      { x: logoX, autoAlpha: 0 },
       { x: 0, autoAlpha: 1, duration: 0.75 },
       "-=0.55",
     );
     timeline.fromTo(
       rightGroup,
-      { x: 40, autoAlpha: 0 },
+      { x: rightX, autoAlpha: 0 },
       { x: 0, autoAlpha: 1, duration: 0.75 },
       "<",
     );
@@ -340,10 +349,58 @@ export function SiteHeader() {
           onClick={closeMenu}
         />
         <aside className="mobile-menu-panel">
-          <div className="mobile-drawer-logo">
-            <Link href="/" className="mobile-drawer-logo-link" onClick={closeMenu}>
-              <FullLogo className="mobile-drawer-logo-icon" />
+          <div className="mobile-drawer-header">
+            <Link
+              href="/"
+              className="mobile-drawer-logo-link"
+              onClick={closeMenu}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                maxWidth: "calc(100% - 3.5rem)",
+                flexShrink: 1,
+                minWidth: 0,
+              }}
+            >
+              <FullLogo
+                className="mobile-drawer-logo-icon"
+                style={{
+                  width: "auto",
+                  height: "26px",
+                  maxWidth: "180px",
+                  maxHeight: "30px",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
             </Link>
+            <button
+              type="button"
+              className="drawer-close-button"
+              aria-label="Close menu"
+              onClick={closeMenu}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
           </div>
 
           <nav id="mobile-menu" className="mobile-menu-drawer" aria-label="Mobile">

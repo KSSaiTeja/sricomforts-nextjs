@@ -229,6 +229,8 @@
   }
 
   .features-steps .inner {
+    position: relative;
+    top: auto;
     min-height: 100svh;
     min-height: var(--section-min-height, calc(var(--svh, 1svh) * 100));
     padding-bottom: clamp(0.75rem, 2svh, 1.5rem);
@@ -251,6 +253,12 @@
     padding: 0 5.128vw;
     scroll-padding-inline-start: 5.128vw;
     scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .features-steps .scroll-items-list::-webkit-scrollbar {
+    display: none;
   }
 
   .features-steps .scroll-item {

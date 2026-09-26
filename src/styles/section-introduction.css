@@ -92,7 +92,7 @@
 }
 
 .section-introduction .header strong {
-  color: #eee;
+  color: var(--color-brand-primary);
 }
 
 .section-introduction .paragraphs-wrapper {
