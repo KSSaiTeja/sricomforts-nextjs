@@ -1,5 +1,7 @@
 # CI / CD — Sri Comforts
 
+> **The live site now deploys on Vercel.** The CD lane below describes Render, which is kept as an alternative host. For the current setup (Vercel, Neon, Blob), see [Deploy on Vercel](./DEPLOY-VERCEL.md).
+
 Two clear lanes. **CI checks code. CD ships code.** They do not share a job.
 
 ```

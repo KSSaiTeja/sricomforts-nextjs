@@ -2,6 +2,7 @@ import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import path from "path";
 import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
@@ -47,14 +48,27 @@ const r2Region =
   process.env.R2_REGION ?? process.env.S3_REGION ?? "auto";
 const useR2 = Boolean(r2Bucket && r2AccessKey && r2SecretKey && r2Endpoint);
 
+// Vercel Blob keeps uploads on Vercel (no persistent disk there). Cloudflare R2 wins if both are set.
+const blobToken = process.env.BLOB_READ_WRITE_TOKEN ?? "";
+const useBlob = Boolean(blobToken) && !useR2;
+
+// Serverless functions each hold their own connections, so keep every pool small.
+const onVercel = Boolean(process.env.VERCEL);
+
 /**
  * Origins allowed to use the admin's login cookie (CSRF protection), production only.
- * The public URL plus its www / non-www twin and Render's own *.onrender.com address.
+ * The public URL plus its www / non-www twin, Render's *.onrender.com address and the
+ * project's *.vercel.app production address.
  */
 function trustedOrigins(): string[] {
   if (process.env.NODE_ENV !== "production") return [];
   const origins = new Set<string>();
-  for (const raw of [process.env.NEXT_PUBLIC_SERVER_URL, process.env.RENDER_EXTERNAL_URL]) {
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  for (const raw of [
+    process.env.NEXT_PUBLIC_SERVER_URL,
+    process.env.RENDER_EXTERNAL_URL,
+    vercelHost ? `https://${vercelHost}` : undefined,
+  ]) {
     if (!raw) continue;
     try {
       const url = new URL(raw);
@@ -137,6 +151,8 @@ export default buildConfig({
     ? postgresAdapter({
         pool: {
           connectionString: databaseUrl,
+          max: onVercel ? 3 : 10,
+          idleTimeoutMillis: onVercel ? 10_000 : 30_000,
         },
         // Production never auto-pushes the schema: committed migrations run on start instead.
         migrationDir: path.resolve(dirname, "migrations"),
@@ -164,6 +180,18 @@ export default buildConfig({
               endpoint: r2Endpoint,
               forcePathStyle: true,
             },
+          }),
+        ]
+      : []),
+    ...(useBlob
+      ? [
+          vercelBlobStorage({
+            collections: {
+              media: true,
+            },
+            token: blobToken,
+            // Upload straight from the browser: Vercel functions reject request bodies over 4.5 MB.
+            clientUploads: true,
           }),
         ]
       : []),

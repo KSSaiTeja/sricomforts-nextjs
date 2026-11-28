@@ -26,8 +26,36 @@ export function uniqueMediaName(src: string): string {
     .replace(/\//g, "-");
 }
 
+/** Uploads currently in progress, so two seed steps asking for the same file share one upload. */
+const inFlight = new Map<string, Promise<MediaId | null>>();
+
+async function findByName(payload: Payload, name: string): Promise<MediaId | null> {
+  const existing = await payload.find({
+    collection: "media",
+    where: { filename: { equals: name } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  return (existing.docs[0]?.id as MediaId | undefined) ?? null;
+}
+
 /** Upload a file from `public/` into the Media library (deduped by its unique name). */
-export async function ensureMedia(
+export function ensureMedia(
+  payload: Payload,
+  src: string,
+  alt: string,
+): Promise<MediaId | null> {
+  const key = uniqueMediaName(src);
+  const pending = inFlight.get(key);
+  if (pending) return pending;
+
+  const run = uploadMedia(payload, src, alt).finally(() => inFlight.delete(key));
+  inFlight.set(key, run);
+  return run;
+}
+
+async function uploadMedia(
   payload: Payload,
   src: string,
   alt: string,
@@ -39,14 +67,8 @@ export async function ensureMedia(
   }
 
   const name = uniqueMediaName(src);
-  const existing = await payload.find({
-    collection: "media",
-    where: { filename: { equals: name } },
-    limit: 1,
-    depth: 0,
-    overrideAccess: true,
-  });
-  if (existing.docs[0]) return existing.docs[0].id as MediaId;
+  const found = await findByName(payload, name);
+  if (found !== null) return found;
 
   const data = fs.readFileSync(filePath);
   const mimetype = MIME[path.extname(filePath).toLowerCase()];
@@ -55,11 +77,20 @@ export async function ensureMedia(
     return null;
   }
 
-  const created = await payload.create({
-    collection: "media",
-    data: { alt },
-    file: { data, mimetype, name, size: data.length },
-    overrideAccess: true,
-  });
-  return created.id as MediaId;
+  try {
+    const created = await payload.create({
+      collection: "media",
+      data: { alt },
+      file: { data, mimetype, name, size: data.length },
+      overrideAccess: true,
+    });
+    return created.id as MediaId;
+  } catch (error) {
+    // Another process (or a retried seed) may have uploaded it a moment ago.
+    const raced = await findByName(payload, name);
+    if (raced !== null) return raced;
+    const details = (error as { data?: { errors?: unknown } }).data?.errors;
+    console.error(`[cms:seed] could not upload ${src} as ${name}`, JSON.stringify(details ?? String(error)));
+    throw error;
+  }
 }

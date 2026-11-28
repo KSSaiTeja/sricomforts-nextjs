@@ -7,12 +7,15 @@ export function getCmsMode(): CmsMode {
 }
 
 /**
- * `next build` never reads the CMS database (hosts such as Render do not give the build step
- * access to the private database network). Pages are built from the static data and are
+ * `next build` does not read the CMS database on hosts such as Render, which do not give the
+ * build step access to the private database network. Pages are built from the static data and are
  * refreshed from the CMS on the first request after the server starts (see `instrumentation.ts`).
+ *
+ * Vercel is the exception: its build reaches the (public) database, so there the build reads the
+ * CMS directly and applies pending migrations. Pages are then correct from the first request.
  */
 function isBuildPhase(): boolean {
-  return process.env.NEXT_PHASE === "phase-production-build";
+  return process.env.NEXT_PHASE === "phase-production-build" && !process.env.VERCEL;
 }
 
 export function shouldQueryCms(mode: CmsMode = getCmsMode()): boolean {
