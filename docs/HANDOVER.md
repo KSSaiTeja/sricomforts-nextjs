@@ -2,6 +2,8 @@
 
 Use this runbook to launch the Sri Comforts website on Render and operate it after handover. For everyday content updates, use the [website editor guide](./EDITOR-GUIDE.md).
 
+> **The live site now runs on Vercel, with Neon Postgres and Vercel Blob.** Follow [Deploy on Vercel](./DEPLOY-VERCEL.md) for hosting, environment variables, first launch and rollback. The Render and R2 steps below apply only if you move the site to Render.
+
 ## How the website works
 
 One Next.js application serves the public website and the Payload CMS at `/admin`. The client owns the GitHub repository, the Render web service and Postgres database, and the Cloudflare R2 bucket. Postgres holds the content, accounts, and version history. R2 holds uploaded image files.
