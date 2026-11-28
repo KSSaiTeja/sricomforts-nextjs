@@ -94,14 +94,14 @@ export const departments: DepartmentInfo[] = [
 export const allTeamMembers: TeamMember[] = [
   // --- EXECUTIVE LEADERSHIP ---
   {
-    id: "bashyam-kalyanaraman",
-    name: "Bashyam Kalyanaraman",
+    id: "kalyanaraman",
+    name: "Kalyanaraman",
     role: "CEO",
     departmentId: "executive",
     departmentName: "Executive Leadership",
     tier: 1,
     isLead: true,
-    image: "/images/team/members/bashyam-kalyanaraman.webp",
+    image: "/images/team/members/kalyanaraman.webp",
     badge: "Chief Executive Officer",
     location: "Hyderabad HQ",
     specialization: "Corporate Vision, Strategic Expansion & Brand Leadership",

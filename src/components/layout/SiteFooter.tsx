@@ -4,12 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BrandText } from "@/components/brand/BrandText";
+import { useCmsSite } from "@/components/cms/CmsSiteProvider";
 import { FullLogo } from "@/components/brand/FullLogo";
 import { FooterPathBackground } from "@/components/layout/FooterPathBackground";
 import { SocialIcon } from "@/components/layout/SocialIcon";
 import { SvgMask } from "@/components/preloader/SvgMask";
-import { contactOffices } from "@/data/contact";
-import { footerSection } from "@/data/homepage";
 import { useIsLargeViewport } from "@/hooks/useMediaQuery";
 import { registerGsap } from "@/lib/gsap/register";
 import { createNotch, NotchDirection, type Notch } from "@/types/notch";
@@ -25,6 +24,7 @@ function lerp(start: number, end: number, progress: number) {
 }
 
 export function SiteFooter({ static: isStatic = true }: SiteFooterProps) {
+  const { footerSection, offices: contactOffices } = useCmsSite();
   const isDesktop = useIsLargeViewport();
   const heightHolderRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);

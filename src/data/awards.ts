@@ -1,3 +1,14 @@
+export const AWARD_CATEGORIES = [
+  "Featured Recognitions",
+  "All India Awards",
+  "VRV Awards",
+  "Chiller Awards",
+  "Split & Room AC Awards",
+  "Industry & Community",
+] as const;
+
+export type AwardCategory = (typeof AWARD_CATEGORIES)[number];
+
 export type AwardItem = {
   id: string;
   year: string;
@@ -5,7 +16,7 @@ export type AwardItem = {
   presenter: string;
   event: string;
   scope: string;
-  category: "Featured Recognitions" | "All India Awards" | "VRV Awards";
+  category: AwardCategory;
   recipient: string;
   citation: string;
   description: string;
@@ -16,6 +27,24 @@ export type AwardItem = {
 export type AchievementStat = {
   value: string;
   label: string;
+};
+
+export type ExperienceSectionData = {
+  years: string;
+  yearsLabel: string;
+  yearsImage: string;
+  titleLead: string;
+  titleAccent: string;
+  body: string;
+  stats: readonly AchievementStat[];
+};
+
+export type AwardsSectionData = {
+  label: string;
+  titleLead: string;
+  titleAccent: string;
+  titleTrail: string;
+  items: readonly AwardItem[];
 };
 
 /**
@@ -37,8 +66,11 @@ export const experienceSection = {
 } as const;
 
 /**
- * Top 10 curated awards exclusively from https://sricomforts.com/awards-and-achievements/
- * Factual inscriptions, presenting bodies, event meets, and territories.
+ * Awards and recognitions, newest first. Every plaque was checked against the
+ * photographed trophy (`public/images/awards`); citations follow the inscription.
+ * Five items (Udaan 2019 VRV sales, 2016 VRV sales, 2014 service quality, VRV quality
+ * effort 2008–09, MD Club 2011–12) still use their earlier catalogue images because no
+ * new photograph was supplied for them.
  */
 export const awardsSection = {
   label: "Awards & Recognition",
@@ -46,6 +78,146 @@ export const awardsSection = {
   titleAccent: "Award-Winning",
   titleTrail: "Journey.",
   items: [
+    {
+      id: "mahindra-national-safety-week-2026",
+      year: "2026",
+      title: "National Safety Day & Week Best Performance Award",
+      presenter: "Mahindra University",
+      event: "55th National Safety Day & Week Celebrations",
+      scope: "Safety Excellence",
+      category: "Featured Recognitions",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "55th National Safety Day & Week Celebrations — Best Performance Award, Year 2026",
+      description: "Presented to Sri Comfort Air Products & Services in appreciation of excellent performance in maintaining health, safety and environmental management standards, achieving 1 million+ safe man-hours without lost-time injury till 11 March 2026.",
+      image: "/images/awards/mahindra-safety-2026.webp",
+      alt: "Mahindra University 55th National Safety Day & Week Celebrations Best Performance Award 2026 trophy",
+    },
+    {
+      id: "bni-referral-quality-2025",
+      year: "2025",
+      title: "Best Referral Quality Check Co-ordinator",
+      presenter: "BNI Diamond",
+      event: "BNI Diamond Chapter",
+      scope: "Apr – Sep 2025",
+      category: "Industry & Community",
+      recipient: "Kalyanaraman, Sri Comforts",
+      citation: "Best Referral Quality Check Co-ordinator — Apr 25 to Sep 25",
+      description: "Awarded by BNI Diamond to our CEO, Kalyanaraman, for the best referral quality check coordination across the April to September 2025 term.",
+      image: "/images/awards/bni-referral-quality-2025.webp",
+      alt: "BNI Diamond crystal trophy for Best Referral Quality Check Co-ordinator, April to September 2025",
+    },
+    {
+      id: "highest-sales-service-turnover-2024",
+      year: "2024",
+      title: "Highest Sales & Service Turnover Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards",
+      scope: "South Region",
+      category: "Featured Recognitions",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Dealer Awards — Highest Sales & Service Turnover Award 2024, South Region",
+      description: "Conferred by Daikin to Sri Comfort Air Products & Services for the highest combined sales and service turnover among dealers in the South Region.",
+      image: "/images/awards/daikin-turnover-2024.webp",
+      alt: "Daikin Dealer Awards Highest Sales & Service Turnover Award 2024 South Region crystal trophy",
+    },
+    {
+      id: "highest-sales-service-turnover-2023",
+      year: "2023",
+      title: "Highest Sales & Service Turnover Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Meet 2024 — Reimagine",
+      scope: "South Region",
+      category: "Featured Recognitions",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Dealer Awards — Highest Sales & Service Turnover Award 2023, South Region",
+      description: "Conferred at Daikin Dealer Meet 2024 to Sri Comfort Air Products & Services for the highest sales and service turnover across the South Region.",
+      image: "/images/awards/daikin-turnover-2023.webp",
+      alt: "Daikin Dealer Meet 2024 Highest Sales & Service Turnover Award 2023 South Region trophy",
+    },
+    {
+      id: "highest-chiller-sales-2023",
+      year: "2023",
+      title: "Highest Chiller Sales Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Meet 2024 — Reimagine",
+      scope: "South Region",
+      category: "Chiller Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Dealer Awards — Highest Chiller Sales Award 2023, South Region",
+      description: "Conferred at Daikin Dealer Meet 2024 to Sri Comfort Air Products & Services for the highest chiller sales among South Region dealers.",
+      image: "/images/awards/daikin-chiller-sales-2023.webp",
+      alt: "Daikin Dealer Meet 2024 Highest Chiller Sales Award 2023 South Region trophy",
+    },
+    {
+      id: "outstanding-vrv-sales-2023",
+      year: "2023",
+      title: "Outstanding VRV Sales Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Meet 2024 — Reimagine",
+      scope: "Hyderabad Branch",
+      category: "VRV Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Dealer Awards — Outstanding VRV Sales Award 2023, Hyderabad Branch",
+      description: "Conferred at Daikin Dealer Meet 2024 to Sri Comfort Air Products & Services for outstanding VRV sales across the Hyderabad Branch.",
+      image: "/images/awards/daikin-outstanding-vrv-2023.webp",
+      alt: "Daikin Dealer Meet 2024 Outstanding VRV Sales Award 2023 Hyderabad Branch trophy",
+    },
+    {
+      id: "all-india-highest-chiller-sales-2021",
+      year: "2021",
+      title: "All India Highest Chiller Sales Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards",
+      scope: "All India",
+      category: "All India Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Dealer Awards — All India Highest Chiller Sales Award 2021",
+      description: "National recognition from Daikin to Sri Comfort Air Products & Services for the highest chiller sales among all dealers across India.",
+      image: "/images/awards/daikin-all-india-chiller-2021.webp",
+      alt: "Daikin Dealer Awards All India Highest Chiller Sales Award 2021 gold trophy",
+    },
+    {
+      id: "highest-chiller-sales-south-2021",
+      year: "2021",
+      title: "Highest Chiller Sales Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards",
+      scope: "South Zone",
+      category: "Chiller Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Dealer Awards — Highest Chiller Sales Award 2021, South Zone",
+      description: "Conferred by Daikin to Sri Comfort Air Products & Services for the highest chiller sales in the South Zone.",
+      image: "/images/awards/daikin-south-chiller-2021.webp",
+      alt: "Daikin Dealer Awards Highest Chiller Sales Award 2021 South Zone gold trophy",
+    },
+    {
+      id: "all-india-highest-chiller-sales-2020",
+      year: "2020",
+      title: "Highest Chiller Sales Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards — Future Is Ours",
+      scope: "All India",
+      category: "All India Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Highest Chiller Sales Award 2020 — All India",
+      description: "National recognition from Daikin to Sri Comfort Air Products & Services for the highest chiller sales across India.",
+      image: "/images/awards/daikin-all-india-chiller-2020.webp",
+      alt: "Daikin Future Is Ours Highest Chiller Sales Award 2020 All India trophy",
+    },
+    {
+      id: "outstanding-ra-sales-2020",
+      year: "2020",
+      title: "Outstanding RA Sales (Dealer) Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards — Future Is Ours",
+      scope: "Hyderabad Branch",
+      category: "Split & Room AC Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Outstanding RA Sales (Dealer) Award 2020 — Hyderabad Branch",
+      description: "Conferred by Daikin to Sri Comfort Air Products & Services for outstanding room air conditioner sales through the Hyderabad Branch.",
+      image: "/images/awards/daikin-outstanding-ra-2020.webp",
+      alt: "Daikin Future Is Ours Outstanding RA Sales Dealer Award 2020 Hyderabad Branch trophy",
+    },
     {
       id: "vrv-project-management-2019",
       year: "2019",
@@ -56,9 +228,9 @@ export const awardsSection = {
       category: "Featured Recognitions",
       recipient: "Sri Comfort Air Products & Services",
       citation: "Highest Quality & Project Management Award for VRV Systems 2019 — South Zone",
-      description: "Conferred at the Daikin Dealer Meet 2021 (Udaan) to Sri Comfort Air Products & Services for achieving highest project management and installation quality across the South Zone.",
-      image: "/images/awards/daikin-project-management.webp",
-      alt: "Daikin Dealer Meet 2021 Highest Quality & Project Management Award for VRV Systems 2019 Plaque",
+      description: "Conferred at the Daikin Dealer Meet 2021 (Udaan) to Sri Comfort Air Products & Services for the highest project management and installation quality on VRV systems across the South Zone.",
+      image: "/images/awards/daikin-vrv-project-management-2019.webp",
+      alt: "Daikin Udaan Highest Quality & Project Management Award for VRV Systems 2019 South Zone trophy",
     },
     {
       id: "outstanding-chiller-sales-2019",
@@ -70,9 +242,9 @@ export const awardsSection = {
       category: "Featured Recognitions",
       recipient: "Sri Comfort Air Products & Services",
       citation: "Outstanding Chiller Sales Award 2019 — South Zone",
-      description: "Conferred at the Daikin Dealer Meet 2021 (Udaan) to Sri Comfort Air Products & Services in recognition of outstanding central plant and chiller sales performance in South Zone.",
-      image: "/images/awards/daikin-chiller-sales.webp",
-      alt: "Daikin Dealer Meet 2021 Outstanding Chiller Sales Award 2019 South Zone Plaque",
+      description: "Conferred at the Daikin Dealer Meet 2021 (Udaan) to Sri Comfort Air Products & Services in recognition of outstanding central plant and chiller sales in the South Zone.",
+      image: "/images/awards/daikin-outstanding-chiller-2019.webp",
+      alt: "Daikin Udaan Outstanding Chiller Sales Award 2019 South Zone trophy",
     },
     {
       id: "outstanding-vrv-sales-2019",
@@ -86,21 +258,35 @@ export const awardsSection = {
       citation: "Outstanding VRV Sales Award 2019 — Hyderabad Branch",
       description: "Conferred at the Daikin Dealer Meet 2021 (Udaan) to Sri Comfort Air Products & Services in recognition of outstanding VRV sales volume across the Hyderabad Branch.",
       image: "/images/awards/daikin-vrv-sales-udaan.webp",
-      alt: "Daikin Dealer Meet 2021 Outstanding VRV Sales Award 2019 Hyderabad Branch Plaque",
+      alt: "Daikin Dealer Meet 2021 Outstanding VRV Sales Award 2019 Hyderabad Branch certificate",
     },
     {
-      id: "all-india-vrv-champion-2011",
-      year: "2011–12",
-      title: "Daikin India Highest VRV Sales Performance Award",
-      presenter: "Daikin India",
-      event: "Daikin National Annual Convention",
-      scope: "All India",
-      category: "All India Awards",
+      id: "highest-vrv-sales-2018",
+      year: "2018",
+      title: "Highest VRV Sales Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards 2018",
+      scope: "Hyderabad Branch",
+      category: "VRV Awards",
       recipient: "Sri Comfort Air Products & Services",
-      citation: "Daikin India Highest VRV Sales Performance Award 2011 — All India",
-      description: "National #1 award presented by Daikin India to Sri Comfort Air Products & Services for securing the highest VRV sales performance across all dealers nationwide.",
-      image: "/images/awards/daikin-all-india-vrv.webp",
-      alt: "Daikin India Highest VRV Sales Performance Award 2011 All India Trophy",
+      citation: "Dealer Awards 2018 — Highest VRV Sales Award, Hyderabad Branch",
+      description: "Conferred at the Daikin Dealer Awards 2018 to Sri Comfort Air Products & Services for the highest VRV sales in the Hyderabad Branch.",
+      image: "/images/awards/daikin-highest-vrv-2018.webp",
+      alt: "Daikin Dealer Awards 2018 Highest VRV Sales Award Hyderabad Branch crystal trophy",
+    },
+    {
+      id: "outstanding-vrv-sales-2017",
+      year: "2017",
+      title: "Outstanding VRV Sales Award",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards",
+      scope: "Hyderabad Branch",
+      category: "VRV Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Dealer Awards — Outstanding VRV Sales Award 2017, Hyderabad Branch",
+      description: "Conferred by Daikin to Sri Comfort Air Products & Services for outstanding VRV sales performance in the Hyderabad Branch.",
+      image: "/images/awards/daikin-outstanding-vrv-2017.webp",
+      alt: "Daikin Dealer Awards Outstanding VRV Sales Award 2017 Hyderabad Branch trophy",
     },
     {
       id: "highest-vrv-sales-2016",
@@ -109,7 +295,7 @@ export const awardsSection = {
       presenter: "Daikin Airconditioning India",
       event: "Daikin Dealer Meet 2017",
       scope: "Hyderabad Branch",
-      category: "All India Awards",
+      category: "VRV Awards",
       recipient: "Sri Comforts Air Products & Services",
       citation: "Highest VRV Sales Award 2016 — Hyderabad Branch",
       description: "Awarded at Daikin Dealer Meet 2017 to Sri Comforts Air Products & Services for achieving highest sales of Daikin VRV systems in the Hyderabad Branch.",
@@ -123,12 +309,40 @@ export const awardsSection = {
       presenter: "Daikin Airconditioning India",
       event: "Daikin Dealer Meet 2017",
       scope: "Hyderabad Branch",
+      category: "Split & Room AC Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Daikin Dealer Meet 2017 — Highest Service Quality Award for Ducted & Non-Ducted Splits 2016, Hyderabad Branch",
+      description: "Awarded at Daikin Dealer Meet 2017 to Sri Comfort Air Products & Services for the highest service quality on ducted and non-ducted split air conditioners.",
+      image: "/images/awards/daikin-service-quality-2016.webp",
+      alt: "Daikin Dealer Meet 2017 Highest Service Quality Award for Ducted & Non-Ducted Splits 2016 Hyderabad Branch trophy",
+    },
+    {
+      id: "all-india-highest-service-quality-2015",
+      year: "2015",
+      title: "Highest Service Quality Award for Ducted & Non-Ducted Splits",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards",
+      scope: "All India",
       category: "All India Awards",
       recipient: "Sri Comfort Air Products & Services",
-      citation: "Highest Service Quality Award for Ducted & Non-Ducted Splits 2016 — Hyderabad Branch",
-      description: "Awarded at Daikin Dealer Meet 2017 to Sri Comfort Air Products & Services for achieving highest service quality for ducted and split air conditioning systems.",
-      image: "/images/awards/daikin-service-quality-2016.webp",
-      alt: "Daikin Dealer Meet 2017 Highest Service Quality Award for Ducted & Non-Ducted Splits 2016 Trophy",
+      citation: "Highest Service Quality Award for Ducted & Non-Ducted Splits 2015 — All India",
+      description: "National recognition from Daikin to Sri Comfort Air Products & Services for the highest service quality on ducted and non-ducted splits across India.",
+      image: "/images/awards/daikin-all-india-service-quality-2015.webp",
+      alt: "Daikin Highest Service Quality Award for Ducted & Non-Ducted Splits 2015 All India trophy",
+    },
+    {
+      id: "highest-service-quality-hyderabad-2015",
+      year: "2015",
+      title: "Highest Service Quality Award for Ducted & Non-Ducted Splits",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Dealer Awards",
+      scope: "Hyderabad Branch",
+      category: "Split & Room AC Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Highest Service Quality Award for Ducted & Non-Ducted Splits 2015 — Hyderabad Branch",
+      description: "Conferred by Daikin to Sri Comfort Air Products & Services for the highest service quality on ducted and non-ducted splits in the Hyderabad Branch.",
+      image: "/images/awards/daikin-service-quality-2015.webp",
+      alt: "Daikin Highest Service Quality Award for Ducted & Non-Ducted Splits 2015 Hyderabad Branch trophy",
     },
     {
       id: "highest-service-quality-2014",
@@ -137,7 +351,7 @@ export const awardsSection = {
       presenter: "Daikin Airconditioning India",
       event: "Daikin Dealer Meet",
       scope: "Hyderabad Branch",
-      category: "All India Awards",
+      category: "Split & Room AC Awards",
       recipient: "Sri Comfort Air Products & Services",
       citation: "Highest Service Quality Award for Ducted & Non-Ducted Splits 2014 — Hyderabad Branch",
       description: "Conferred by Daikin at the Annual Dealer Meet to Sri Comfort Air Products & Services for top service quality performance in ducted and split systems.",
@@ -155,8 +369,64 @@ export const awardsSection = {
       recipient: "Sri Comfort Air Products & Services",
       citation: "Highest VRV Sales Award 2014 — Hyderabad Branch",
       description: "Conferred at Daikin Dealer Meet 2015 to Sri Comfort Air Products & Services for leading regional sales of Daikin VRV air conditioning systems.",
-      image: "/images/awards/daikin-highest-vrv-sales-2014.webp",
-      alt: "Daikin Dealer Meet 2015 Highest VRV Sales Award 2014 Trophy",
+      image: "/images/awards/daikin-highest-vrv-2014.webp",
+      alt: "Daikin Dealer Meet 2015 Highest VRV Sales Award 2014 Hyderabad Branch trophy",
+    },
+    {
+      id: "all-india-vrv-champion-2011",
+      year: "2011–12",
+      title: "Daikin India Highest VRV Sales Performance Award",
+      presenter: "Daikin India",
+      event: "Daikin National Annual Convention",
+      scope: "All India",
+      category: "All India Awards",
+      recipient: "Sri Comfort Air Products & Services, Hyderabad",
+      citation: "Daikin India Highest VRV Sales Performance Award 2011 — All India",
+      description: "National #1 award presented by Daikin India to Sri Comfort Air Products & Services for the highest VRV sales performance across all dealers nationwide.",
+      image: "/images/awards/daikin-all-india-vrv-2011.webp",
+      alt: "Daikin India Highest VRV Sales Performance Award 2011 All India globe trophy",
+    },
+    {
+      id: "daikin-md-club-platinum-2011",
+      year: "2011–12",
+      title: "Daikin MD Club for Platinum Member",
+      presenter: "Managing Director, Daikin India",
+      event: "Daikin MD Club Recognition",
+      scope: "Platinum Member Tier",
+      category: "All India Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "MD Club for Platinum Member 2011-12 — Sri Comfort Air Products & Services",
+      description: "Conferred directly by the Managing Director of Daikin India recognizing Sri Comfort Air Products & Services as a certified Platinum Member in the Daikin MD Club.",
+      image: "/images/awards/daikin-md-club-platinum.webp",
+      alt: "Daikin MD Club for Platinum Member 2011-12 Trophy",
+    },
+    {
+      id: "all-india-outstanding-vrv-performance-2010",
+      year: "2010",
+      title: "Daikin India Outstanding VRV Sales Performance Award",
+      presenter: "Managing Director, Daikin India",
+      event: "Daikin Dealer Awards 2010",
+      scope: "All India",
+      category: "All India Awards",
+      recipient: "Sri Comfort Air Products & Services",
+      citation: "Daikin India Outstanding VRV Sales Performance Award 2010 — All India",
+      description: "National recognition from Daikin India, signed by the Managing Director, to Sri Comfort Air Products & Services for outstanding VRV sales performance.",
+      image: "/images/awards/daikin-all-india-vrv-2010.webp",
+      alt: "Daikin Dealer Awards 2010 Outstanding VRV Sales Performance Award All India trophy",
+    },
+    {
+      id: "vrv-sales-performance-2009",
+      year: "2009",
+      title: "Daikin India VRV Sales Performance Award",
+      presenter: "Managing Director, Daikin India",
+      event: "Daikin Dealer Awards",
+      scope: "Hyderabad Branch",
+      category: "VRV Awards",
+      recipient: "Sri Comfort Air Products & Services, Hyderabad",
+      citation: "Daikin India VRV Sales Performance Award 2009 — Highest Sales Performance, Hyderabad Branch",
+      description: "Presented by Daikin India to Sri Comfort Air Products & Services for the highest VRV sales performance in the Hyderabad Branch.",
+      image: "/images/awards/daikin-vrv-sales-2009.webp",
+      alt: "Daikin India VRV Sales Performance Award 2009 Hyderabad Branch trophy",
     },
     {
       id: "quality-effort-vrv-2009",
@@ -173,18 +443,32 @@ export const awardsSection = {
       alt: "Daikin Power of Excellence Quality Effort for VRV System Trophy",
     },
     {
-      id: "daikin-md-club-platinum-2011",
-      year: "2011–12",
-      title: "Daikin MD Club for Platinum Member",
-      presenter: "Managing Director, Daikin India",
-      event: "Daikin MD Club Recognition",
+      id: "power-of-excellence-second-position-2008",
+      year: "2008–09",
+      title: "Power of Excellence — Second Position, Ducted & Non-Ducted Splits",
+      presenter: "Daikin Airconditioning India",
+      event: "Daikin Power of Excellence",
+      scope: "Hyderabad Region",
+      category: "Split & Room AC Awards",
+      recipient: "Sri Comfort Air Products & Services, Hyderabad",
+      citation: "Awarded for Second Position, Ducted & Non-Ducted Splits — Hyderabad Region",
+      description: "Daikin salutes the exemplary \u201cPower of Excellence\u201d displayed by Sri Comfort Air Products & Services, Hyderabad, with a second-position award for ducted and non-ducted split air conditioners.",
+      image: "/images/awards/daikin-power-of-excellence-second-2008.webp",
+      alt: "Daikin Power of Excellence Second Position Ducted & Non-Ducted Splits Hyderabad Region crystal trophy",
+    },
+    {
+      id: "daikin-md-club-platinum-2008",
+      year: "2008–09",
+      title: "Daikin MD Club — Platinum Member",
+      presenter: "Toshiki Hayashi, Managing Director, Daikin India",
+      event: "Daikin MD Club Induction",
       scope: "Platinum Member Tier",
       category: "All India Awards",
-      recipient: "Sri Comfort Air Products & Services",
-      citation: "MD Club for Platinum Member 2011-12 — Sri Comfort Air Products & Services",
-      description: "Conferred directly by the Managing Director of Daikin India recognizing Sri Comfort Air Products & Services as a certified Platinum Member in the Daikin MD Club.",
-      image: "/images/awards/daikin-md-club-platinum.webp",
-      alt: "Daikin MD Club for Platinum Member 2011-12 Trophy",
+      recipient: "Sri Comfort Air Products & Services, Hyderabad",
+      citation: "Daikin is proud to induct Sri Comfort Air Product & Services, Hyderabad in the MD Club as a \u201cPlatinum Member\u201d for the period 2008-09",
+      description: "Signed by Toshiki Hayashi, Managing Director of Daikin India, inducting Sri Comfort Air Products & Services into the Daikin MD Club as a Platinum Member for 2008\u201309.",
+      image: "/images/awards/daikin-md-club-platinum-2008.webp",
+      alt: "Daikin MD Club Platinum Member 2008-09 crystal and gold plaque",
     },
   ] satisfies AwardItem[],
 } as const;

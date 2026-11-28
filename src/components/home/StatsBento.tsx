@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { statsBento, type StatsBentoItem } from "@/data/homepage";
+import { statsBento as defaultStats, type StatsBentoItem } from "@/data/homepage";
 import { BRAND_NAME } from "@/lib/brand";
 import { registerGsap } from "@/lib/gsap/register";
 import styles from "./stats-bento.module.css";
@@ -55,7 +55,11 @@ function getGatherOffset(
   };
 }
 
-export function StatsBento() {
+type StatsBentoProps = {
+  items?: readonly StatsBentoItem[];
+};
+
+export function StatsBento({ items = defaultStats.items }: StatsBentoProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
@@ -181,7 +185,7 @@ export function StatsBento() {
       data-motion-ignore
     >
       <div ref={gridRef} className={styles.grid}>
-        {statsBento.items.map((item, index) => (
+        {items.map((item, index) => (
           <article
             key={item.id}
             ref={(element) => {

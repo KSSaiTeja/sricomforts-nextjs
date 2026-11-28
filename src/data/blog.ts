@@ -1,3 +1,5 @@
+import type { DefaultTypedEditorState } from "@payloadcms/richtext-lexical";
+
 import {
   aboutWorkImage,
   homeFullscreenImage,
@@ -7,12 +9,8 @@ import {
   solutionMeshImage,
 } from "@/lib/assets/localPaths";
 
-export type BlogCategorySlug =
-  | "sustainability"
-  | "maintenance-and-tips"
-  | "energy-efficiency"
-  | "buying-guides"
-  | "project-spotlights";
+/** Category slug. Editors can add new categories in the CMS, so this is a plain string. */
+export type BlogCategorySlug = string;
 
 export type BlogCategory = {
   slug: BlogCategorySlug;
@@ -26,7 +24,12 @@ export type BlogPost = {
   category: BlogCategorySlug;
   date: string;
   image: { src: string; alt: string };
+  /** Plain paragraphs (static data). Empty when `richBody` is set. */
   body: string[];
+  /** Lexical rich-text state when the article comes from the CMS. */
+  richBody?: DefaultTypedEditorState;
+  /** Optional SEO description (CMS only); falls back to `excerpt`. */
+  seoDescription?: string;
 };
 
 export const blogCategories: BlogCategory[] = [

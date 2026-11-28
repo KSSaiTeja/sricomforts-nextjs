@@ -5,19 +5,18 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   BLOG_PAGE_SIZE,
-  blogCategories,
-  blogPosts,
   formatBlogDate,
-  getCategoryLabel,
+  type BlogCategory,
   type BlogCategorySlug,
   type BlogPost,
 } from "@/data/blog";
 
 type BlogCardProps = {
   post: BlogPost;
+  categoryLabel: string;
 };
 
-export function BlogCard({ post }: BlogCardProps) {
+export function BlogCard({ post, categoryLabel }: BlogCardProps) {
   return (
     <article className="blog-card">
       <div className="blog-card__wrapper">
@@ -40,7 +39,7 @@ export function BlogCard({ post }: BlogCardProps) {
           </div>
         </Link>
         <div className="blog-card__content">
-          <p className="blog-card__category">{getCategoryLabel(post.category)}</p>
+          <p className="blog-card__category">{categoryLabel}</p>
           <Link href={`/blog/${post.slug}`} className="blog-card__title-link">
             <h3 className="blog-card__title">{post.title}</h3>
           </Link>
@@ -55,11 +54,15 @@ export function BlogCard({ post }: BlogCardProps) {
 }
 
 type BlogListingProps = {
+  posts: BlogPost[];
+  categories: BlogCategory[];
   initialCategory?: BlogCategorySlug;
   title?: string;
 };
 
 export function BlogListing({
+  posts,
+  categories,
   initialCategory,
   title = "All Articles",
 }: BlogListingProps) {
@@ -74,7 +77,7 @@ export function BlogListing({
 
   const filtered = useMemo(() => {
     const q = submittedQuery.trim().toLowerCase();
-    let list = blogPosts.filter((post) => {
+    let list = posts.filter((post) => {
       const categoryOk = category === "all" || post.category === category;
       const queryOk =
         !q ||
@@ -89,7 +92,7 @@ export function BlogListing({
     });
 
     return list;
-  }, [category, sort, submittedQuery]);
+  }, [posts, category, sort, submittedQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / BLOG_PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -98,10 +101,15 @@ export function BlogListing({
     safePage * BLOG_PAGE_SIZE,
   );
 
+  const categoryLabels = useMemo(
+    () => new Map(categories.map((item) => [item.slug, item.label])),
+    [categories],
+  );
+
   const topicLabel =
     category === "all"
       ? "Topic"
-      : blogCategories.find((c) => c.slug === category)?.label ?? "Topic";
+      : categories.find((c) => c.slug === category)?.label ?? "Topic";
 
   return (
     <section className="blog-listing">
@@ -149,7 +157,7 @@ export function BlogListing({
                   All topics
                 </button>
               </li>
-              {blogCategories.map((item) => (
+              {categories.map((item) => (
                 <li key={item.slug} role="option" aria-selected={category === item.slug}>
                   <button
                     type="button"
@@ -223,7 +231,11 @@ export function BlogListing({
         ) : (
           <div className="blog-listing__grid">
             {pageItems.map((post) => (
-              <BlogCard key={post.slug} post={post} />
+              <BlogCard
+                key={post.slug}
+                post={post}
+                categoryLabel={categoryLabels.get(post.category) ?? post.category}
+              />
             ))}
           </div>
         )}

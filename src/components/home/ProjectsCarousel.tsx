@@ -71,8 +71,11 @@ function ProjectCard({
   );
 }
 
-export function ProjectsCarousel() {
-  const items = projectShowcase.items;
+type ProjectsCarouselProps = {
+  items?: readonly ProjectShowcaseItem[];
+};
+
+export function ProjectsCarousel({ items = projectShowcase.items }: ProjectsCarouselProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);

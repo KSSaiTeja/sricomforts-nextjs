@@ -549,3 +549,152 @@
     width: 11.8125rem;
   }
 }
+
+/* —— Apply button (now a <button>) —— */
+button.career-job__apply {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* —— Application dialog (opens from Apply, submits via mailto:) —— */
+.career-apply {
+  background: transparent;
+  border: 0;
+  color: var(--color-brand-ink);
+  height: 100%;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+}
+
+.career-apply:not([open]) {
+  display: none;
+}
+
+.career-apply[open] {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.career-apply::backdrop {
+  background: rgb(5 24 36 / 70%);
+  backdrop-filter: blur(4px);
+}
+
+.career-apply__panel {
+  background: var(--color-neutral-white);
+  border-radius: 12px;
+  box-sizing: border-box;
+  max-height: calc(100svh - 2rem);
+  max-width: 44rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem 1.5rem 2.25rem;
+  position: relative;
+  width: calc(100% - 2rem);
+}
+
+@media (min-width: 768px) {
+  .career-apply__panel {
+    padding: 3rem 3rem 3.25rem;
+  }
+}
+
+.career-apply__close {
+  appearance: none;
+  background: var(--color-brand-ink-alpha-05);
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-brand-ink);
+  cursor: pointer;
+  font-size: 1.5rem;
+  height: 2.5rem;
+  line-height: 1;
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 2.5rem;
+}
+
+.career-apply__close:hover,
+.career-apply__close:focus-visible {
+  background: var(--color-brand-ink);
+  color: var(--color-neutral-white);
+}
+
+.career-apply__title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0 3rem 0.75rem 0;
+}
+
+.career-apply__intro {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 1.25rem;
+  opacity: 0.75;
+}
+
+.career-apply__role-note {
+  opacity: 0.6;
+}
+
+.career-apply__grid {
+  margin-top: 1.75rem;
+  row-gap: 1.75rem;
+}
+
+.career-apply__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.career-apply__submit {
+  appearance: none;
+  background: var(--color-brand-ink);
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-neutral-white);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12375rem;
+  padding: 1.25rem 2.5rem;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease;
+}
+
+.career-apply__submit:hover,
+.career-apply__submit:focus-visible {
+  background: var(--color-brand-accent);
+}
+
+.career-apply__hint {
+  flex: 1 1 14rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin: 0;
+  opacity: 0.55;
+}
+
+.career-apply__link {
+  color: var(--color-brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.career-apply__done .career-apply__submit {
+  margin-top: 0.5rem;
+}

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AboutSectionIntro } from "@/components/about/AboutSectionIntro";
 import { CrossFlicker } from "@/components/home/CrossFlicker";
@@ -9,15 +8,9 @@ import { LogoBorderCell } from "@/components/home/LogoBorderCell";
 import { NotchSection } from "@/components/home/NotchSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import {
-  careerCultureIntro,
-  careerDepartments,
-  careerHero,
-  careerJobBoardHeading,
-  careerJobs,
-  careerLocations,
-  type CareerJob,
-} from "@/data/careers";
+import { CareerApplyDialog } from "@/components/career/CareerApplyDialog";
+import type { CareersContent } from "@/cms/content/types";
+import type { CareerJob } from "@/data/careers";
 import { useSvh } from "@/hooks/useSvh";
 
 function JobDecorators() {
@@ -33,7 +26,7 @@ function JobDecorators() {
   );
 }
 
-function JobRow({ job }: { job: CareerJob }) {
+function JobRow({ job, onApply }: { job: CareerJob; onApply: (job: CareerJob) => void }) {
   const subtitle = `${job.department} | ${job.employmentType} | ${job.location}`;
 
   return (
@@ -50,13 +43,14 @@ function JobRow({ job }: { job: CareerJob }) {
             <div className="career-job__meta">{subtitle}</div>
           </div>
           <div className="career-job__cta">
-            <Link
-              href={job.href}
+            <button
+              type="button"
               className="career-job__apply button label-4"
               aria-label={`Apply for ${job.title}`}
+              onClick={() => onApply(job)}
             >
               <span className="link-active">Apply</span>
-            </Link>
+            </button>
           </div>
         </div>
       </LogoBorderCell>
@@ -83,28 +77,30 @@ function FilterChip({
   );
 }
 
-function JobBoard() {
+function JobBoard({ content }: { content: CareersContent }) {
+  const { jobs, jobBoardHeading, apply } = content;
   const [locations, setLocations] = useState<string[]>([]);
   const [departments, setDepartments] = useState<string[]>([]);
+  const [applyJob, setApplyJob] = useState<CareerJob | null>(null);
 
   const toggle = (value: string, list: string[], setList: (next: string[]) => void) => {
     setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
   };
 
   const filtered = useMemo(() => {
-    return careerJobs.filter((job) => {
+    return jobs.filter((job) => {
       const locationOk = locations.length === 0 || locations.includes(job.location);
       const departmentOk =
         departments.length === 0 || departments.includes(job.department);
       return locationOk && departmentOk;
     });
-  }, [locations, departments]);
+  }, [jobs, locations, departments]);
 
   return (
     <section className="career-job-board" aria-labelledby="career-jobs-heading">
       <div className="career-board-layout">
         <div className="career-board-layout__heading">
-          <h3 id="career-jobs-heading">{careerJobBoardHeading}</h3>
+          <h3 id="career-jobs-heading">{jobBoardHeading}</h3>
         </div>
 
         <div className="career-board-layout__content">
@@ -112,7 +108,7 @@ function JobBoard() {
             <fieldset className="career-filter-group">
               <legend>Locations</legend>
               <div className="career-filters career-filters--locations">
-                {careerLocations.map((location) => (
+                {content.locations.map((location) => (
                   <FilterChip
                     key={location}
                     label={location}
@@ -126,7 +122,7 @@ function JobBoard() {
             <fieldset className="career-filter-group">
               <legend>Departments</legend>
               <div className="career-filters career-filters--departments">
-                {careerDepartments.map((department) => (
+                {content.departments.map((department) => (
                   <FilterChip
                     key={department}
                     label={department}
@@ -144,18 +140,26 @@ function JobBoard() {
             ) : (
               <ul className="career-job-board__list">
                 {filtered.map((job) => (
-                  <JobRow key={job.id} job={job} />
+                  <JobRow key={job.id} job={job} onApply={setApplyJob} />
                 ))}
               </ul>
             )}
           </div>
         </div>
       </div>
+
+      <CareerApplyDialog
+        job={applyJob}
+        jobs={jobs}
+        email={apply.email}
+        intro={apply.intro}
+        onClose={() => setApplyJob(null)}
+      />
     </section>
   );
 }
 
-export function CareerPage() {
+export function CareerPage({ content }: { content: CareersContent }) {
   useSvh();
 
   return (
@@ -168,8 +172,8 @@ export function CareerPage() {
               <div className="career-hero">
                 <div className="career-hero__media">
                   <Image
-                    src={careerHero.image.src}
-                    alt={careerHero.image.alt}
+                    src={content.hero.src}
+                    alt={content.hero.alt}
                     fill
                     priority
                     sizes="100vw"
@@ -179,8 +183,8 @@ export function CareerPage() {
               </div>
             </NotchSection>
 
-            <AboutSectionIntro data={careerCultureIntro} />
-            <JobBoard />
+            <AboutSectionIntro data={content.culture} />
+            <JobBoard content={content} />
           </div>
           <SiteFooter static />
         </div>

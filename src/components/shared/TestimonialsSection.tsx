@@ -11,8 +11,9 @@ import { BrandText } from "@/components/brand/BrandText";
 import { useHorizontalDragScroll } from "@/hooks/useHorizontalDragScroll";
 import {
   testimonials as defaultTestimonials,
-  testimonialsSection,
+  testimonialsSection as defaultSection,
   type Testimonial,
+  type TestimonialsSectionData,
 } from "@/data/testimonials";
 import styles from "./testimonials.module.css";
 
@@ -21,6 +22,7 @@ const CARD_GAP = 24;
 
 type TestimonialsSectionProps = {
   items?: Testimonial[];
+  section?: TestimonialsSectionData;
 };
 
 function StarIcon() {
@@ -141,6 +143,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 
 export function TestimonialsSection({
   items = defaultTestimonials,
+  section: testimonialsSection = defaultSection,
 }: TestimonialsSectionProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);

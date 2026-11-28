@@ -105,7 +105,14 @@ export const statsBento = {
   ],
 } as const;
 
-export type StatsBentoItem = (typeof statsBento.items)[number];
+export type StatsBentoItem = {
+  id: string;
+  tone: string;
+  from: "left" | "center" | "right";
+  title: string;
+  accent?: string;
+  body: string;
+};
 
 export const featuresSteps = {
   items: [

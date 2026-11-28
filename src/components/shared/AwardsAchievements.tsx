@@ -4,9 +4,11 @@ import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import { BrandText } from "@/components/brand/BrandText";
 import {
-  awardsSection,
-  experienceSection,
+  awardsSection as defaultAwardsSection,
+  experienceSection as defaultExperienceSection,
   type AwardItem,
+  type AwardsSectionData,
+  type ExperienceSectionData,
 } from "@/data/awards";
 import { useHorizontalDragScroll } from "@/hooks/useHorizontalDragScroll";
 import styles from "./awards-achievements.module.css";
@@ -121,9 +123,15 @@ function ChevronIcon({ direction }: { direction: "prev" | "next" }) {
 
 type AwardsAchievementsProps = {
   id?: string;
+  experience?: ExperienceSectionData;
+  awards?: AwardsSectionData;
 };
 
-export function AwardsAchievements({ id }: AwardsAchievementsProps) {
+export function AwardsAchievements({
+  id,
+  experience: experienceSection = defaultExperienceSection,
+  awards: awardsSection = defaultAwardsSection,
+}: AwardsAchievementsProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -174,7 +182,7 @@ export function AwardsAchievements({ id }: AwardsAchievementsProps) {
           <div className={styles.yearsCard} data-motion-item>
             <Image
               src={experienceSection.yearsImage}
-              alt="25 years since 2001"
+              alt={`${experienceSection.years} years since 2001`}
               width={512}
               height={512}
               className={styles.yearsBadge}

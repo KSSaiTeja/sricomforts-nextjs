@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { BrandText } from "@/components/brand/BrandText";
+import { useCmsSite } from "@/components/cms/CmsSiteProvider";
 import { FullLogo } from "@/components/brand/FullLogo";
 import { NavDropdownPanel, NavDropdownTrigger } from "@/components/layout/NavDropdown";
 import { usePreloader } from "@/components/preloader/PreloaderProvider";
-import { navigation, siteContact } from "@/data/navigation";
 import { registerGsap } from "@/lib/gsap/register";
 
 function DrawerChevron({ className }: { className?: string }) {
@@ -35,6 +35,7 @@ function DrawerChevron({ className }: { className?: string }) {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { navigation, siteContact } = useCmsSite();
   const { isLoaded, isAnimating } = usePreloader();
   const isHome = pathname === "/";
   const headerRef = useRef<HTMLElement>(null);

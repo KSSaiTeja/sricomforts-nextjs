@@ -1,7 +1,8 @@
 "use client";
 
-import { type CSSProperties, type FormEvent, useCallback, useRef, useState } from "react";
+import { type CSSProperties, type FormEvent, useCallback, useMemo, useRef, useState } from "react";
 import { BrandText } from "@/components/brand/BrandText";
+import type { ContactFormContent } from "@/cms/content/types";
 import { formSection } from "@/data/homepage";
 import { useAnimatedStrong } from "@/hooks/useAnimatedStrong";
 
@@ -18,7 +19,7 @@ type FieldConfig = {
   options?: readonly string[];
 };
 
-const fields: FieldConfig[] = [
+const buildFields = (helpOptions: readonly string[]): FieldConfig[] => [
   {
     id: "f-name",
     name: "name",
@@ -73,7 +74,7 @@ const fields: FieldConfig[] = [
     type: "select",
     required: true,
     width: "full",
-    options: formSection.helpOptions,
+    options: helpOptions,
   },
 ];
 
@@ -82,11 +83,27 @@ function RequiredMark({ required }: { required?: boolean }) {
   return <span> *</span>;
 }
 
-type FormReferenceProps = {
-  paddingTop?: "none" | "lg" | "xl" | "header";
+/** Home-page default; the Contact page passes CMS-managed copy instead. */
+const defaultContent: ContactFormContent = {
+  title: [...formSection.title],
+  subtitle: formSection.subtitle,
+  bullets: [...formSection.bullets],
+  trusted: formSection.trusted,
+  logoStripe: formSection.logoStripe,
+  helpOptions: [...formSection.helpOptions],
+  successMessage: formSection.successMessage,
 };
 
-export function FormReference({ paddingTop = "none" }: FormReferenceProps) {
+type FormReferenceProps = {
+  paddingTop?: "none" | "lg" | "xl" | "header";
+  content?: ContactFormContent;
+};
+
+export function FormReference({
+  paddingTop = "none",
+  content = defaultContent,
+}: FormReferenceProps) {
+  const fields = useMemo(() => buildFields(content.helpOptions), [content.helpOptions]);
   const formRef = useRef<HTMLFormElement>(null);
   const [canSubmit, setCanSubmit] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -127,7 +144,7 @@ export function FormReference({ paddingTop = "none" }: FormReferenceProps) {
       <div className="form-reference__container">
         <div className="form-wrapper form-wrapper--dark">
           <div ref={headerRef} className="form-title animated-strong">
-            {formSection.title.map((line) => (
+            {content.title.map((line) => (
               <h2 key={line} className="title-h2">
                 <strong>{line}</strong>
               </h2>
@@ -139,11 +156,11 @@ export function FormReference({ paddingTop = "none" }: FormReferenceProps) {
               <div className="form-info animated-strong">
                 <p>
                   <span>
-                    <BrandText>{formSection.subtitle}</BrandText>
+                    <BrandText>{content.subtitle}</BrandText>
                   </span>
                 </p>
                 <ul className="unordered-list">
-                  {formSection.bullets.map((bullet) => (
+                  {content.bullets.map((bullet) => (
                     <li key={bullet}>
                       <p>
                         <span>{bullet}</span>
@@ -154,11 +171,11 @@ export function FormReference({ paddingTop = "none" }: FormReferenceProps) {
                 <p>
                   <br />
                   <br />
-                  <span style={{ color: "#7F7F7F" }}>{formSection.trusted}</span>
+                  <span style={{ color: "#7F7F7F" }}>{content.trusted}</span>
                 </p>
                 <p>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={formSection.logoStripe} alt="" />
+                  <img src={content.logoStripe} alt="" />
                 </p>
               </div>
             </div>
@@ -167,7 +184,7 @@ export function FormReference({ paddingTop = "none" }: FormReferenceProps) {
               {isSubmitted ? (
                 <div className="message-full-replacement">
                   <div className="message-card message-card--success">
-                    <p className="message-card__text">{formSection.successMessage}</p>
+                    <p className="message-card__text">{content.successMessage}</p>
                     <button
                       type="button"
                       className="message-card__button message-card__button--secondary label-4"

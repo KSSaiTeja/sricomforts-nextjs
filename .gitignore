@@ -76,7 +76,9 @@ graphify-out/.graphify_transcripts.json
 terminal-industries-clone/
 website-refs/
 /assets/
-/scripts/
+# Keep seed-cms.ts tracked; ignore one-off local generators under scripts/
+/scripts/*
+!/scripts/seed-cms.ts
 
 # Temp imports / staging
 .tmp/
@@ -88,3 +90,9 @@ website-refs/
 *.swo
 *.ses
 *~
+
+# Payload CMS local
+/media
+/payload.db
+/payload.db-*
+.env.local

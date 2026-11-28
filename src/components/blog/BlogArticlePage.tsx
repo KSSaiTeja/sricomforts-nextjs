@@ -4,18 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import {
-  formatBlogDate,
-  getCategoryLabel,
-  type BlogPost,
-} from "@/data/blog";
+import { RichText } from "@payloadcms/richtext-lexical/react";
+import { formatBlogDate, type BlogPost } from "@/data/blog";
 import { useSvh } from "@/hooks/useSvh";
 
 type BlogArticlePageProps = {
   post: BlogPost;
+  categoryLabel: string;
 };
 
-export function BlogArticlePage({ post }: BlogArticlePageProps) {
+export function BlogArticlePage({ post, categoryLabel }: BlogArticlePageProps) {
   useSvh();
 
   return (
@@ -40,7 +38,7 @@ export function BlogArticlePage({ post }: BlogArticlePageProps) {
                       href={`/blog/category/${post.category}`}
                       className="blog-breadcrumbs__link"
                     >
-                      {getCategoryLabel(post.category)}
+                      {categoryLabel}
                     </Link>
                     <span className="blog-breadcrumbs__sep" aria-hidden="true">
                       /
@@ -54,7 +52,7 @@ export function BlogArticlePage({ post }: BlogArticlePageProps) {
                 </ol>
               </nav>
 
-              <p className="blog-article__category">{getCategoryLabel(post.category)}</p>
+              <p className="blog-article__category">{categoryLabel}</p>
               <h1 className="blog-article__title">{post.title}</h1>
               <time className="blog-article__date" dateTime={post.date}>
                 {formatBlogDate(post.date)}
@@ -72,9 +70,13 @@ export function BlogArticlePage({ post }: BlogArticlePageProps) {
               </div>
 
               <div className="blog-article__body">
-                {post.body.map((paragraph) => (
-                  <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-                ))}
+                {post.richBody ? (
+                  <RichText data={post.richBody} disableContainer />
+                ) : (
+                  post.body.map((paragraph) => (
+                    <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                  ))
+                )}
               </div>
 
               <Link href="/blog" className="blog-article__back label-4">
