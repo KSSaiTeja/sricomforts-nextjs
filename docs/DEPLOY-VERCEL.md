@@ -42,6 +42,8 @@ If both Blob and R2 settings exist, R2 wins. Leave the `R2_*` variables unset on
 - Code changes go through a pull request. CI must pass before you merge.
 - A schema change needs a committed migration. Run `npm run migrate:create -- <name>` against a local Postgres. The header of [`scripts/migrate-create.ts`](../scripts/migrate-create.ts) lists the exact steps. The dev server needs a correctly shaped dummy `BLOB_READ_WRITE_TOKEN`, otherwise the generated migration drops the media `_objectKey` column.
 
+- Payload's import map (`src/app/(payload)/admin/importMap.js`) must contain `@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler`. The Blob plugin only runs when `BLOB_READ_WRITE_TOKEN` is set, so the map is easy to generate without it. If the entry is missing, `/admin` renders a blank page on Vercel. Check the map after upgrading Payload or changing storage settings.
+
 ## Rollback
 
 - **Content only:** set `CMS_MODE=static` in Vercel and redeploy. The site then serves the built-in content and ignores the database.

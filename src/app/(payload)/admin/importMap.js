@@ -26,6 +26,7 @@ import { AdminLogo as AdminLogo_bad380e16bec361ca9674776a1d26c16 } from '../../.
 import { ForceLightTheme as ForceLightTheme_575002dc733a6e0dcc62ba7aa77921d1 } from '../../../components/cms/ForceLightTheme'
 import { PasswordRevealProvider as PasswordRevealProvider_cc1459c197df8b315b9e64393305c8a6 } from '../../../components/cms/PasswordRevealProvider'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -56,5 +57,6 @@ export const importMap = {
   "/components/cms/AdminLogo#AdminLogo": AdminLogo_bad380e16bec361ca9674776a1d26c16,
   "/components/cms/ForceLightTheme#ForceLightTheme": ForceLightTheme_575002dc733a6e0dcc62ba7aa77921d1,
   "/components/cms/PasswordRevealProvider#PasswordRevealProvider": PasswordRevealProvider_cc1459c197df8b315b9e64393305c8a6,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
 }
