@@ -5,6 +5,9 @@ export const CMS_TAGS = {
   footer: "cms:footer",
   siteSettings: "cms:site-settings",
   media: "cms:media",
+  blog: "cms:blog",
+  careers: "cms:careers",
+  contact: "cms:contact",
 } as const;
 
 export type CmsTag = (typeof CMS_TAGS)[keyof typeof CMS_TAGS];

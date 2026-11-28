@@ -7,8 +7,13 @@ import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
 
+import { BlogCategories } from "./collections/BlogCategories";
+import { BlogPosts } from "./collections/BlogPosts";
+import { Jobs } from "./collections/Jobs";
 import { Media } from "./collections/Media";
 import { Users } from "./collections/Users";
+import { CareersPage } from "./globals/CareersPage";
+import { ContactPage } from "./globals/ContactPage";
 import { Footer } from "./globals/Footer";
 import { Navigation } from "./globals/Navigation";
 import { SiteSettings } from "./globals/SiteSettings";
@@ -59,8 +64,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
-  globals: [SiteSettings, Navigation, Footer],
+  collections: [Users, Media, BlogCategories, BlogPosts, Jobs],
+  globals: [SiteSettings, Navigation, Footer, CareersPage, ContactPage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

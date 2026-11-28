@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 
-import { seedSiteChrome } from "@/cms/seedSiteChrome";
+import { seedAll } from "@/cms/seedAll";
 
 /**
  * Local/dev seed endpoint. Disabled in production unless SEED_SECRET matches.
  * POST /api/cms/seed  with header  x-seed-secret: <SEED_SECRET or PAYLOAD_SECRET>
+ *
+ * Safe to re-run: collections and pages that already have content are kept.
+ * Add ?force=1 to overwrite pages/globals (never deletes collection entries).
  */
 export async function POST(request: Request) {
   if (process.env.NODE_ENV === "production") {
@@ -16,11 +19,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await seedSiteChrome();
+    const force = new URL(request.url).searchParams.get("force") === "1";
+    const result = await seedAll({ force });
     return NextResponse.json({
       ...result,
       message:
-        "Seeded site-settings, navigation, and footer. Set CMS_MODE=cms and restart to serve from CMS.",
+        "Seeded site chrome, blog, careers and contact content (existing edits kept unless ?force=1). Set CMS_MODE=cms to serve from CMS.",
     });
   } catch (error) {
     console.error("[cms:seed]", error);

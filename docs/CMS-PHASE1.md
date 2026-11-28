@@ -35,4 +35,4 @@ npm run seed:cms
 
 ## Next (Phase 2)
 
-Blog + Careers (jobs + apply→mailto) + Contact copy collections.
+Done — see [`CMS-PHASE2.md`](./CMS-PHASE2.md).

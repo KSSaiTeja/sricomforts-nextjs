@@ -7,7 +7,8 @@ export type CareerJob = {
   department: string;
   employmentType: string;
   location: string;
-  href: string;
+  /** Optional short description shown in the application form. */
+  description?: string;
 };
 
 export const careerHero = {
@@ -62,7 +63,6 @@ export const careerJobs: CareerJob[] = [
     department: "Company",
     employmentType: "Full-time",
     location: "Hyderabad (Onsite)",
-    href: "/contact",
   },
   {
     id: "hvac-design-engineer",
@@ -70,7 +70,6 @@ export const careerJobs: CareerJob[] = [
     department: "Engineering",
     employmentType: "Full-time",
     location: "Hyderabad (Onsite)",
-    href: "/contact",
   },
   {
     id: "service-technician",
@@ -78,7 +77,6 @@ export const careerJobs: CareerJob[] = [
     department: "Service",
     employmentType: "Full-time",
     location: "Hyderabad (Onsite)",
-    href: "/contact",
   },
   {
     id: "project-coordinator",
@@ -86,7 +84,6 @@ export const careerJobs: CareerJob[] = [
     department: "Engineering",
     employmentType: "Full-time",
     location: "Hyderabad (Onsite)",
-    href: "/contact",
   },
   {
     id: "sales-executive",
@@ -94,7 +91,6 @@ export const careerJobs: CareerJob[] = [
     department: "Sales",
     employmentType: "Full-time",
     location: "Hyderabad (Onsite)",
-    href: "/contact",
   },
   {
     id: "amc-account-manager",
@@ -102,6 +98,12 @@ export const careerJobs: CareerJob[] = [
     department: "Service",
     employmentType: "Full-time",
     location: "Remote / Hybrid",
-    href: "/contact",
   },
 ];
+
+/** Where application emails are addressed. Editable in the CMS (Careers page → Application form). */
+export const careerApply = {
+  email: "careers@sricomforts.com",
+  intro:
+    "Fill in your details and press Submit. Your email app opens with everything pre-filled; attach your CV there and send.",
+} as const;

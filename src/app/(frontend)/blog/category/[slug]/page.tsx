@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getBlogContent } from "@/cms/content/blog";
 import { BlogPage } from "@/components/blog/BlogPage";
-import { getBlogCategory, type BlogCategorySlug } from "@/data/blog";
+
+export const revalidate = 300;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export async function generateStaticParams() {
-  return [
-    { slug: "sustainability" },
-    { slug: "maintenance-and-tips" },
-    { slug: "energy-efficiency" },
-    { slug: "buying-guides" },
-    { slug: "project-spotlights" },
-  ];
+  const { categories } = await getBlogContent();
+  return categories.map((category) => ({ slug: category.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const category = getBlogCategory(slug);
+  const { categories } = await getBlogContent();
+  const category = categories.find((item) => item.slug === slug);
   if (!category) return { title: "Blog | Sri\u00A0Comforts" };
 
   return {
@@ -30,12 +28,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function Page({ params }: PageProps) {
   const { slug } = await params;
-  const category = getBlogCategory(slug);
+  const { posts, categories } = await getBlogContent();
+  const category = categories.find((item) => item.slug === slug);
   if (!category) notFound();
 
   return (
     <BlogPage
-      initialCategory={category.slug as BlogCategorySlug}
+      posts={posts}
+      categories={categories}
+      initialCategory={category.slug}
       title={category.label}
     />
   );

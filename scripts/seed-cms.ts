@@ -1,5 +1,6 @@
 /**
- * Seed Payload globals from `src/data/*`.
+ * Seed Payload content from `src/data/*` (site chrome, blog, careers, contact).
+ * Safe to re-run; add --force to overwrite pages/globals that already have content.
  *
  * Prefer the Next runtime (avoids Payload CLI + tsx/undici issues):
  *   npm run dev
@@ -13,9 +14,11 @@ const base =
   process.env.PAYLOAD_PUBLIC_SERVER_URL ||
   "http://localhost:3000";
 
+const force = process.argv.includes("--force");
+
 async function seedViaHttp() {
   const secret = process.env.SEED_SECRET || process.env.PAYLOAD_SECRET || "";
-  const res = await fetch(`${base}/api/cms/seed`, {
+  const res = await fetch(`${base}/api/cms/seed${force ? "?force=1" : ""}`, {
     method: "POST",
     headers: secret ? { "x-seed-secret": secret } : {},
   });
@@ -34,10 +37,10 @@ async function seedDirect() {
   // Dynamic import keeps this path optional
   const { getPayload } = await import("payload");
   const payloadConfig = (await import("../src/payload.config")).default;
-  const { seedSiteChrome } = await import("../src/cms/seedSiteChrome");
+  const { seedAll } = await import("../src/cms/seedAll");
   // Warm payload
   await getPayload({ config: payloadConfig });
-  await seedSiteChrome();
+  console.log(await seedAll({ force }));
   console.log("Seed complete (direct).");
 }
 

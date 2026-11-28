@@ -141,7 +141,9 @@ Full reasoning: `docs/CMS-IMPLEMENTATION-PLAN.md`.
 
 ## 5. What to do next
 
-**Phase 2 — Blog + Careers + Contact copy** (not started; no collections exist beyond `users`/`media`)
+> **Phase 2 is done (2026-11-28)** — see `docs/CMS-PHASE2.md`. The list below is kept for reference; next up is **Phase 3**.
+
+**Phase 2 — Blog + Careers + Contact copy** (done)
 1. Blog posts + categories collections, matching the existing `/blog`, `/blog/[slug]`, `/blog/category/[slug]` pages and `src/data` content
 2. Careers: jobs collection + apply form → `mailto:`
 3. Contact: copy collection/global; wire the form to Resend later
@@ -158,7 +160,7 @@ Then, per the plan: **Phase 3** Services ×3 + Solutions ×6 · **Phase 4** Abou
 - 27 ESLint **warnings** are intentional for now: `react-hooks/set-state-in-effect`, `refs`, `immutability` were downgraded from errors in `eslint.config.mjs` because GSAP/Lenis/carousel code syncs state in effects. Tidy later, per file.
 - `graphify` CLI was **not installed** on the Mac mini, so `graphify-out/` was not refreshed after the CMS work and may be stale. The repo rule says run `graphify update .` after code edits; install it first if you want that.
 - `src/app/(frontend)/*` is the old `src/app/*` moved; git shows it as deleted + added.
-- Payload admin import map is committed at `src/app/(payload)/admin/importMap.js`; regenerate with `npm run generate:importmap` if admin components change.
+- Payload admin import map is committed at `src/app/(payload)/admin/importMap.js`. **Regenerate it whenever you add a rich-text field or a custom admin component**, otherwise the admin logs `getFromImportMap: PayloadComponent not found`. `npm run generate:importmap` (and `generate:types`) crash on this machine (tsx/undici clash, Node 22 and 26). Workaround: add a temporary route that calls `generateImportMap(await config, { force: true })` from `payload`, hit it once with `next dev` running, then delete the route.
 - The `next dev` process rewrites the managed block in `AGENTS.md`; that edit is committed on purpose.
 - Mobbin MCP was not available in the T3 session earlier; admin UX references are still wanted before heavy admin UI work.
 

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { type FormEvent, useId, useState } from "react";
 import { BrandText } from "@/components/brand/BrandText";
-import { promoBannerDownload } from "@/data/contact";
+import type { ContactContent } from "@/cms/content/types";
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -32,7 +32,7 @@ async function triggerAssetDownload(url: string) {
   }
 }
 
-export function PromoBannerDownload() {
+export function PromoBannerDownload({ content }: { content: ContactContent["promo"] }) {
   const inputId = useId();
   const messageId = useId();
   const [email, setEmail] = useState("");
@@ -63,21 +63,21 @@ export function PromoBannerDownload() {
 
     setIsSubmitted(true);
     setIsSubmitting(false);
-    void triggerAssetDownload(promoBannerDownload.assetUrl);
+    void triggerAssetDownload(content.assetUrl);
   };
 
   return (
     <div className="promo-banner-card is-theme-light">
       <div className="promo-banner-card__inner">
         <div className="promo-banner-card__content">
-          <p className="body-4">{promoBannerDownload.eyebrow}</p>
+          <p className="body-4">{content.eyebrow}</p>
           <h3 className="title-h2">
-            <BrandText>{promoBannerDownload.title}</BrandText>
+            <BrandText>{content.title}</BrandText>
           </h3>
 
           {isSubmitted ? (
             <div className="promo-banner-card__success" role="status">
-              {promoBannerDownload.successMessage}
+              {content.successMessage}
             </div>
           ) : (
             <form
@@ -90,7 +90,7 @@ export function PromoBannerDownload() {
               <div className="promo-banner-card__form-row">
                 <div className="promo-banner-card__field">
                   <label htmlFor={inputId} className="promo-banner-card__label">
-                    {promoBannerDownload.emailLabel} *
+                    {content.emailLabel} *
                   </label>
                   <input
                     id={inputId}
@@ -99,7 +99,7 @@ export function PromoBannerDownload() {
                     name="email"
                     autoComplete="email"
                     required
-                    placeholder={promoBannerDownload.emailPlaceholder}
+                    placeholder={content.emailPlaceholder}
                     value={email}
                     aria-describedby={error ? messageId : undefined}
                     aria-invalid={error ? true : undefined}
@@ -119,8 +119,8 @@ export function PromoBannerDownload() {
                   disabled={isSubmitting}
                 >
                   {isSubmitting
-                    ? promoBannerDownload.submittingLabel
-                    : promoBannerDownload.submitLabel}
+                    ? content.submittingLabel
+                    : content.submitLabel}
                 </button>
               </div>
               {error ? (
@@ -140,8 +140,8 @@ export function PromoBannerDownload() {
           <div className="media-el image">
             <picture className="media-wrapper lg">
               <Image
-                src={promoBannerDownload.image.src}
-                alt={promoBannerDownload.image.alt}
+                src={content.image.src}
+                alt={content.image.alt}
                 width={1920}
                 height={1080}
                 className="promo-banner-card__image"

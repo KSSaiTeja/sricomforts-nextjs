@@ -13,6 +13,20 @@ export async function revalidateCmsTags(...tags: CmsTag[]) {
   }
 }
 
+async function revalidatePaths(
+  paths: Array<{ path: string; type?: "page" | "layout" }>,
+) {
+  try {
+    const { revalidatePath } = await import("next/cache");
+    for (const { path, type } of paths) {
+      if (type) revalidatePath(path, type);
+      else revalidatePath(path);
+    }
+  } catch {
+    // Seed / CLI runs outside a Next request — skip quietly.
+  }
+}
+
 export async function revalidateSiteChrome() {
   await revalidateCmsTags(
     CMS_TAGS.siteChrome,
@@ -20,10 +34,21 @@ export async function revalidateSiteChrome() {
     CMS_TAGS.footer,
     CMS_TAGS.siteSettings,
   );
-  try {
-    const { revalidatePath } = await import("next/cache");
-    revalidatePath("/", "layout");
-  } catch {
-    // Seed / CLI runs outside a Next request — skip quietly.
-  }
+  await revalidatePaths([{ path: "/", type: "layout" }]);
+}
+
+/** Blog list, article and category pages. */
+export async function revalidateBlog() {
+  await revalidateCmsTags(CMS_TAGS.blog);
+  await revalidatePaths([{ path: "/blog", type: "layout" }]);
+}
+
+export async function revalidateCareers() {
+  await revalidateCmsTags(CMS_TAGS.careers);
+  await revalidatePaths([{ path: "/career", type: "page" }]);
+}
+
+export async function revalidateContact() {
+  await revalidateCmsTags(CMS_TAGS.contact);
+  await revalidatePaths([{ path: "/contact", type: "page" }]);
 }
