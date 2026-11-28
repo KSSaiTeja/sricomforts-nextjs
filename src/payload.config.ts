@@ -7,6 +7,8 @@ import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
 
+import { migrations } from "./migrations";
+import { runOnce } from "./migrations/runOnce";
 import { Awards } from "./collections/Awards";
 import { BlogCategories } from "./collections/BlogCategories";
 import { BlogPosts } from "./collections/BlogPosts";
@@ -44,6 +46,30 @@ const r2Region =
   process.env.R2_REGION ?? process.env.S3_REGION ?? "auto";
 const useR2 = Boolean(r2Bucket && r2AccessKey && r2SecretKey && r2Endpoint);
 
+/**
+ * Origins allowed to use the admin's login cookie (CSRF protection), production only.
+ * The public URL plus its www / non-www twin and Render's own *.onrender.com address.
+ */
+function trustedOrigins(): string[] {
+  if (process.env.NODE_ENV !== "production") return [];
+  const origins = new Set<string>();
+  for (const raw of [process.env.NEXT_PUBLIC_SERVER_URL, process.env.RENDER_EXTERNAL_URL]) {
+    if (!raw) continue;
+    try {
+      const url = new URL(raw);
+      origins.add(url.origin);
+      const host = url.hostname;
+      const twin = host.startsWith("www.") ? host.slice(4) : `www.${host}`;
+      if (host.includes(".") && !/^\d+(\.\d+){3}$/.test(host)) {
+        origins.add(`${url.protocol}//${twin}${url.port ? `:${url.port}` : ""}`);
+      }
+    } catch {
+      // ignore malformed values
+    }
+  }
+  return [...origins];
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -72,17 +98,18 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  // Order = admin sidebar order (content first, account last).
   collections: [
-    Users,
     Media,
     BlogCategories,
     BlogPosts,
-    Jobs,
     ServicePages,
     SolutionPages,
+    Jobs,
     TeamMembers,
     Testimonials,
     Awards,
+    Users,
   ],
   globals: [
     SiteSettings,
@@ -94,6 +121,11 @@ export default buildConfig({
     HomePage,
     SharedSections,
   ],
+  csrf: trustedOrigins(),
+  upload: {
+    // Images only (see Media); keep uploads sensible for a marketing site.
+    limits: { fileSize: 15 * 1024 * 1024 },
+  },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
@@ -104,6 +136,9 @@ export default buildConfig({
         pool: {
           connectionString: databaseUrl,
         },
+        // Production never auto-pushes the schema: committed migrations run on start instead.
+        migrationDir: path.resolve(dirname, "migrations"),
+        prodMigrations: runOnce(migrations),
       })
     : sqliteAdapter({
         client: {

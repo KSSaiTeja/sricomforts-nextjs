@@ -9,6 +9,8 @@
  * Direct script (may fail under some Node/tsx combos):
  *   npx tsx --env-file=.env scripts/seed-cms.ts --direct
  */
+export {};
+
 const base =
   process.env.NEXT_PUBLIC_SERVER_URL ||
   process.env.PAYLOAD_PUBLIC_SERVER_URL ||

@@ -14,7 +14,7 @@ Phone number, offices and social links are **not** duplicated: the Contact page 
 Apply opens an on-page dialog (name, email, phone, role, experience, notice period, portfolio/LinkedIn, message). Submit opens the applicant's email app via `mailto:` with subject + body pre-filled. No CV is stored. The recipient is **Careers page → Send applications to** (seeded with `careers@sricomforts.com`, **please confirm the real address**). Logic: `src/lib/careers/applicationMailto.ts`.
 
 ### Contact form
-Unchanged behaviour (the form still only shows the thank-you state). Email notification via Resend is a later step, once the client's Resend domain exists. CMS edits copy only.
+Unchanged behaviour (the form still only shows the thank-you state). No email provider is wired (Resend is not used); CMS edits copy only.
 
 ## How it works
 

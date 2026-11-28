@@ -9,7 +9,7 @@ Marketing site for **Sri Comforts** (Daikin HVAC, Hyderabad) built with **Next.j
 
 - Repo: `github.com/KSSaiTeja/sricomforts-nextjs` (`origin`)
 - Work branch for this handoff: `wip/cms-phase1-handoff` (everything below is committed there and **pushed to `origin`**)
-- Host target: client **Render** (web service + Postgres) · media: **Cloudflare R2** · mail: **Resend** (later)
+- Host target: client **Render** (web service + Postgres) · media: **Cloudflare R2** · mail: none for now (no Resend)
 - Today the live site is still on Vercel; Render cutover is Phase 5
 
 `AGENTS.md` warns: **this is not the Next.js you know** — read `node_modules/next/dist/docs/` before writing Next code.
@@ -134,25 +134,25 @@ rm -f payload-ci.db*
 - Save = live (versions on, drafts off)
 - No page-builder; GSAP/Motion/hero scroll frames/calculator math stay in code, not CMS
 - **Careers → Apply:** on-page form (name, email, phone, role, experience, notice period, portfolio/LinkedIn, message) → opens `mailto:` with subject + body prefilled. No CV vault.
-- **Contact:** normal form → email notification via Resend; CMS edits copy only in v1
+- **Contact:** normal form; CMS edits copy only in v1. No email provider is wired (Resend is not used) — a mailbox/SMTP can be added later
 - Rollout is `static` → `shadow` → `cms`
 
 Full reasoning: `docs/CMS-IMPLEMENTATION-PLAN.md`.
 
 ## 5. What to do next
 
-> **Phases 2, 3 and 4 are done (2026-11-28)** — see `docs/CMS-PHASE2.md`, `docs/CMS-PHASE3.md` (Services ×3 + Solutions ×6) and `docs/CMS-PHASE4.md` (About + Home + shared sections). The list below is kept for reference; next up is **Phase 5** (nav/footer/offices polish + Render cutover).
+> **Phases 2–5 are done in code (2026-11-28)** — see `docs/CMS-PHASE2.md` … `docs/CMS-PHASE5.md` (production database migrations, hardening, deploy flow). Next up is **Phase 6** (handover doc + editor walkthrough); the Render/R2 cutover itself needs the client's accounts.
 
 **Phase 2 — Blog + Careers + Contact copy** (done)
 1. Blog posts + categories collections, matching the existing `/blog`, `/blog/[slug]`, `/blog/category/[slug]` pages and `src/data` content
 2. Careers: jobs collection + apply form → `mailto:`
-3. Contact: copy collection/global; wire the form to Resend later
+3. Contact: copy collection/global (form email delivery not wired; no Resend)
 4. Extend `seedSiteChrome` (or add siblings) so each new collection can be seeded from `src/data`
 5. Keep every page working under `CMS_MODE=static`
 
 Then, per the plan: **Phase 3** Services ×3 + Solutions ×6 · **Phase 4** About + simple homepage sections · **Phase 5** nav/footer/offices polish + Render cutover · **Phase 6** handover doc + editor walkthrough.
 
-**Client-side setup still needed (not code):** Render Postgres + web service, Cloudflare R2 bucket, Resend domain, GitHub branch protection on `main` requiring the CI check.
+**Client-side setup still needed (not code):** Render Postgres + web service, Cloudflare R2 bucket, GitHub branch protection on `main` requiring the CI check.
 
 ## 6. Gotchas
 

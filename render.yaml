@@ -4,6 +4,8 @@
 #   1. PR → GitHub Actions CI (.github/workflows/ci.yml) must pass
 #   2. Merge to main → Render auto-deploys this service (branch: main)
 #   3. Secrets (R2, Groq, custom domain URL) are set in the Render dashboard
+#   4. The build never reads the database; the app runs pending DB migrations on start
+#      (src/migrations) and then refreshes pages from the CMS. No email provider is used.
 #
 # First-time setup:
 #   - Blueprint from this file (or link the repo) in the client Render account

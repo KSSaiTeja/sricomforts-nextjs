@@ -33,7 +33,6 @@ Client GitHub
         ├── Web service: Next.js 16.4.5+ + Payload 3   →  /  and  /admin
         └── Render Postgres (private network)         →  CMS database
   └── Cloudflare R2                                   →  CMS images (S3 adapter)
-  └── Resend (free tier OK)                           →  password reset + contact mail
 ```
 
 | Piece | Choice | Why |
@@ -43,7 +42,7 @@ Client GitHub
 | Database | **Render Postgres** (paid, ~$19) | Private network to app, PITR, no pause games |
 | Media | **Cloudflare R2** (free tier likely enough) | No Render disk; Payload official S3 path |
 | Auth | Payload email/password | Simple login + eye toggle |
-| Mail | Resend free | Resets + contact notifications |
+| Mail | **None for now** (no Resend) | Admin password changes are done by another admin; add any SMTP provider later if wanted |
 
 ### Free Supabase / Neon for production? **No.**
 
@@ -61,7 +60,7 @@ Client GitHub
 |---|---:|---:|
 | Render Postgres 1 GB | $19 | ₹1,710 |
 | Web compute (if not already sized) | $7–25 | ₹630–2,250 |
-| R2 + Resend (light use) | $0 | ₹0 |
+| R2 (light use) | $0 | ₹0 |
 | **Typical add-on** | **~$19–44** | **~₹1,700–4,000** |
 
 Exact web line depends on the Render instance they already bought — we size during Phase 0 against their dashboard.
@@ -83,7 +82,7 @@ Exact web line depends on the Render instance they already bought — we size du
 ### Contact form
 
 - Keep a normal contact form on the site.  
-- Submit → **email notification** (Resend) to the business inbox.  
+- Submit → currently shows the thank-you message only (**no email provider is wired**). Decision needed: connect any SMTP mailbox later, or keep as-is.  
 - CMS edits form **copy** only in v1 (no lead CRM unless you ask later).
 
 ---
@@ -113,7 +112,7 @@ Until then, UX requirements stay:
 | **2** ✅ | Blog + Careers (jobs + apply→mailto form) + Contact copy |
 | **3** ✅ | Services ×3 + Solutions ×6 |
 | **4** ✅ | About + Homepage simple sections (skip hero frames) |
-| **5** | Nav / Footer / Offices polish + Render cutover from Vercel |
+| **5** ✅ (code) | Nav / Footer / Offices polish + Render cutover prep (Postgres migrations, R2, CI/CD). The actual cutover is client-side setup |
 | **6** | Handover doc + 30–45 min editor walkthrough |
 
 Modes: `static` → `shadow` → `cms`. Rollback = `static`.
@@ -135,8 +134,7 @@ Modes: `static` → `shadow` → `cms`. Rollback = `static`.
 - [ ] Branch protection on `main` requiring **CI** (see [`CI-CD.md`](./CI-CD.md))  
 - [ ] App + Postgres on **client Render** (Blueprint = [`render.yaml`](../render.yaml))  
 - [ ] R2 bucket + media domain on **client Cloudflare**  
-- [ ] Resend on client domain  
-- [ ] Env runbook + admin password reset steps  
+- [ ] Env runbook + admin password change steps (see [`CMS-PHASE5.md`](./CMS-PHASE5.md))  
 - [ ] Vercel removed only after DNS cutover OK  
 
 ---

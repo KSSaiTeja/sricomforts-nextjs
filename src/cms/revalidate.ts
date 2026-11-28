@@ -1,12 +1,17 @@
 import { CMS_TAGS, type CmsTag } from "./tags";
 
-/** Invalidate tagged caches after Payload saves (Next 16 requires a profile). */
+/**
+ * Invalidate tagged caches after Payload saves (Next 16 requires a profile).
+ *
+ * `{ expire: 0 }` means no stale copy is served: the first visit after "Save" already shows the
+ * change (editors expect Save = live). The `"max"` profile would show the old page once first.
+ */
 export async function revalidateCmsTags(...tags: CmsTag[]) {
   try {
     const { revalidateTag } = await import("next/cache");
     const unique = new Set(tags);
     for (const tag of unique) {
-      revalidateTag(tag, "max");
+      revalidateTag(tag, { expire: 0 });
     }
   } catch {
     // Seed / CLI runs outside a Next request — skip quietly.
@@ -80,4 +85,9 @@ export async function revalidateShared() {
     { path: "/", type: "page" },
     { path: "/about", type: "page" },
   ]);
+}
+
+/** Every page (used after a restart or restore). */
+export async function revalidateEverything() {
+  await revalidatePaths([{ path: "/", type: "layout" }]);
 }

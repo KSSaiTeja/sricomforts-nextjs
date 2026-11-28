@@ -13,6 +13,7 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "seed:cms": "cross-env NODE_OPTIONS=--no-deprecation tsx --env-file=.env scripts/seed-cms.ts",
+    "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation tsx --env-file=.env scripts/migrate-create.ts",
     "seed:cms:direct": "cross-env NODE_OPTIONS=--no-deprecation tsx --env-file=.env scripts/seed-cms.ts --direct"
   },
   "dependencies": {

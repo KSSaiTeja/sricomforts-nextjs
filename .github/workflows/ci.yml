@@ -49,3 +49,10 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # Same build Render runs in production (CMS_MODE=cms). The build never reads the
+      # database, so this needs no secrets or services.
+      - name: Build (production CMS mode)
+        run: npm run build
+        env:
+          CMS_MODE: cms
