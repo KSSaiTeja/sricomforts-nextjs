@@ -1,0 +1,10 @@
+/** Cache tags for Next.js on-demand revalidation after CMS saves. */
+export const CMS_TAGS = {
+  siteChrome: "cms:site-chrome",
+  navigation: "cms:navigation",
+  footer: "cms:footer",
+  siteSettings: "cms:site-settings",
+  media: "cms:media",
+} as const;
+
+export type CmsTag = (typeof CMS_TAGS)[keyof typeof CMS_TAGS];

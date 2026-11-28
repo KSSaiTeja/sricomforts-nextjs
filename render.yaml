@@ -1,0 +1,63 @@
+# Sri Comforts — Render Blueprint (CD)
+#
+# Flow:
+#   1. PR → GitHub Actions CI (.github/workflows/ci.yml) must pass
+#   2. Merge to main → Render auto-deploys this service (branch: main)
+#   3. Secrets (R2, Groq, custom domain URL) are set in the Render dashboard
+#
+# First-time setup:
+#   - Blueprint from this file (or link the repo) in the client Render account
+#   - Set every env var marked sync: false in the dashboard
+#   - Set NEXT_PUBLIC_SERVER_URL to the live public URL (https://…)
+#   - Create first /admin user, then optionally: npm run seed:cms against prod URL
+#
+# Docs: docs/CI-CD.md
+
+services:
+  - type: web
+    name: sricomforts-web
+    runtime: node
+    plan: starter
+    region: singapore
+    branch: main
+    # Deploy only after GitHub CI checks pass (see .github/workflows/ci.yml)
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: NODE_ENV
+        value: production
+      - key: PAYLOAD_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sricomforts-postgres
+          property: connectionString
+      - key: CMS_MODE
+        value: cms
+      # Public site URL — set in dashboard to the real domain / onrender.com URL
+      - key: NEXT_PUBLIC_SERVER_URL
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_ENDPOINT
+        sync: false
+      - key: R2_REGION
+        value: auto
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+
+databases:
+  - name: sricomforts-postgres
+    plan: basic-1gb
+    region: singapore
+    postgresMajorVersion: "16"

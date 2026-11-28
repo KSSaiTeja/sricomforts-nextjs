@@ -1,0 +1,163 @@
+/* Sri Comforts admin — light theme only + clean login */
+
+:root,
+html[data-theme="light"] {
+  --sc-brand: #007bc0;
+  --sc-brand-deep: #2659a6;
+  --sc-ink: #051824;
+  --sc-surface: #f4f8fb;
+  color-scheme: light;
+}
+
+/* Never allow dark theme rendering even if attribute flickers */
+html[data-theme="dark"] {
+  color-scheme: light !important;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  --theme-bg: #f4f8fb !important;
+  --theme-input-bg: #ffffff !important;
+  --theme-text: #051824 !important;
+  --theme-elevation-0: #ffffff !important;
+  --theme-elevation-50: #f4f8fb !important;
+  --theme-elevation-100: #e8eef3 !important;
+  --theme-elevation-150: #dce6ee !important;
+  --theme-elevation-200: #cfdce6 !important;
+  --theme-elevation-250: #b9cad8 !important;
+  --theme-elevation-800: #051824 !important;
+  --theme-elevation-1000: #051824 !important;
+  background: #f4f8fb !important;
+  color: #051824 !important;
+}
+
+/* Hide account theme picker entirely */
+#field-theme,
+.field-type.radio#field-theme,
+[class*="theme-selector"],
+.radio-group#field-theme {
+  display: none !important;
+}
+
+/* Primary actions */
+.btn.btn--style-primary,
+button.btn.btn--style-primary {
+  background: var(--sc-brand) !important;
+  border-color: var(--sc-brand) !important;
+  color: #fff !important;
+}
+
+.btn.btn--style-primary:hover,
+button.btn.btn--style-primary:hover {
+  background: var(--sc-brand-deep) !important;
+  border-color: var(--sc-brand-deep) !important;
+}
+
+/* —— Login layout —— */
+.template-minimal {
+  background: linear-gradient(180deg, #eef5fa 0%, #f7fafc 55%, #ffffff 100%);
+  min-height: 100vh;
+}
+
+.template-minimal__wrap {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2.5rem;
+}
+
+.template-minimal .form-submit .btn {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.template-minimal .btn + .btn,
+.template-minimal a[href*="forgot"] {
+  display: inline-block;
+  margin-top: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.template-minimal h1 {
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+/* Brand logo */
+.sc-admin-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 auto 1.25rem;
+  text-align: center;
+}
+
+.sc-admin-logo__img {
+  display: block;
+  width: min(260px, 72vw);
+  height: auto;
+}
+
+.sc-admin-logo__tagline {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-ink);
+  opacity: 0.55;
+}
+
+.sc-admin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.sc-admin-icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* —— Password eye: sit inside the input —— */
+.field-type.password input[type="password"],
+.field-type.password input[type="text"],
+input[type="password"] {
+  padding-right: 2.75rem !important;
+}
+
+.sc-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  z-index: 3;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #3a5566;
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+.sc-password-toggle:hover,
+.sc-password-toggle:focus-visible {
+  opacity: 1;
+  color: var(--sc-brand);
+  outline: 2px solid color-mix(in srgb, var(--sc-brand) 45%, transparent);
+  outline-offset: 1px;
+}
+
+.sc-password-toggle svg {
+  display: block;
+  pointer-events: none;
+}
