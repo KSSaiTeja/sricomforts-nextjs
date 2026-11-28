@@ -114,6 +114,12 @@ Other useful docs: `docs/PRD-sri-comforts-ai-chatbot.md`, `docs/chatbase-kb/KB-U
 - Product catalog: Split inverter gets a **Shop Now** button (`shopHref` → `shop.sricomforts.com`), VRV capacity now `6–80 HP`
 - Preloader now uses `public/logo/full-logo-color.png` instead of the animated SVG wordmark
 
+### Done — awards photos and CEO name (2026-11-28)
+- 28 awards (23 new trophy photos from `Downloads/Awards Photos`, converted to WebP in `public/images/awards`) are in `src/data/awards.ts`, seeded into the **Awards** collection, and shown on `/` and `/about`. Five older awards keep their earlier catalogue image because no new photo was supplied.
+- Award **Category** now has six options (added Chiller Awards, Split & Room AC Awards, Industry & Community). Migration `20261128_161500_award_categories` adds the enum values for Postgres.
+- The CEO is shown as **Kalyanaraman** (first name; "Bashyam" is his father's name, not a family name). Image is now `public/images/team/members/kalyanaraman.webp`.
+- `seed:cms` only creates awards that are missing (matched on title + year + scope). To reload awards on a database that already has the old 10, delete the **Awards** entries in `/admin` first, then run the seed again.
+
 ### Verified on 2026-11-28
 - Verified in a **pristine clone** of the pushed branch: `npm ci` ✅ · `typecheck` ✅ · `lint` ✅ (0 errors, 27 warnings) · `build` ✅
 - `npm run build` ✅ (run with `CMS_MODE=static`, a throwaway `PAYLOAD_SECRET`, SQLite DB — same as CI)

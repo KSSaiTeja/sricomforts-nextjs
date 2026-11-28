@@ -1,5 +1,6 @@
 import * as migration_20261128_082020_initial from './20261128_082020_initial';
 import * as migration_20261128_094356_page_seo from './20261128_094356_page_seo';
+import * as migration_20261128_161500_award_categories from './20261128_161500_award_categories';
 
 export const migrations = [
   {
@@ -11,5 +12,10 @@ export const migrations = [
     up: migration_20261128_094356_page_seo.up,
     down: migration_20261128_094356_page_seo.down,
     name: '20261128_094356_page_seo',
+  },
+  {
+    up: migration_20261128_161500_award_categories.up,
+    down: migration_20261128_161500_award_categories.down,
+    name: '20261128_161500_award_categories',
   },
 ];

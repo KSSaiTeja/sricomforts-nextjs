@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 
 import {
+  AWARD_CATEGORIES,
   awardsSection,
   experienceSection,
   type AwardItem,
@@ -63,12 +64,6 @@ function mapTestimonial(doc: Doc): Testimonial | null {
     imageAlt: asString(photo.alt) ?? name,
   };
 }
-
-const AWARD_CATEGORIES: AwardItem["category"][] = [
-  "Featured Recognitions",
-  "All India Awards",
-  "VRV Awards",
-];
 
 function mapAward(doc: Doc): AwardItem | null {
   const title = asString(doc.title);

@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 
 import { anyone, isAuthenticated } from "@/cms/access";
 import { revalidateShared } from "@/cms/revalidate";
+import { AWARD_CATEGORIES } from "@/data/awards";
 
 export const Awards: CollectionConfig = {
   slug: "awards",
@@ -43,7 +44,7 @@ export const Awards: CollectionConfig = {
           type: "select",
           required: true,
           defaultValue: "All India Awards",
-          options: ["Featured Recognitions", "All India Awards", "VRV Awards"],
+          options: [...AWARD_CATEGORIES],
           admin: { width: "70%" },
         },
       ],

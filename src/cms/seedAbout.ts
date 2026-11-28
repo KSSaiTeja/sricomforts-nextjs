@@ -230,7 +230,13 @@ export async function seedShared({ force = false }: SeedOptions = {}) {
   }
 
   for (const [index, item] of content.awards.section.items.entries()) {
-    if (await exists(payload, "awards", { title: { equals: item.title }, year: { equals: item.year } })) {
+    if (
+      await exists(payload, "awards", {
+        title: { equals: item.title },
+        year: { equals: item.year },
+        scope: { equals: item.scope },
+      })
+    ) {
       continue;
     }
     const media = await ensureMedia(payload, item.image, item.alt);

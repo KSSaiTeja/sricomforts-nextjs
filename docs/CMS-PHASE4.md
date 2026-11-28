@@ -6,7 +6,7 @@
 |---|---|---|
 | About | **About page** (hero, "our work" blocks, story & values, team headline/intro, division headings) + **Team members** (18 people: photo, role, bio, division, order) | `/about` |
 | Home | **Home page** (headline after the numbers, projects headline, client-logos headline, **project showcase** cards) | `/` |
-| Shared (home + About) | **Shared sections** (key-number cards, testimonials heading, experience block, awards heading) + **Testimonials** (5) + **Awards** (10) | `/` and `/about` |
+| Shared (home + About) | **Shared sections** (key-number cards, testimonials heading, experience block, awards heading) + **Testimonials** (5) + **Awards** (28) | `/` and `/about` |
 
 ### Headline markup
 Where a headline has emphasised words, type them between double asterisks, e.g. `Imagine your space with a **proven partner** …`. The site renders those words as animated bold text. In the team headline each line is its own row.

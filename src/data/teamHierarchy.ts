@@ -32,14 +32,14 @@ export const hierarchyTiers: HierarchyTier[] = [
     isExecutive: true,
     members: [
       {
-        id: "bashyam-kalyanaraman",
-        name: "Bashyam Kalyanaraman",
+        id: "kalyanaraman",
+        name: "Kalyanaraman",
         role: "Chief Executive Officer",
         badge: "Chief Executive Officer",
         isLead: true,
-        image: "/images/team/members/bashyam-kalyanaraman.webp",
+        image: "/images/team/members/kalyanaraman.webp",
         bio: [
-          "As CEO, Bashyam guides Sri Comforts' strategic growth, enterprise alliances with global manufacturers like Daikin, and long-term HVAC engineering leadership across South India.",
+          "As CEO, Kalyanaraman guides Sri Comforts' strategic growth, enterprise alliances with global manufacturers like Daikin, and long-term HVAC engineering leadership across South India.",
           "He ensures the company's core values of design excellence and customer trust remain foundational across every turnkey project.",
         ],
       },

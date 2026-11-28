@@ -381,6 +381,8 @@ You can change an award or recognition shown on the home page and the About page
 
 The updated award appears on both public pages. To add an award, click **Create New** from **Awards** and fill in the required fields, including **Image file** under **Award photo**.
 
+> **Note:** Pick a **Category** from the list. The category appears as a label on the award card. In the sidebar, **Order** sets the position in the slider: lower numbers appear first. The seeded awards are numbered 10, 20, 30, and so on, newest first, so you can slot a new award between two others.
+
 ### Related
 
 - [Edit a shared section](#edit-a-shared-section)
