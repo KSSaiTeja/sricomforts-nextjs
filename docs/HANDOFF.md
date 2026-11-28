@@ -8,9 +8,9 @@
 Marketing site for **Sri Comforts** (Daikin HVAC, Hyderabad) built with **Next.js 16.4.6 + React 19 + GSAP/Lenis**, with a **Payload 3.94 CMS embedded at `/admin`** so the client can edit copy/images without deploys.
 
 - Repo: `github.com/KSSaiTeja/sricomforts-nextjs` (`origin`)
-- Work branch for this handoff: `wip/cms-phase1-handoff` (everything below is committed there and **pushed to `origin`**)
+- Work branch for this handoff: `wip/cms-phase1-handoff`
 - Host target: client **Render** (web service + Postgres) · media: **Cloudflare R2** · mail: none for now (no Resend)
-- Today the live site is still on Vercel; Render cutover is Phase 5
+- The Render code is ready for cutover. The client still needs to set up the live services and switch DNS.
 
 `AGENTS.md` warns: **this is not the Next.js you know** — read `node_modules/next/dist/docs/` before writing Next code.
 
@@ -69,7 +69,7 @@ If the SQLite `payload.db` is lost, just run `npm run dev` then `npm run seed:cm
 | Branch | Status |
 |---|---|
 | `main` | Production line, unchanged by this handoff |
-| **`wip/cms-phase1-handoff`** | **Active. Start here.** `main` + 4 commits: catalog/logo, graphify, handoff doc, CMS + CI/CD |
+| **`wip/cms-phase1-handoff`** | **Active. Start here.** CMS, CI/CD, and handover work |
 | `pr/portfolio-real-projects` | Already merged into `main` |
 | `pr/brand-white-assets`, `pr/catalog-showroom-products`, `pr/chatbot-hours-location-daikin`, `pr/featured-video-mobile-lenis`, `pr/ui-eyebrows-cta-tonnage` | Older topic branches, **not** merged into `main` by git ancestry. Whether `main` already contains equivalent changes was not verified. Kept only as a backup, do not merge blindly |
 | `wip/split-site-updates` | Old WIP snapshot (`d9aba83`), pre-CMS, superseded. Backup only |
@@ -80,8 +80,8 @@ If the SQLite `payload.db` is lost, just run `npm run dev` then `npm run seed:cm
 src/app/(frontend)/     marketing pages (/, about, blog, career, contact, services, solutions, resources, api/chat, api/cms/seed)
 src/app/(payload)/      Payload admin + REST/GraphQL routes
 src/payload.config.ts   Payload config (Postgres or SQLite, optional R2, lexical editor)
-src/collections/        users, media
-src/globals/            site-settings, navigation, footer
+src/collections/        user accounts, media, and website content lists
+src/globals/            site settings, page content, and page titles and search text
 src/cms/                mode, getSiteChrome, mapSiteChrome, seed, revalidate, access
 src/components/cms/     admin branding + CmsSiteProvider
 src/data/*              static source-of-truth content (what the CMS is seeded from)
@@ -105,7 +105,7 @@ Other useful docs: `docs/PRD-sri-comforts-ai-chatbot.md`, `docs/chatbase-kb/KB-U
 - Admin UX: brand logo, forced light theme, password show/hide (`PasswordRevealProvider`)
 
 ### Done — CI/CD (written, deliberately parked)
-- `.github/workflows/ci.yml`: PR + push to `main` → lint → typecheck → build (Node 22.14, `CMS_MODE=static`)
+- `.github/workflows/ci.yml`: PR + push to `main` → lint → typecheck → static and CMS mode builds (Node 22.14)
 - `render.yaml`: web + Postgres 16, Singapore, `autoDeployTrigger: checksPass`
 - Runbook: `docs/CI-CD.md`; `npm run ci` runs the same three steps locally
 - The user said **not to pursue CI/CD further until they raise it again**. Do not push/enable it unprompted.
@@ -141,18 +141,14 @@ Full reasoning: `docs/CMS-IMPLEMENTATION-PLAN.md`.
 
 ## 5. What to do next
 
-> **Phases 2–5 are done in code (2026-11-28)** — see `docs/CMS-PHASE2.md` … `docs/CMS-PHASE5.md` (production database migrations, hardening, deploy flow). Next up is **Phase 6** (handover doc + editor walkthrough); the Render/R2 cutover itself needs the client's accounts.
+Phases 0–6 are done. The client Render and R2 setup, public cutover, and editor training are pending.
 
-**Phase 2 — Blog + Careers + Contact copy** (done)
-1. Blog posts + categories collections, matching the existing `/blog`, `/blog/[slug]`, `/blog/category/[slug]` pages and `src/data` content
-2. Careers: jobs collection + apply form → `mailto:`
-3. Contact: copy collection/global (form email delivery not wired; no Resend)
-4. Extend `seedSiteChrome` (or add siblings) so each new collection can be seeded from `src/data`
-5. Keep every page working under `CMS_MODE=static`
+- [Website editor guide](./EDITOR-GUIDE.md)
+- [Editor walkthrough](./EDITOR-WALKTHROUGH.md)
+- [Owner and developer handover](./HANDOVER.md)
+- [Phase 6 summary and acceptance checklist](./CMS-PHASE6.md)
 
-Then, per the plan: **Phase 3** Services ×3 + Solutions ×6 · **Phase 4** About + simple homepage sections · **Phase 5** nav/footer/offices polish + Render cutover · **Phase 6** handover doc + editor walkthrough.
-
-**Client-side setup still needed (not code):** Render Postgres + web service, Cloudflare R2 bucket, GitHub branch protection on `main` requiring the CI check.
+Earlier work is documented in [Phase 2](./CMS-PHASE2.md), [Phase 3](./CMS-PHASE3.md), [Phase 4](./CMS-PHASE4.md), and [Phase 5](./CMS-PHASE5.md). Use the owner runbook for Render Postgres, Cloudflare R2, GitHub branch protection, and DNS cutover.
 
 ## 6. Gotchas
 
@@ -166,4 +162,4 @@ Then, per the plan: **Phase 3** Services ×3 + Solutions ×6 · **Phase 4** Abou
 
 ## 7. Prompt to paste into the new chat
 
-> Read `docs/HANDOFF.md`, `AGENTS.md`, and `docs/CMS-IMPLEMENTATION-PLAN.md`. We're on branch `wip/cms-phase1-handoff`. Get the project running with `npm ci` / `npm run dev`, confirm `typecheck`, `lint`, and `build` pass, then start **CMS Phase 2** (Blog + Careers + Contact copy). Don't touch CI/CD yet.
+> Read `docs/HANDOFF.md`, `AGENTS.md`, and `docs/HANDOVER.md`. We're on branch `wip/cms-phase1-handoff`. Use the Phase 6 acceptance checklist when the client is ready to verify the website on Render.

@@ -1,7 +1,9 @@
 # Sri Comforts — Final CMS Plan (ready for go-ahead)
 
-> **Status:** FINAL · **Phase 1 complete** (globals + seed + revalidate live)  
-> **Updated:** 2026-11-19  
+> **Status:** Phases 0–6 complete. Client cutover and acceptance checks are pending.
+>
+> **Updated:** 2026-11-28
+>
 > **Full written plan:** this file · Phase notes: [`CMS-PHASE1.md`](./CMS-PHASE1.md)
 
 ---
@@ -113,7 +115,7 @@ Until then, UX requirements stay:
 | **3** ✅ | Services ×3 + Solutions ×6 |
 | **4** ✅ | About + Homepage simple sections (skip hero frames) |
 | **5** ✅ (code) | Nav / Footer / Offices polish + Render cutover prep (Postgres migrations, R2, CI/CD). The actual cutover is client-side setup |
-| **6** | Handover doc + 30–45 min editor walkthrough |
+| **6** | Editor guide, owner runbook, and 40-minute editor walkthrough prepared |
 
 Modes: `static` → `shadow` → `cms`. Rollback = `static`.
 
@@ -154,3 +156,5 @@ Modes: `static` → `shadow` → `cms`. Rollback = `static`.
 Reply **go** (and optionally “Mobbin connected”) to start **Phase 0**.
 
 No execution until then.
+
+**Phase 6 - done.** The handover documents and pending client acceptance checks are listed in [CMS phase 6 handover](./CMS-PHASE6.md).
