@@ -115,7 +115,7 @@ Other useful docs: `docs/PRD-sri-comforts-ai-chatbot.md`, `docs/chatbase-kb/KB-U
 - Preloader now uses `public/logo/full-logo-color.png` instead of the animated SVG wordmark
 
 ### Verified on 2026-11-28
-- `npm run typecheck` ✅ · `npm run lint` ✅ (0 errors, 27 warnings)
+- Verified in a **pristine clone** of the pushed branch: `npm ci` ✅ · `typecheck` ✅ · `lint` ✅ (0 errors, 27 warnings) · `build` ✅
 - `npm run build` ✅ (run with `CMS_MODE=static`, a throwaway `PAYLOAD_SECRET`, SQLite DB — same as CI)
 
 ### How to verify a clean checkout
@@ -154,6 +154,7 @@ Then, per the plan: **Phase 3** Services ×3 + Solutions ×6 · **Phase 4** Abou
 
 ## 6. Gotchas
 
+- **React is pinned to 19.2.9** (not 19.2.4): Payload 3.94 peers require `>=19.2.9`; with 19.2.4 `npm ci` fails with ERESOLVE (this broke a fresh clone and would have broken CI/Render). Don't downgrade; never use `--legacy-peer-deps` to paper over it.
 - 27 ESLint **warnings** are intentional for now: `react-hooks/set-state-in-effect`, `refs`, `immutability` were downgraded from errors in `eslint.config.mjs` because GSAP/Lenis/carousel code syncs state in effects. Tidy later, per file.
 - `graphify` CLI was **not installed** on the Mac mini, so `graphify-out/` was not refreshed after the CMS work and may be stale. The repo rule says run `graphify update .` after code edits; install it first if you want that.
 - `src/app/(frontend)/*` is the old `src/app/*` moved; git shows it as deleted + added.
