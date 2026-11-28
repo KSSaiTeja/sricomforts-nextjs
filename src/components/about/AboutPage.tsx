@@ -10,17 +10,18 @@ import { AwardsAchievements } from "@/components/shared/AwardsAchievements";
 import { TestimonialsSection } from "@/components/shared/TestimonialsSection";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import {
-  aboutFeaturesGrid,
-  aboutHero,
-  aboutLeadersIntro,
-  aboutSectionAnchors,
-  aboutStoryValues,
-} from "@/data/about";
+import { aboutSectionAnchors } from "@/data/about";
+import type { AboutContent } from "@/cms/content/about";
+import type { SharedContent } from "@/cms/content/shared";
 import { useHashScroll } from "@/hooks/useHashScroll";
 import { useSvh } from "@/hooks/useSvh";
 
-export function AboutPage() {
+type AboutPageProps = {
+  content: AboutContent;
+  shared: SharedContent;
+};
+
+export function AboutPage({ content, shared }: AboutPageProps) {
   useSvh();
   useHashScroll();
 
@@ -30,15 +31,22 @@ export function AboutPage() {
       <main>
         <div className="content-wrapper">
           <div className="content__wrapper">
-            <AboutHero data={aboutHero} />
-            <AboutFeaturesGrid data={aboutFeaturesGrid} id={aboutSectionAnchors.work} />
-            <AboutStoryValues data={aboutStoryValues} />
-            <StatsBento />
-            <AboutSectionIntro data={aboutLeadersIntro} />
-            <TeamHierarchy />
+            <AboutHero data={content.hero} />
+            <AboutFeaturesGrid data={content.featuresGrid} id={aboutSectionAnchors.work} />
+            <AboutStoryValues data={content.storyValues} />
+            <StatsBento items={shared.stats} />
+            <AboutSectionIntro data={content.leadersIntro} />
+            <TeamHierarchy tiers={content.tiers} />
           </div>
-          <TestimonialsSection />
-          <AwardsAchievements id={aboutSectionAnchors.awards} />
+          <TestimonialsSection
+            section={shared.testimonials.section}
+            items={shared.testimonials.items}
+          />
+          <AwardsAchievements
+            id={aboutSectionAnchors.awards}
+            experience={shared.awards.experience}
+            awards={shared.awards.section}
+          />
           <SiteFooter static />
         </div>
       </main>

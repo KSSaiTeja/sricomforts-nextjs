@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ...result,
       message:
-        "Seeded site chrome, blog, careers and contact content (existing edits kept unless ?force=1). Set CMS_MODE=cms to serve from CMS.",
+        "Seeded site chrome, blog, careers, contact, services, solutions, about, home and shared sections (existing edits kept unless ?force=1). Set CMS_MODE=cms to serve from CMS.",
     });
   } catch (error) {
     console.error("[cms:seed]", error);

@@ -18,6 +18,24 @@ export type AchievementStat = {
   label: string;
 };
 
+export type ExperienceSectionData = {
+  years: string;
+  yearsLabel: string;
+  yearsImage: string;
+  titleLead: string;
+  titleAccent: string;
+  body: string;
+  stats: readonly AchievementStat[];
+};
+
+export type AwardsSectionData = {
+  label: string;
+  titleLead: string;
+  titleAccent: string;
+  titleTrail: string;
+  items: readonly AwardItem[];
+};
+
 /**
  * Experience + awards — from `docs/SRI COM Company Profile - Updated 2026.pdf`
  * and site credentials (25+ years since 2001, Daikin YOY, branches, engineers).

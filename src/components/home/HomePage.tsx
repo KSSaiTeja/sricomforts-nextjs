@@ -13,10 +13,16 @@ import { TestimonialsSection } from "@/components/shared/TestimonialsSection";
 import { AwardsAchievements } from "@/components/shared/AwardsAchievements";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { VideoCarousel } from "@/components/home/VideoCarousel";
-import { sectionIntros } from "@/data/homepage";
+import type { HomeContent } from "@/cms/content/home";
+import type { SharedContent } from "@/cms/content/shared";
 import { useSvh } from "@/hooks/useSvh";
 
-export function HomePage() {
+type HomePageProps = {
+  content: HomeContent;
+  shared: SharedContent;
+};
+
+export function HomePage({ content, shared }: HomePageProps) {
   useSvh();
 
   return (
@@ -25,15 +31,21 @@ export function HomePage() {
       <main id="app-content">
         <VideoCarousel />
         <SeparatorNotch />
-        <LogoWall />
+        <LogoWall intro={content.logoWallIntro} />
         <ProductCatalog />
-        <StatsBento />
-        <SectionIntroduction data={sectionIntros.bridge} />
+        <StatsBento items={shared.stats} />
+        <SectionIntroduction data={content.bridge} />
         <FeaturesSteps />
-        <SectionIntroduction data={sectionIntros.industry} />
-        <ProjectsCarousel />
-        <TestimonialsSection />
-        <AwardsAchievements />
+        <SectionIntroduction data={content.industry} />
+        <ProjectsCarousel items={content.projects} />
+        <TestimonialsSection
+          section={shared.testimonials.section}
+          items={shared.testimonials.items}
+        />
+        <AwardsAchievements
+          experience={shared.awards.experience}
+          awards={shared.awards.section}
+        />
         <FormReference />
       </main>
       <SiteFooter static />

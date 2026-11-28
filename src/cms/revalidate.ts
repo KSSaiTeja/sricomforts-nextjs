@@ -62,3 +62,22 @@ export async function revalidateSolutions() {
   await revalidateCmsTags(CMS_TAGS.solutions);
   await revalidatePaths([{ path: "/solutions", type: "layout" }]);
 }
+
+export async function revalidateAbout() {
+  await revalidateCmsTags(CMS_TAGS.about);
+  await revalidatePaths([{ path: "/about", type: "page" }]);
+}
+
+export async function revalidateHome() {
+  await revalidateCmsTags(CMS_TAGS.home);
+  await revalidatePaths([{ path: "/", type: "page" }]);
+}
+
+/** Stats, testimonials and awards appear on both the home and About pages. */
+export async function revalidateShared() {
+  await revalidateCmsTags(CMS_TAGS.shared);
+  await revalidatePaths([
+    { path: "/", type: "page" },
+    { path: "/about", type: "page" },
+  ]);
+}

@@ -7,17 +7,23 @@ import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
 
+import { Awards } from "./collections/Awards";
 import { BlogCategories } from "./collections/BlogCategories";
 import { BlogPosts } from "./collections/BlogPosts";
 import { Jobs } from "./collections/Jobs";
 import { Media } from "./collections/Media";
 import { ServicePages } from "./collections/ServicePages";
 import { SolutionPages } from "./collections/SolutionPages";
+import { TeamMembers } from "./collections/TeamMembers";
+import { Testimonials } from "./collections/Testimonials";
 import { Users } from "./collections/Users";
+import { AboutPage } from "./globals/AboutPage";
 import { CareersPage } from "./globals/CareersPage";
 import { ContactPage } from "./globals/ContactPage";
 import { Footer } from "./globals/Footer";
+import { HomePage } from "./globals/HomePage";
 import { Navigation } from "./globals/Navigation";
+import { SharedSections } from "./globals/SharedSections";
 import { SiteSettings } from "./globals/SiteSettings";
 
 const filename = fileURLToPath(import.meta.url);
@@ -74,8 +80,20 @@ export default buildConfig({
     Jobs,
     ServicePages,
     SolutionPages,
+    TeamMembers,
+    Testimonials,
+    Awards,
   ],
-  globals: [SiteSettings, Navigation, Footer, CareersPage, ContactPage],
+  globals: [
+    SiteSettings,
+    Navigation,
+    Footer,
+    CareersPage,
+    ContactPage,
+    AboutPage,
+    HomePage,
+    SharedSections,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

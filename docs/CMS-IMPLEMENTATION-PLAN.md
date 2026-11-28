@@ -111,8 +111,8 @@ Until then, UX requirements stay:
 | **0** | Spike: Payload + Render Postgres + R2 + `/admin` login |
 | **1** | Foundation: media, seed from `src/data`, Save → revalidate |
 | **2** ✅ | Blog + Careers (jobs + apply→mailto form) + Contact copy |
-| **3** | Services ×3 + Solutions ×6 |
-| **4** | About + Homepage simple sections (skip hero frames) |
+| **3** ✅ | Services ×3 + Solutions ×6 |
+| **4** ✅ | About + Homepage simple sections (skip hero frames) |
 | **5** | Nav / Footer / Offices polish + Render cutover from Vercel |
 | **6** | Handover doc + 30–45 min editor walkthrough |
 

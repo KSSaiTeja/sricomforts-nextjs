@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import { LogoBorderCell } from "@/components/home/LogoBorderCell";
-import { logoWallIntro, logoWallLogos, type LogoWallItem } from "@/data/homepage";
+import { logoWallIntro as defaultIntro, logoWallLogos, type LogoWallItem } from "@/data/homepage";
 import styles from "./logo-wall.module.css";
 
 /** Target travel speed — keeps both rows feeling even as content length changes */
@@ -104,7 +104,11 @@ function MarqueeRow({
   );
 }
 
-export function LogoWall() {
+type LogoWallProps = {
+  intro?: string;
+};
+
+export function LogoWall({ intro: logoWallIntro = defaultIntro }: LogoWallProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
 

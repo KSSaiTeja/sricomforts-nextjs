@@ -13,7 +13,16 @@ export type Testimonial = {
   imageAlt?: string;
 };
 
-export const testimonialsSection = {
+export type TestimonialsSectionData = {
+  label: string;
+  title: string;
+  subtitle: string;
+  ctaPrompt: string;
+  ctaLabel: string;
+  ctaHref: string;
+};
+
+export const testimonialsSection: TestimonialsSectionData = {
   label: "What Clients Say",
   title: "Proven Track Record Across South India's Landmarks.",
   subtitle:
@@ -21,7 +30,7 @@ export const testimonialsSection = {
   ctaPrompt: "Ready for an HVAC partner you can rely on year after year?",
   ctaLabel: "Schedule a Consultation",
   ctaHref: "#website-contact-form",
-} as const;
+};
 
 /**
  * Authentic client testimonials backed by official commendation letters and certificates.
