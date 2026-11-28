@@ -146,8 +146,8 @@ export function FeaturesSteps() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [displayIndex, setDisplayIndex] = useState(0);
   const [heldIndex, setHeldIndex] = useState<number | null>(null);
+  const [sectionInView, setSectionInView] = useState(false);
   const activeIndexRef = useRef(0);
-  const sectionInViewRef = useRef(false);
   const charProgressRef = useRef(0);
   const [odometerProgress, setOdometerProgress] = useState(0);
   const [notchPosition, setNotchPosition] = useState(notchPositionForIndex(0));
@@ -178,18 +178,6 @@ export function FeaturesSteps() {
     if (odometer instanceof HTMLElement) {
       odometer.style.marginBottom = "0px";
     }
-  }, []);
-
-  const restartVideo = useCallback((index: number) => {
-    videoRefs.current.forEach((video, videoIndex) => {
-      if (!video) return;
-      if (!sectionInViewRef.current || videoIndex !== index) {
-        if (!video.paused) video.pause();
-        return;
-      }
-      video.currentTime = 0;
-      void video.play().catch(() => undefined);
-    });
   }, []);
 
   const animateOdometerTo = useCallback((value: number) => {
@@ -224,26 +212,25 @@ export function FeaturesSteps() {
   }, [activeIndex]);
 
   useEffect(() => {
-    if (isLoaded) restartVideo(activeIndex);
-  }, [activeIndex, isLoaded, restartVideo]);
-
-  useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        sectionInViewRef.current = Boolean(entry?.isIntersecting);
-        if (sectionInViewRef.current) {
-          restartVideo(activeIndexRef.current);
-        } else {
-          videoRefs.current.forEach((video) => video?.pause());
-        }
-      },
-      { threshold: 0.12 },
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      setSectionInView(Boolean(entry?.isIntersecting));
+    });
     observer.observe(section);
     return () => observer.disconnect();
-  }, [restartVideo]);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded || !sectionInView) return;
+    const video = videoRefs.current[activeIndex];
+    if (!video) return;
+
+    if (video.currentTime !== 0) video.currentTime = 0;
+    void video.play().catch(() => undefined);
+
+    return () => video.pause();
+  }, [activeIndex, isLoaded, sectionInView]);
 
   // Keep the previous video painted until the next one has a real frame.
   useEffect(() => {
@@ -572,7 +559,6 @@ export function FeaturesSteps() {
                     muted
                     playsInline
                     loop
-                    autoPlay={false}
                     aria-hidden
                   />
                 </div>
