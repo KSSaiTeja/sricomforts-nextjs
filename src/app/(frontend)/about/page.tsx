@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import { getPageMetadata } from "@/cms/content/seo";
 import { getAboutContent } from "@/cms/content/about";
 import { getSharedContent } from "@/cms/content/shared";
 import { AboutPage } from "@/components/about/AboutPage";
 
-export const metadata: Metadata = {
-  title: "About | Sri\u00A0Comforts",
-  description:
-    "Learn about Sri\u00A0Comforts — South India's HVAC leaders since 2001. Design, installation, and 24-hour service across eight cities.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageMetadata("about");
+}
 
 export const revalidate = 300;
 

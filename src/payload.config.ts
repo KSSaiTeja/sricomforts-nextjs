@@ -25,6 +25,7 @@ import { ContactPage } from "./globals/ContactPage";
 import { Footer } from "./globals/Footer";
 import { HomePage } from "./globals/HomePage";
 import { Navigation } from "./globals/Navigation";
+import { PageSeo } from "./globals/PageSeo";
 import { SharedSections } from "./globals/SharedSections";
 import { SiteSettings } from "./globals/SiteSettings";
 
@@ -120,6 +121,7 @@ export default buildConfig({
     AboutPage,
     HomePage,
     SharedSections,
+    PageSeo,
   ],
   csrf: trustedOrigins(),
   upload: {

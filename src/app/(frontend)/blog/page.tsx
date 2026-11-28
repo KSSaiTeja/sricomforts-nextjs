@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { getPageMetadata } from "@/cms/content/seo";
 import { getBlogContent } from "@/cms/content/blog";
 import { BlogPage } from "@/components/blog/BlogPage";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Blog | Sri\u00A0Comforts",
-  description:
-    "Guides and insights from Sri\u00A0Comforts on HVAC design, maintenance, energy efficiency, and project delivery across South India.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageMetadata("blog");
+}
 
 export default async function Page() {
   const { posts, categories } = await getBlogContent();

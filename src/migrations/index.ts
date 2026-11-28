@@ -1,9 +1,15 @@
 import * as migration_20261128_082020_initial from './20261128_082020_initial';
+import * as migration_20261128_094356_page_seo from './20261128_094356_page_seo';
 
 export const migrations = [
   {
     up: migration_20261128_082020_initial.up,
     down: migration_20261128_082020_initial.down,
-    name: '20261128_082020_initial'
+    name: '20261128_082020_initial',
+  },
+  {
+    up: migration_20261128_094356_page_seo.up,
+    down: migration_20261128_094356_page_seo.down,
+    name: '20261128_094356_page_seo',
   },
 ];

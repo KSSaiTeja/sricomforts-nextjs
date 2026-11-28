@@ -91,3 +91,9 @@ export async function revalidateShared() {
 export async function revalidateEverything() {
   await revalidatePaths([{ path: "/", type: "layout" }]);
 }
+
+/** Page titles / search descriptions appear on several pages. */
+export async function revalidateSeo() {
+  await revalidateCmsTags(CMS_TAGS.seo);
+  await revalidatePaths([{ path: "/", type: "layout" }]);
+}

@@ -13,6 +13,7 @@ export const CMS_TAGS = {
   about: "cms:about",
   home: "cms:home",
   shared: "cms:shared",
+  seo: "cms:seo",
 } as const;
 
 export type CmsTag = (typeof CMS_TAGS)[keyof typeof CMS_TAGS];

@@ -48,5 +48,14 @@ export async function POST(request: Request) {
     fs.writeFileSync(path.join(dir, "index.ts"), indexBefore);
     return NextResponse.json({ ok: true, created: false, message: "No schema changes." });
   }
+
+  // Payload lists every .ts file in the folder, including our `runOnce.ts` helper. Remove it again.
+  const indexPath = path.join(dir, "index.ts");
+  const cleaned = fs
+    .readFileSync(indexPath, "utf8")
+    .replace(/^import \* as migration_runOnce .*\n/m, "")
+    .replace(/\n  \{\n    up: migration_runOnce\.up,[\s\S]*?\n  \},?(?=\n\];)/, "");
+  fs.writeFileSync(indexPath, cleaned);
+
   return NextResponse.json({ ok: true, created: true, name, files: created });
 }

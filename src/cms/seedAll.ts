@@ -2,6 +2,7 @@ import { seedAbout, seedHome, seedShared } from "./seedAbout";
 import { getPayloadClient } from "./getPayloadClient";
 import { isGlobalEmpty, seedPhase2Content, type SeedOptions } from "./seedContent";
 import { seedServices, seedSolutions } from "./seedPages";
+import { seedSeo } from "./seedSeo";
 import { seedSiteChrome } from "./seedSiteChrome";
 
 /**
@@ -23,6 +24,7 @@ export async function seedAll({ force = false }: SeedOptions = {}) {
   const about = await seedAbout({ force });
   const home = await seedHome({ force });
   const shared = await seedShared({ force });
+  const seo = await seedSeo({ force });
   return {
     ok: true as const,
     chrome: chromeSeeded,
@@ -32,5 +34,6 @@ export async function seedAll({ force = false }: SeedOptions = {}) {
     about,
     home,
     shared,
+    seo,
   };
 }
