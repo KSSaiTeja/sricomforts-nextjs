@@ -11,6 +11,8 @@ import { BlogCategories } from "./collections/BlogCategories";
 import { BlogPosts } from "./collections/BlogPosts";
 import { Jobs } from "./collections/Jobs";
 import { Media } from "./collections/Media";
+import { ServicePages } from "./collections/ServicePages";
+import { SolutionPages } from "./collections/SolutionPages";
 import { Users } from "./collections/Users";
 import { CareersPage } from "./globals/CareersPage";
 import { ContactPage } from "./globals/ContactPage";
@@ -64,7 +66,15 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, BlogCategories, BlogPosts, Jobs],
+  collections: [
+    Users,
+    Media,
+    BlogCategories,
+    BlogPosts,
+    Jobs,
+    ServicePages,
+    SolutionPages,
+  ],
   globals: [SiteSettings, Navigation, Footer, CareersPage, ContactPage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",

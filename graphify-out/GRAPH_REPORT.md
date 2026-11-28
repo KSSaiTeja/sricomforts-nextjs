@@ -1,49 +1,49 @@
 # Graph Report - sricomforts-nextjs  (2026-11-28)
 
 ## Corpus Check
-- 234 files · ~3,314,020 words
+- 243 files · ~3,318,236 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1431 nodes · 2707 edges · 89 communities (83 shown, 6 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.85)
+- 1495 nodes · 2922 edges · 82 communities (76 shown, 6 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2ea68563`
+- Built from commit: `38ce010d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - payload.config.ts
 - SolutionsSectionsGrid.tsx
-- localPaths.ts
+- data/solutions.ts
 - homepage.ts
-- NotchSection.tsx
-- content/types.ts
+- SiteFooter.tsx
+- ContactPage.tsx
 - scripts
 - content/blog.ts
 - ChatWidget.tsx
-- AboutLogoGrid.tsx
+- AwardsAchievements.tsx
 - ProductCatalog.tsx
-- PreloaderProvider.tsx
+- brand.ts
 - compilerOptions
 - createVideoSequence.ts
 - about.ts
 - dependencies
 - Project Context — sricomforts-nextjs
-- seedContent.ts
+- content/careers.ts
 - Sri Comforts — Final CMS Plan (ready for go-ahead)
 - Sri Comforts — Contact, Locations & Escalation
 - Sri Comforts — Notable Projects (public showcase)
-- AboutSectionIntro.tsx
+- NotchSection.tsx
 - Sri Comforts — Company Overview
 - Sri Comforts — Frequently Asked Questions
 - Sri Comforts — Solutions by Sector
-- TeamHierarchy.tsx
+- TestimonialsSection.tsx
 - Sri Comforts — Products, Systems & Website Tools
 - Why Daikin — Sri Comforts recommendation framing
-- AboutHero.tsx
+- CMS Phase 3 — Services ×3 + Solutions ×6
 - content/contact.ts
 - Chatbase upload guide — Sri Comforts
 - Sri Comforts — Services
@@ -58,7 +58,7 @@
 - eslint.config.mjs
 - next.config.ts
 - postcss.config.mjs
-- HomePage.tsx
+- useHorizontalDragScroll
 - registerGsap
 - Sri Comforts Daikin RA split — model specifications
 - PRD — Sri Comforts AI Knowledge Base Chatbot (Custom / Groq)
@@ -69,7 +69,7 @@
 - Sri Comforts — Hero Scroll Video (Omni Prompts)
 - team.ts
 - Omni prompts (paste-ready)
-- SectionIntroduction.tsx
+- FormReference.tsx
 - Post-production pipeline
 - Supabase asset CDN
 - mapSiteChrome.ts
@@ -79,23 +79,16 @@
 - Sri Comforts Daikin RA — features, filters, and gaps
 - Sri Comforts residential split ACs — Daikin OEM range
 - importMap.js
-- getPayloadClient
+- seedContent.ts
 - NotFoundPage.tsx
 - Handoff — Sri Comforts (read this first in a new chat)
-- services.ts
-- getSiteChrome.ts
-- SiteFooter.tsx
-- SolutionsPage.tsx
-- solutions.ts
-- CareerPage.tsx
-- TonnageCalculator.tsx
+- seedPages.ts
+- career/page.tsx
+- HomePage.tsx
+- CareerApplyDialog.tsx
 - FeaturesSteps.tsx
-- VideoCarousel.tsx
 - AboutPage.tsx
-- register.ts
-- services/[slug]/page.tsx
-- solutions/[slug]/page.tsx
-- StatsBento.tsx
+- content/solutions.ts
 - PaddedCounter.tsx
 
 ## God Nodes (most connected - your core abstractions)
@@ -103,53 +96,53 @@
 2. `useAnimatedStrong()` - 30 edges
 3. `useIsLargeViewport()` - 30 edges
 4. `BrandText()` - 25 edges
-5. `useSvh()` - 23 edges
-6. `Sri Comforts Daikin RA split — model specifications` - 22 edges
-7. `usePreloader()` - 19 edges
-8. `getPayloadClient()` - 17 edges
+5. `getPayloadClient()` - 24 edges
+6. `useSvh()` - 23 edges
+7. `Sri Comforts Daikin RA split — model specifications` - 22 edges
+8. `usePreloader()` - 19 edges
 9. `createNotch()` - 17 edges
 10. `FeaturesSteps()` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `RootLayout()` --calls--> `getSiteChrome()`  [EXTRACTED]
-  src/app/(frontend)/layout.tsx → src/cms/getSiteChrome.ts
 - `AboutLeaders()` --calls--> `useIsLargeViewport()`  [EXTRACTED]
   src/components/about/AboutLeaders.tsx → src/hooks/useMediaQuery.ts
 - `ScrollIndicatorDesktop()` --calls--> `registerGsap()`  [EXTRACTED]
   src/components/home/VideoCarousel.tsx → src/lib/gsap/register.ts
 - `GridHeader()` --calls--> `useAnimatedStrong()`  [EXTRACTED]
   src/components/solutions/SolutionsSectionsGrid.tsx → src/hooks/useAnimatedStrong.ts
-- `WhiteVariant2Grid()` --calls--> `useAnimatedPathLines()`  [EXTRACTED]
-  src/components/solutions/SolutionsSectionsGrid.tsx → src/hooks/useAnimatedPathLines.ts
+- `POST()` --calls--> `seedAll()`  [EXTRACTED]
+  src/app/(frontend)/api/cms/seed/route.ts → src/cms/seedAll.ts
+- `generateStaticParams()` --calls--> `getBlogContent()`  [EXTRACTED]
+  src/app/(frontend)/blog/[slug]/page.tsx → src/cms/content/blog.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (89 total, 6 thin omitted)
+## Communities (82 total, 6 thin omitted)
 
 ### Community 0 - "payload.config.ts"
-Cohesion: 0.07
-Nodes (38): direct, force, seedDirect(), GET, OPTIONS, POST, DELETE, GET (+30 more)
+Cohesion: 0.06
+Nodes (49): direct, force, seedDirect(), GET, OPTIONS, POST, DELETE, GET (+41 more)
 
 ### Community 1 - "SolutionsSectionsGrid.tsx"
 Cohesion: 0.06
-Nodes (46): AnimatedCardBorder(), AnimatedCardBorderProps, AnimatedPathLine(), AnimatedPathLineProps, registerPathLineRef(), PathLineFollower(), PathLineFollowerProps, buildFourItemPaths() (+38 more)
+Nodes (48): AnimatedCardBorder(), AnimatedCardBorderProps, AnimatedPathLine(), AnimatedPathLineProps, registerPathLineRef(), PathLineFollower(), PathLineFollowerProps, buildFourItemPaths() (+40 more)
 
-### Community 2 - "localPaths.ts"
-Cohesion: 0.14
-Nodes (16): serviceDarkBackground, solutionFeatureImages, ABOUT_WORK_IMAGES, CONTACT_PRODUCT_OVERVIEW_PDF, CONTACT_PROMO_OVERVIEW, FEATURES_STEP_VIDEOS, HOME_FULLSCREEN_IMAGES, pad2() (+8 more)
+### Community 2 - "data/solutions.ts"
+Cohesion: 0.06
+Nodes (46): SolutionsFeaturesCarouselProps, serviceCarouselImage(), serviceDarkBackground, serviceFeatureImage(), buildAmc(), buildHowWeWork(), buildServiceRequest(), carouselSurfaces() (+38 more)
 
 ### Community 3 - "homepage.ts"
-Cohesion: 0.15
-Nodes (14): LogoWall(), MarqueeRow(), repeatToFill(), brandDifferenceSection, fullscreenFeatures, HERO_DESKTOP_FRAMES, HERO_DURATION_SEC, HERO_FPS (+6 more)
-
-### Community 4 - "NotchSection.tsx"
-Cohesion: 0.18
-Nodes (20): AboutFeaturesGrid(), AboutFeaturesGridProps, buildFeatureNotches(), formatFeatureIndex(), FullscreenFeatures(), lerp(), NotchEdge, NotchSection() (+12 more)
-
-### Community 5 - "content/types.ts"
 Cohesion: 0.09
-Nodes (34): ContactContent, ContactFormContent, useCmsSite(), ContactArrowIcon(), ContactMap(), ContactMapProps, ContactWaysCardAction(), ContactWaysCardActionProps (+26 more)
+Nodes (23): LogoWall(), MarqueeRow(), repeatToFill(), brandDifferenceSection, featuresSteps, fullscreenFeatures, HERO_DESKTOP_FRAMES, HERO_DURATION_SEC (+15 more)
+
+### Community 4 - "SiteFooter.tsx"
+Cohesion: 0.13
+Nodes (28): AboutFeaturesGrid(), AboutFeaturesGridProps, buildFeatureNotches(), formatFeatureIndex(), BrandText(), FullscreenFeatures(), FooterPathBackground(), FooterPathBackgroundProps (+20 more)
+
+### Community 5 - "ContactPage.tsx"
+Cohesion: 0.11
+Nodes (27): ContactContent, useCmsSite(), ContactArrowIcon(), ContactMap(), ContactMapProps, ContactWaysCardAction(), ContactWaysCardActionProps, ContactWaysCardBase() (+19 more)
 
 ### Community 6 - "scripts"
 Cohesion: 0.06
@@ -157,35 +150,35 @@ Nodes (34): eslint, eslint-config-next, devDependencies, eslint, eslint-config-n
 
 ### Community 7 - "content/blog.ts"
 Cohesion: 0.07
-Nodes (39): generateMetadata(), generateStaticParams(), Page(), PageProps, revalidate, metadata, Page(), revalidate (+31 more)
+Nodes (41): generateMetadata(), generateStaticParams(), Page(), PageProps, revalidate, metadata, Page(), revalidate (+33 more)
 
 ### Community 8 - "ChatWidget.tsx"
 Cohesion: 0.07
 Nodes (41): lastUserText(), maxDuration, POST(), validateMessages(), formatBrandCopy(), LogoIcon, ChatWidget(), LINKABLE_PATH_PATTERN (+33 more)
 
-### Community 9 - "AboutLogoGrid.tsx"
-Cohesion: 0.29
-Nodes (5): AboutLogoGrid(), AboutLogoGridProps, buildLogoSlots(), AboutLogoGridData, AboutLogoItem
+### Community 9 - "AwardsAchievements.tsx"
+Cohesion: 0.27
+Nodes (5): AwardsAchievementsProps, AchievementStat, AwardItem, awardsSection, experienceSection
 
 ### Community 10 - "ProductCatalog.tsx"
-Cohesion: 0.06
-Nodes (37): categoryLabel(), formatIndex(), ProductCatalog(), renderTitle(), ProductImageZoom(), ProductImageZoomProps, AwardsAchievements(), AwardsAchievementsProps (+29 more)
+Cohesion: 0.15
+Nodes (19): categoryLabel(), formatIndex(), ProductCatalog(), renderTitle(), ProductImageZoom(), ProductImageZoomProps, filterProductCatalogItems(), PRODUCT_BENTO_IMAGE (+11 more)
 
-### Community 11 - "PreloaderProvider.tsx"
-Cohesion: 0.06
-Nodes (42): metadata, RootLayout(), suisseIntl, BRAND_LOGO_SRC, FullLogo(), FullLogoProps, LOGO_DISPLAY, LOGO_LOCKUP (+34 more)
+### Community 11 - "brand.ts"
+Cohesion: 0.07
+Nodes (35): BRAND_LOGO_SRC, FullLogoProps, LOGO_DISPLAY, LOGO_LOCKUP, LOGO_WORDMARK, LogoWordmark, WordmarkPaths(), WORDMARK_SLICES (+27 more)
 
 ### Community 12 - "compilerOptions"
 Cohesion: 0.06
 Nodes (30): dom, dom.iterable, esnext, **/*.mts, .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules (+22 more)
 
 ### Community 13 - "createVideoSequence.ts"
-Cohesion: 0.11
-Nodes (28): VideoSequence(), VideoSequenceProps, AppPreloader(), getNotchOffset(), HeroPreloadStarter(), getHeroFramePrefix(), getHeroFrameUrls(), useVideoSequence() (+20 more)
+Cohesion: 0.10
+Nodes (30): VideoSequence(), VideoSequenceProps, AppPreloader(), getNotchOffset(), HeroPreloadStarter(), PreloaderContext, PreloaderContextValue, getHeroFramePrefix() (+22 more)
 
 ### Community 14 - "about.ts"
-Cohesion: 0.10
-Nodes (16): AboutLeaders(), AboutLeadersProps, aboutAdvisors, aboutAdvisoryIntro, aboutBrandLogos, aboutBrandPartners, aboutExecutiveLeaders, AboutFeatureItem (+8 more)
+Cohesion: 0.05
+Nodes (36): AboutLeaders(), AboutLeadersProps, AboutLogoGrid(), AboutLogoGridProps, buildLogoSlots(), HierarchicalMember, HierarchyTier, hierarchyTiers (+28 more)
 
 ### Community 15 - "dependencies"
 Cohesion: 0.04
@@ -195,9 +188,9 @@ Nodes (45): ai, @ai-sdk/groq, @ai-sdk/react, cross-env, graphql, gsap, @gsap/rea
 Cohesion: 0.12
 Nodes (16): 10. Conventions, 11. Quick Hand-off (new chats), 1. Project Summary, 2. Route Map, 3. Architecture, 4. Key Assets, 5. Design System (`src/styles/tokens.css`), 6. Animation Patterns (+8 more)
 
-### Community 17 - "seedContent.ts"
-Cohesion: 0.16
-Nodes (20): metadata, Page(), revalidate, CareersPageDoc, getCareersContent(), JobDoc, loadCachedCareers, staticCareersContent() (+12 more)
+### Community 17 - "content/careers.ts"
+Cohesion: 0.20
+Nodes (16): buildCulture(), CareersPageDoc, fetchCareersFromCms(), JobDoc, loadCachedCareers, cleanList(), CareersContent, AboutSectionIntroData (+8 more)
 
 ### Community 18 - "Sri Comforts — Final CMS Plan (ready for go-ahead)"
 Cohesion: 0.05
@@ -211,9 +204,9 @@ Nodes (9): Escalation rules for the chatbot, Office timing — ALWAYS answer whe
 Cohesion: 0.18
 Nodes (10): Government & Judiciary, Healthcare, Hospitality, Dining & Entertainment, How the chatbot should talk about projects, Industrial & Manufacturing, Infrastructure & Transport, IT, Tech & Data Centers, Residential & High-End Villas (+2 more)
 
-### Community 21 - "AboutSectionIntro.tsx"
-Cohesion: 0.33
-Nodes (8): AboutSectionIntro(), AboutSectionIntroProps, renderParagraphPart(), renderParagraphParts(), renderTitle(), renderTitlePart(), AboutParagraphPart, AboutTitlePart
+### Community 21 - "NotchSection.tsx"
+Cohesion: 0.19
+Nodes (13): AboutSectionIntro(), AboutSectionIntroProps, renderParagraphPart(), renderParagraphParts(), renderTitle(), renderTitlePart(), lerp(), NotchEdge (+5 more)
 
 ### Community 22 - "Sri Comforts — Company Overview"
 Cohesion: 0.22
@@ -227,9 +220,9 @@ Nodes (8): General, Getting help / contacting, Pricing & quotes, Process & quali
 Cohesion: 0.25
 Nodes (7): Commercial HVAC (/solutions/commercial), Healthcare HVAC (/solutions/healthcare), Hospitality & Retail (/solutions/hospitality-retail), Industrial & Pharma (/solutions/industrial-pharma), IT Services HVAC (/solutions/it-services), Residential (/solutions/residential), Sri Comforts — Solutions by Sector
 
-### Community 25 - "TeamHierarchy.tsx"
-Cohesion: 0.14
-Nodes (10): HierarchicalMember, HierarchyTier, hierarchyTiers, TeamHierarchy(), CrossFlicker(), LogoBorderCell(), LogoBorderCellProps, buildLogoSlots() (+2 more)
+### Community 25 - "TestimonialsSection.tsx"
+Cohesion: 0.27
+Nodes (4): TestimonialsSectionProps, Testimonial, testimonials, testimonialsSection
 
 ### Community 26 - "Sri Comforts — Products, Systems & Website Tools"
 Cohesion: 0.29
@@ -239,13 +232,13 @@ Nodes (6): Cooling systems commonly discussed, Design & delivery capabilities, F
 Cohesion: 0.29
 Nodes (6): Daikin India snapshot (from same materials), How Sri Comforts talks about other portfolio brands, Sri Comforts + Daikin, What not to invent, Why Daikin — Sri Comforts recommendation framing, Why Sri Comforts specifies Daikin (from Daikin Solutions 360 materials)
 
-### Community 28 - "AboutHero.tsx"
-Cohesion: 0.33
-Nodes (5): AboutHero(), AboutHeroProps, FrameMetrics, readMetrics(), AboutHeroData
+### Community 28 - "CMS Phase 3 — Services ×3 + Solutions ×6"
+Cohesion: 0.22
+Nodes (8): CMS Phase 3 — Services ×3 + Solutions ×6, Done, How it works, Notes, Seeding, Service page tabs, Solution page tabs, What stays in code
 
 ### Community 29 - "content/contact.ts"
-Cohesion: 0.11
-Nodes (25): metadata, Page(), revalidate, buildCulture(), fetchCareersFromCms(), CardRow, ContactPageDoc, fetchContactFromCms() (+17 more)
+Cohesion: 0.10
+Nodes (25): metadata, Page(), revalidate, CardRow, ContactPageDoc, fetchContactFromCms(), getContactContent(), iconFor() (+17 more)
 
 ### Community 30 - "Chatbase upload guide — Sri Comforts"
 Cohesion: 0.33
@@ -275,13 +268,13 @@ Nodes (3): BitmapsMessage, FramesMessage, queue
 Cohesion: 0.50
 Nodes (3): dirname, __filename, nextConfig
 
-### Community 45 - "HomePage.tsx"
-Cohesion: 0.19
-Nodes (6): HomePage(), ProjectsCarousel(), SeparatorNotch(), projectShowcase, ProjectShowcaseItem, sectionIntros
+### Community 45 - "useHorizontalDragScroll"
+Cohesion: 0.27
+Nodes (6): ProjectsCarousel(), projectShowcase, ProjectShowcaseItem, nearestIndex(), useHorizontalDragScroll(), UseHorizontalDragScrollOptions
 
 ### Community 46 - "registerGsap"
-Cohesion: 0.12
-Nodes (25): AboutStoryValuesProps, BrandText(), QuoteSection(), NotFoundPage(), usePreloader(), ExpandableCard(), ExpandableCardProps, ServicesFeaturesCarouselExpandable() (+17 more)
+Cohesion: 0.14
+Nodes (19): QuoteSection(), NotFoundPage(), AnimatedLogo, ExpandableCard(), ExpandableCardProps, ServicesFeaturesCarouselExpandable(), ServicesFeaturesCarouselExpandableProps, ServicesPageProps (+11 more)
 
 ### Community 47 - "Sri Comforts Daikin RA split — model specifications"
 Cohesion: 0.09
@@ -319,9 +312,9 @@ Nodes (5): allTeamMembers, DepartmentId, DepartmentInfo, departments, TeamMember
 Cohesion: 0.22
 Nodes (9): CLIP 1 — Beat 1 opens · “Every space” begins, CLIP 2 — Beat 1 peaks · “Every space” variety, CLIP 3 — Beat 2 opens · “Design” — scan begins on buildings, CLIP 4 — Beat 2 peaks · “Install and service” — scan deepens, CLIP 5 — Beat 3 opens · “Authorized partner” — precision at scale, CLIP 6 — Beat 3 peaks · “South India” — multi-building digital twin, CLIP 7 — Beat 4 opens · “25+ years” — timeless calm begins, CLIP 8 — Beat 4 ends · “Year after year” — blueprint fade (+1 more)
 
-### Community 56 - "SectionIntroduction.tsx"
-Cohesion: 0.40
-Nodes (5): renderTitle(), SectionIntroduction(), SectionIntroductionProps, SectionIntroductionData, TitlePart
+### Community 56 - "FormReference.tsx"
+Cohesion: 0.25
+Nodes (7): ContactFormContent, buildFields(), defaultContent, FieldConfig, FormReference(), FormReferenceProps, formSection
 
 ### Community 57 - "Post-production pipeline"
 Cohesion: 0.29
@@ -332,8 +325,8 @@ Cohesion: 0.29
 Nodes (6): Bucket layout, Code, Payload CMS (later), Setup, Supabase asset CDN, Upload assets
 
 ### Community 59 - "mapSiteChrome.ts"
-Cohesion: 0.13
-Nodes (18): staticSiteChrome(), FooterLink, FooterNetwork, FooterSectionData, SiteChromeData, SiteContactData, CmsSiteContext, NavDropdownPanel() (+10 more)
+Cohesion: 0.06
+Nodes (48): metadata, RootLayout(), suisseIntl, MediaLike, resolveContent(), fetchSiteChromeFromCms(), getCachedCmsChrome, getSiteChrome() (+40 more)
 
 ### Community 60 - "Style stills (approve before video)"
 Cohesion: 0.33
@@ -359,9 +352,9 @@ Nodes (4): Daikin RA series Sri Comforts supplies, How Sri Comforts talks about 
 Cohesion: 0.12
 Nodes (9): importMap, Args, Args, Args, AdminIcon(), AdminLogo(), ForceLightTheme(), eyeSvg() (+1 more)
 
-### Community 67 - "getPayloadClient"
-Cohesion: 0.19
-Nodes (16): POST(), fetchBlogFromCms(), hasLexicalContent(), paragraphsToLexical(), getPayloadClient(), seedAll(), ensureMedia(), isGlobalEmpty() (+8 more)
+### Community 67 - "seedContent.ts"
+Cohesion: 0.21
+Nodes (17): staticCareersContent(), paragraphsToLexical(), ICON_KEYS, Id, isGlobalEmpty(), labelRows(), repairLegacyCover(), rows() (+9 more)
 
 ### Community 68 - "NotFoundPage.tsx"
 Cohesion: 0.16
@@ -371,85 +364,57 @@ Nodes (12): metadata, PathBackground(), BackgroundCanvas(), BackgroundCanvasProp
 Cohesion: 0.12
 Nodes (16): 1. What this project is, 2. Getting running on the MacBook, 2b. Branches on GitHub, 2c. Project map, 3. Where things stand, 4. Decisions already made (do not re-litigate), 5. What to do next, 6. Gotchas (+8 more)
 
-### Community 70 - "services.ts"
+### Community 70 - "seedPages.ts"
 Cohesion: 0.23
-Nodes (16): serviceCarouselImage(), serviceFeatureImage(), buildAmc(), buildHowWeWork(), buildServiceRequest(), carouselSurfaces(), mesh(), ServiceCarouselData (+8 more)
+Nodes (16): POST(), getPayloadClient(), seedAll(), gridDoc(), image(), Img, PageSeedOptions, rows() (+8 more)
 
-### Community 71 - "getSiteChrome.ts"
-Cohesion: 0.28
-Nodes (13): MediaLike, resolveContent(), fetchSiteChromeFromCms(), getCachedCmsChrome, getSiteChrome(), asLinks(), mapFooterDoc(), mapNavigationDoc() (+5 more)
+### Community 71 - "career/page.tsx"
+Cohesion: 0.50
+Nodes (4): metadata, Page(), revalidate, getCareersContent()
 
-### Community 72 - "SiteFooter.tsx"
-Cohesion: 0.22
-Nodes (11): FooterPathBackground(), FooterPathBackgroundProps, getFooterPaths(), SiteFooterProps, SocialIcon(), SocialIconProps, SocialNetwork, SolutionsCaseStudy() (+3 more)
+### Community 73 - "HomePage.tsx"
+Cohesion: 0.10
+Nodes (18): metadata, BlogArticlePage(), BlogArticlePageProps, FullLogo(), TonnageCalculatorPage(), CareerPage(), HomePage(), SeparatorNotch() (+10 more)
 
-### Community 73 - "SolutionsPage.tsx"
-Cohesion: 0.23
-Nodes (9): metadata, BlogArticlePage(), BlogArticlePageProps, TonnageCalculatorPage(), lerp(), SiteFooter(), SiteHeader(), SolutionsPageProps (+1 more)
-
-### Community 74 - "solutions.ts"
-Cohesion: 0.17
-Nodes (13): featureImage(), buildCommercial(), clientLogo(), commercial, mesh(), SolutionCaseStudyData, SolutionFeatureCard, SolutionGridItem (+5 more)
-
-### Community 75 - "CareerPage.tsx"
-Cohesion: 0.20
-Nodes (7): CareersContent, ApplyDialogInner(), CareerApplyDialog(), CareerApplyDialogProps, ApplicationFields, buildApplicationMailto(), buildBody()
-
-### Community 76 - "TonnageCalculator.tsx"
-Cohesion: 0.22
-Nodes (10): FieldProps, TonnageCalculator(), siteContact, AvailableCapacity, calculateTonnage(), defaultTonnageInputs, MAX_CALCULATOR_AREA, parseNumericInput() (+2 more)
+### Community 75 - "CareerApplyDialog.tsx"
+Cohesion: 0.39
+Nodes (6): ApplyDialogInner(), CareerApplyDialog(), CareerApplyDialogProps, ApplicationFields, buildApplicationMailto(), buildBody()
 
 ### Community 77 - "FeaturesSteps.tsx"
-Cohesion: 0.32
-Nodes (12): buildNotches(), clamp(), easePow2Out(), FeaturesSteps(), getSnapPoints(), interpolateProgress(), ItemPosition, lerp() (+4 more)
-
-### Community 78 - "VideoCarousel.tsx"
-Cohesion: 0.21
-Nodes (11): ScrollIndicatorDesktop(), ScrollIndicatorMobile(), VideoCarousel(), HERO_FRAMES_VERSION, heroTitles, shouldUseLenis(), SmoothScrollContext, SmoothScrollContextValue (+3 more)
+Cohesion: 0.14
+Nodes (24): buildNotches(), clamp(), easePow2Out(), FeaturesSteps(), getSnapPoints(), interpolateProgress(), ItemPosition, lerp() (+16 more)
 
 ### Community 79 - "AboutPage.tsx"
-Cohesion: 0.21
-Nodes (8): metadata, AboutPage(), AboutStoryValues(), aboutFeaturesGrid, aboutHero, aboutLeadersIntro, aboutStoryValues, useHashScroll()
+Cohesion: 0.13
+Nodes (13): metadata, AboutHero(), AboutHeroProps, FrameMetrics, readMetrics(), AboutPage(), AboutStoryValues(), AboutStoryValuesProps (+5 more)
 
-### Community 80 - "register.ts"
-Cohesion: 0.23
-Nodes (8): AnimatedLogo, AnimatedLogoHandle, PRELOADER_LOGO, PRELOADER_LOGO_SRC, AppPreloaderProps, useTextReveal(), UseTextRevealOptions, BRAND_NAME
-
-### Community 81 - "services/[slug]/page.tsx"
-Cohesion: 0.32
-Nodes (6): generateMetadata(), Page(), PageProps, ServicesPage(), getServicePage(), serviceSlugs
-
-### Community 82 - "solutions/[slug]/page.tsx"
-Cohesion: 0.32
-Nodes (6): generateMetadata(), Page(), PageProps, SolutionsPage(), getSolutionPage(), solutionSlugs
-
-### Community 83 - "StatsBento.tsx"
-Cohesion: 0.40
-Nodes (4): getGatherOffset(), StatsBento(), statsBento, StatsBentoItem
+### Community 82 - "content/solutions.ts"
+Cohesion: 0.15
+Nodes (30): generateMetadata(), Page(), PageProps, revalidate, generateMetadata(), Page(), PageProps, revalidate (+22 more)
 
 ### Community 84 - "PaddedCounter.tsx"
 Cohesion: 0.67
 Nodes (3): getDigits(), PaddedCounter(), PaddedCounterProps
 
 ## Knowledge Gaps
-- **552 isolated node(s):** `eslintConfig`, `__filename`, `dirname`, `nextConfig`, `name` (+547 more)
+- **565 isolated node(s):** `eslintConfig`, `__filename`, `dirname`, `nextConfig`, `name` (+560 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `registerGsap()` connect `registerGsap` to `NotchSection.tsx`, `NotFoundPage.tsx`, `SiteFooter.tsx`, `AboutLogoGrid.tsx`, `SolutionsPage.tsx`, `PreloaderProvider.tsx`, `FeaturesSteps.tsx`, `VideoCarousel.tsx`, `createVideoSequence.ts`, `register.ts`, `StatsBento.tsx`, `TeamHierarchy.tsx`, `AboutHero.tsx`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
-- **Why does `useSvh()` connect `SolutionsPage.tsx` to `NotFoundPage.tsx`, `content/types.ts`, `content/blog.ts`, `CareerPage.tsx`, `HomePage.tsx`, `registerGsap`, `AboutPage.tsx`, `register.ts`, `seedContent.ts`, `createVideoSequence.ts`, `services/[slug]/page.tsx`, `solutions/[slug]/page.tsx`, `content/contact.ts`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
-- **Why does `BrandText()` connect `registerGsap` to `SolutionsSectionsGrid.tsx`, `NotchSection.tsx`, `content/types.ts`, `NotFoundPage.tsx`, `ChatWidget.tsx`, `SiteFooter.tsx`, `ProductCatalog.tsx`, `about.ts`, `AboutSectionIntro.tsx`, `TeamHierarchy.tsx`, `mapSiteChrome.ts`, `AboutHero.tsx`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `registerGsap()` connect `registerGsap` to `SolutionsSectionsGrid.tsx`, `SiteFooter.tsx`, `NotFoundPage.tsx`, `HomePage.tsx`, `brand.ts`, `FeaturesSteps.tsx`, `about.ts`, `AboutPage.tsx`, `createVideoSequence.ts`, `NotchSection.tsx`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `getPayloadClient()` connect `seedPages.ts` to `seedContent.ts`, `content/blog.ts`, `content/careers.ts`, `content/solutions.ts`, `mapSiteChrome.ts`, `content/contact.ts`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `useSvh()` connect `HomePage.tsx` to `NotFoundPage.tsx`, `ContactPage.tsx`, `SiteFooter.tsx`, `content/blog.ts`, `createVideoSequence.ts`, `registerGsap`, `AboutPage.tsx`, `content/contact.ts`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **What connects `eslintConfig`, `__filename`, `dirname` to the rest of the system?**
-  _552 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _565 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `payload.config.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.07377049180327869 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06210526315789474 - nodes in this community are weakly interconnected._
 - **Should `SolutionsSectionsGrid.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06265664160401002 - nodes in this community are weakly interconnected._
-- **Should `localPaths.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.14035087719298245 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06440677966101695 - nodes in this community are weakly interconnected._
+- **Should `data/solutions.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06127946127946128 - nodes in this community are weakly interconnected._

@@ -1,9 +1,10 @@
 import { getPayloadClient } from "./getPayloadClient";
 import { isGlobalEmpty, seedPhase2Content, type SeedOptions } from "./seedContent";
+import { seedServices, seedSolutions } from "./seedPages";
 import { seedSiteChrome } from "./seedSiteChrome";
 
 /**
- * Everything seedable from `src/data`: site chrome + Phase 2 content.
+ * Everything seedable from `src/data`: site chrome + Phase 2 content + services + solutions.
  * Safe to re-run: existing client edits are kept unless `force` is set.
  */
 export async function seedAll({ force = false }: SeedOptions = {}) {
@@ -16,5 +17,7 @@ export async function seedAll({ force = false }: SeedOptions = {}) {
   }
 
   const content = await seedPhase2Content({ force });
-  return { ok: true as const, chrome: chromeSeeded, ...content };
+  const services = await seedServices({ force });
+  const solutions = await seedSolutions({ force });
+  return { ok: true as const, chrome: chromeSeeded, ...content, services, solutions };
 }

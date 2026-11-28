@@ -52,3 +52,13 @@ export async function revalidateContact() {
   await revalidateCmsTags(CMS_TAGS.contact);
   await revalidatePaths([{ path: "/contact", type: "page" }]);
 }
+
+export async function revalidateServices() {
+  await revalidateCmsTags(CMS_TAGS.services);
+  await revalidatePaths([{ path: "/services", type: "layout" }]);
+}
+
+export async function revalidateSolutions() {
+  await revalidateCmsTags(CMS_TAGS.solutions);
+  await revalidatePaths([{ path: "/solutions", type: "layout" }]);
+}

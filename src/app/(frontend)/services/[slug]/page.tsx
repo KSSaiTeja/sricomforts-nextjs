@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getServicePageContent } from "@/cms/content/services";
 import { ServicesPage } from "@/components/services/ServicesPage";
-import { getServicePage, serviceSlugs } from "@/data/services";
+import { serviceSlugs } from "@/data/services";
+
+export const revalidate = 300;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -13,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const page = getServicePage(slug);
+  const page = await getServicePageContent(slug);
   if (!page) return {};
 
   return {
@@ -24,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function Page({ params }: PageProps) {
   const { slug } = await params;
-  const page = getServicePage(slug);
+  const page = await getServicePageContent(slug);
 
   if (!page) {
     notFound();

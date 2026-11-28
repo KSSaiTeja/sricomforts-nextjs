@@ -141,7 +141,7 @@ Full reasoning: `docs/CMS-IMPLEMENTATION-PLAN.md`.
 
 ## 5. What to do next
 
-> **Phase 2 is done (2026-11-28)** — see `docs/CMS-PHASE2.md`. The list below is kept for reference; next up is **Phase 3**.
+> **Phases 2 and 3 are done (2026-11-28)** — see `docs/CMS-PHASE2.md` and `docs/CMS-PHASE3.md` (Services ×3 + Solutions ×6). The list below is kept for reference; next up is **Phase 4** (About + simple homepage sections).
 
 **Phase 2 — Blog + Careers + Contact copy** (done)
 1. Blog posts + categories collections, matching the existing `/blog`, `/blog/[slug]`, `/blog/category/[slug]` pages and `src/data` content

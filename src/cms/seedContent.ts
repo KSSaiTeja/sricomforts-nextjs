@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import path from "node:path";
 
 import type { Payload } from "payload";
@@ -19,40 +18,14 @@ import { staticContactContent } from "./content/contact";
 import { paragraphsToLexical } from "./content/lexical";
 import { getPayloadClient } from "./getPayloadClient";
 import { revalidateBlog, revalidateCareers, revalidateContact } from "./revalidate";
+import { ensureMedia, uniqueMediaName, type MediaId } from "./seedMedia";
 
 export type SeedOptions = {
   /** Overwrite pages/globals that already have content. Collections are never overwritten. */
   force?: boolean;
 };
 
-type Id = number | string;
-
-/** Upload a file from `public/` into the Media library (deduped by filename). */
-async function ensureMedia(payload: Payload, src: string, alt: string): Promise<Id | null> {
-  const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-  if (!fs.existsSync(filePath)) {
-    console.warn(`[cms:seed] image not found, skipped: ${src}`);
-    return null;
-  }
-
-  const filename = path.basename(filePath);
-  const existing = await payload.find({
-    collection: "media",
-    where: { filename: { equals: filename } },
-    limit: 1,
-    depth: 0,
-    overrideAccess: true,
-  });
-  if (existing.docs[0]) return existing.docs[0].id as Id;
-
-  const created = await payload.create({
-    collection: "media",
-    data: { alt },
-    filePath,
-    overrideAccess: true,
-  });
-  return created.id as Id;
-}
+type Id = MediaId;
 
 export async function isGlobalEmpty(payload: Payload, slug: string, keyField: string) {
   const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Record<
@@ -66,11 +39,46 @@ export async function isGlobalEmpty(payload: Payload, slug: string, keyField: st
 const rows = (values: readonly string[]) => values.map((text) => ({ text }));
 const labelRows = (values: readonly string[]) => values.map((label) => ({ label }));
 
+/**
+ * Earlier seeds named uploads by bare filename, so images that share a name in different
+ * folders (e.g. several `feat-04.webp`) collapsed into one. Re-point such a cover at the right
+ * file. Only touches covers still using the legacy name, so editor changes are never undone.
+ */
+async function repairLegacyCover(
+  payload: Awaited<ReturnType<typeof getPayloadClient>>,
+  post: { id: number | string; coverImage?: unknown },
+  image: { src: string; alt: string },
+): Promise<number> {
+  const expected = uniqueMediaName(image.src);
+  const legacy = path.basename(image.src);
+  if (expected === legacy) return 0;
+
+  const current = await payload.findByID({
+    collection: "blog-posts",
+    id: post.id,
+    depth: 1,
+    overrideAccess: true,
+  });
+  const cover = current.coverImage as { filename?: string | null } | null;
+  if (!cover || typeof cover !== "object" || cover.filename !== legacy) return 0;
+
+  const mediaId = await ensureMedia(payload, image.src, image.alt);
+  if (mediaId == null) return 0;
+  await payload.update({
+    collection: "blog-posts",
+    id: post.id,
+    data: { coverImage: mediaId },
+    overrideAccess: true,
+  });
+  return 1;
+}
+
 export async function seedBlog() {
   const payload = await getPayloadClient();
   const categoryIds = new Map<string, Id>();
   let createdCategories = 0;
   let createdPosts = 0;
+  let repairedCovers = 0;
 
   for (const [index, category] of blogCategories.entries()) {
     const existing = await payload.find({
@@ -101,7 +109,10 @@ export async function seedBlog() {
       depth: 0,
       overrideAccess: true,
     });
-    if (existing.docs[0]) continue;
+    if (existing.docs[0]) {
+      repairedCovers += await repairLegacyCover(payload, existing.docs[0], post.image);
+      continue;
+    }
 
     const category = categoryIds.get(post.category);
     const coverImage = await ensureMedia(payload, post.image.src, post.image.alt);
@@ -127,7 +138,7 @@ export async function seedBlog() {
   }
 
   await revalidateBlog();
-  return { categories: createdCategories, posts: createdPosts };
+  return { categories: createdCategories, posts: createdPosts, repairedCovers };
 }
 
 export async function seedCareers({ force = false }: SeedOptions = {}) {
