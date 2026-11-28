@@ -15,8 +15,8 @@ Where a headline has emphasised words, type them between double asterisks, e.g. 
 
 - The animated hero frames / hero titles and the preloader.
 - The About hero **video** (only its poster image + text are editable).
-- Product catalog, the "process steps" scroller, and the client-logo wall (100 logos) — complex/animated, a later pass if the client wants them.
-- Home contact form copy still uses the built-in text (the same wording is editable on **Contact page**).
+- The client-logo wall (100 logos) and the videos behind the "process steps" scroller.
+- The product catalog, the step text and the home contact form copy are now editable. See [Home page sections](./CMS-HOME-SECTIONS.md).
 
 ## How it works
 

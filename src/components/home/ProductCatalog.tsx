@@ -11,22 +11,19 @@ import {
 } from "react";
 import { ProductImageZoom } from "@/components/home/ProductImageZoom";
 import {
+  availableCatalogFilters,
   filterProductCatalogItems,
   PRODUCT_BENTO_IMAGE,
-  PRODUCT_SHOP_LABEL,
-  PRODUCT_VIEW_LABEL,
   productCatalogFilters,
-  productCatalogItems,
   type ProductCatalogFilter,
   type ProductCatalogItem,
 } from "@/data/productCatalog";
-import { sectionIntros, type TitlePart } from "@/data/homepage";
+import type { TitlePart } from "@/data/homepage";
+import type { ProductsSectionContent } from "@/cms/content/home";
 import { useAnimatedStrong } from "@/hooks/useAnimatedStrong";
 import { useHorizontalDragScroll } from "@/hooks/useHorizontalDragScroll";
 import { useIsLargeViewport } from "@/hooks/useMediaQuery";
 import styles from "@/components/home/product-catalog.module.css";
-
-const intro = sectionIntros.productCatalog;
 
 function renderTitle(title: string | TitlePart[]) {
   if (typeof title === "string") return title;
@@ -50,9 +47,14 @@ function categoryLabel(id: string) {
   );
 }
 
-export function ProductCatalog() {
+type ProductCatalogProps = {
+  data: ProductsSectionContent;
+};
+
+export function ProductCatalog({ data }: ProductCatalogProps) {
+  const { items, label, title, viewLabel, shopLabel } = data;
   const [activeFilter, setActiveFilter] = useState<ProductCatalogFilter>("all");
-  const [activeId, setActiveId] = useState(productCatalogItems[0]?.id ?? "");
+  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const [variantIndex, setVariantIndex] = useState(0);
   const activeIndexButtonRef = useRef<HTMLButtonElement | null>(null);
   const indexListRef = useRef<HTMLUListElement | null>(null);
@@ -67,9 +69,10 @@ export function ProductCatalog() {
   });
 
   const visibleProducts = useMemo(
-    () => filterProductCatalogItems(productCatalogItems, activeFilter),
-    [activeFilter],
+    () => filterProductCatalogItems(items, activeFilter),
+    [activeFilter, items],
   );
+  const filters = useMemo(() => availableCatalogFilters(items), [items]);
 
   const activeIndex = Math.max(
     0,
@@ -159,6 +162,8 @@ export function ProductCatalog() {
     }
   };
 
+  if (!items.length) return null;
+
   return (
     <section
       ref={sectionRef}
@@ -168,13 +173,13 @@ export function ProductCatalog() {
     >
       <div className={styles.contentWindow}>
         <header className={styles.header}>
-          <p className={`label label-5 ${styles.label}`}>{intro.label}</p>
+          <p className={`label label-5 ${styles.label}`}>{label}</p>
           <h2
             id="product-catalog-title"
             ref={headerRef}
             className={`title-si animated-strong ${styles.title}`}
           >
-            {renderTitle(intro.title)}
+            {renderTitle(title)}
           </h2>
         </header>
 
@@ -184,7 +189,7 @@ export function ProductCatalog() {
           aria-label="Product categories"
         >
           <div className={styles.filters}>
-            {productCatalogFilters.map((filter) => {
+            {filters.map((filter) => {
               const isActive = activeFilter === filter.id;
 
               return (
@@ -366,14 +371,14 @@ export function ProductCatalog() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <span>{PRODUCT_SHOP_LABEL}</span>
+                      <span>{shopLabel}</span>
                       <span className={styles.stageCtaArrow} aria-hidden="true">
                         →
                       </span>
                     </a>
                   ) : null}
                   <Link href={activeProduct.href} className={styles.stageCta}>
-                    <span>{PRODUCT_VIEW_LABEL}</span>
+                    <span>{viewLabel}</span>
                     <span className={styles.stageCtaArrow} aria-hidden="true">
                       →
                     </span>

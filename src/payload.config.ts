@@ -15,6 +15,7 @@ import { BlogCategories } from "./collections/BlogCategories";
 import { BlogPosts } from "./collections/BlogPosts";
 import { Jobs } from "./collections/Jobs";
 import { Media } from "./collections/Media";
+import { Products } from "./collections/Products";
 import { ServicePages } from "./collections/ServicePages";
 import { SolutionPages } from "./collections/SolutionPages";
 import { TeamMembers } from "./collections/TeamMembers";
@@ -118,6 +119,7 @@ export default buildConfig({
     Media,
     BlogCategories,
     BlogPosts,
+    Products,
     ServicePages,
     SolutionPages,
     Jobs,

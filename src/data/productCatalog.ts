@@ -63,6 +63,12 @@ export const productCatalogFilters: ProductCatalogFilterOption[] = [
   { id: "residential", label: "Residential" },
 ];
 
+/** Categories an editor can tag a product with: the filter tabs minus "All" and "New Launches". */
+export const productCategoryOptions = productCatalogFilters.filter(
+  (filter): filter is ProductCatalogFilterOption & { id: ProductCategory } =>
+    filter.id !== "all" && filter.id !== "new-launches",
+);
+
 /** Homepage catalog order — showroom index + stage. */
 export const productCatalogItems: ProductCatalogItem[] = [
   {
@@ -233,6 +239,16 @@ export const productCatalogItems: ProductCatalogItem[] = [
     href: "/solutions/residential",
   },
 ];
+
+/** Filter tabs worth showing: "All", plus any tab that has at least one product. */
+export function availableCatalogFilters(
+  items: ProductCatalogItem[],
+): ProductCatalogFilterOption[] {
+  return productCatalogFilters.filter(
+    (filter) =>
+      filter.id === "all" || filterProductCatalogItems(items, filter.id).length > 0,
+  );
+}
 
 export function filterProductCatalogItems(
   items: ProductCatalogItem[],

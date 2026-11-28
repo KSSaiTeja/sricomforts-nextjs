@@ -24,6 +24,7 @@ type HomePageProps = {
 
 export function HomePage({ content, shared }: HomePageProps) {
   useSvh();
+  const { sections } = content;
 
   return (
     <div id="app">
@@ -31,22 +32,30 @@ export function HomePage({ content, shared }: HomePageProps) {
       <main id="app-content">
         <VideoCarousel />
         <SeparatorNotch />
-        <LogoWall intro={content.logoWallIntro} />
-        <ProductCatalog />
-        <StatsBento items={shared.stats} />
-        <SectionIntroduction data={content.bridge} />
-        <FeaturesSteps />
-        <SectionIntroduction data={content.industry} />
-        <ProjectsCarousel items={content.projects} />
-        <TestimonialsSection
-          section={shared.testimonials.section}
-          items={shared.testimonials.items}
-        />
-        <AwardsAchievements
-          experience={shared.awards.experience}
-          awards={shared.awards.section}
-        />
-        <FormReference />
+        {sections.logoWall ? <LogoWall intro={content.logoWallIntro} /> : null}
+        {sections.products ? <ProductCatalog data={content.products} /> : null}
+        {sections.stats ? <StatsBento items={shared.stats} /> : null}
+        {sections.bridge ? <SectionIntroduction data={content.bridge} /> : null}
+        {sections.howItWorks ? <FeaturesSteps items={content.steps} /> : null}
+        {sections.projects ? (
+          <>
+            <SectionIntroduction data={content.industry} />
+            <ProjectsCarousel items={content.projects} />
+          </>
+        ) : null}
+        {sections.testimonials ? (
+          <TestimonialsSection
+            section={shared.testimonials.section}
+            items={shared.testimonials.items}
+          />
+        ) : null}
+        {sections.awards ? (
+          <AwardsAchievements
+            experience={shared.awards.experience}
+            awards={shared.awards.section}
+          />
+        ) : null}
+        {sections.contactForm ? <FormReference content={content.form} /> : null}
       </main>
       <SiteFooter static />
     </div>

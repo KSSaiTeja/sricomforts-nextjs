@@ -17,6 +17,10 @@ Use the website admin at `/admin` to update the Sri Comforts website. Start with
 - [Edit the navigation menu](#edit-the-navigation-menu)
 - [Edit the footer](#edit-the-footer)
 - [Edit the home page](#edit-the-home-page)
+- [Show or hide a home page section](#show-or-hide-a-home-page-section)
+- [Add a product](#add-a-product)
+- [Edit a product](#edit-a-product)
+- [Delete a product](#delete-a-product)
 - [Edit the About page](#edit-the-about-page)
 - [Edit a team member](#edit-a-team-member)
 - [Edit a shared section](#edit-a-shared-section)
@@ -279,7 +283,7 @@ Check the updated text and links at the bottom of a public page. Office details 
 
 ## Edit the home page
 
-You can update the home page's introductory headlines and project cards.
+You can update the home page's section headlines, "How it works" steps, project cards, and contact form text.
 
 ### Steps
 
@@ -288,13 +292,122 @@ You can update the home page's introductory headlines and project cards.
 3. Enter the new headline in **Projects section: headline**.
 4. Click **Save**.
 
-The updated headline appears above the project cards on the public home page. Use **Project showcase** to edit the cards under **Projects**. You can also change **Headline after the numbers**, **Projects section: small label**, and **Client logos headline** under **Intro sections**.
+The updated headline appears above the project cards on the public home page. Each tab controls one part of the page:
+
+| Tab | What you can change |
+| --- | --- |
+| **Intro sections** | **Headline after the numbers**, the projects section label and headline, and the client logos headline. |
+| **Products section** | The small label, headline, and button text above the product catalog. To change the products themselves, see [Edit a product](#edit-a-product). |
+| **How it works** | The text of each of the six steps, and an optional poster image for each. Every step has a fixed video, so you can't add, remove, or reorder steps. |
+| **Project showcase** | The cards in the project carousel. |
+| **Contact form** | The headline, intro text, bullet points, trust line, dropdown options, and thank-you message for the form at the bottom of the page. The Contact page has its own copy. |
+| **Show / hide sections** | A switch for each section. See [Show or hide a home page section](#show-or-hide-a-home-page-section). |
 
 ### Related
 
+- [Show or hide a home page section](#show-or-hide-a-home-page-section)
 - [Edit a shared section](#edit-a-shared-section)
 - [Emphasise words in a headline](#emphasise-words-in-a-headline)
 - [Replace an image on a page](#replace-an-image-on-a-page)
+
+## Show or hide a home page section
+
+You can hide a section on the home page without deleting its content.
+
+### Steps
+
+1. In the **Home** group in the sidebar, click **Home page**.
+2. Click the **Show / hide sections** tab.
+3. Clear the checkbox for the section you want to hide.
+4. Click **Save**.
+
+The section no longer appears on the public home page. To show it again, select its checkbox and click **Save**. Your content is kept while the section is hidden.
+
+> **Note:** **Key numbers**, **Testimonials**, and **Experience and awards** also appear on the About page. Hiding them here affects only the home page. The hero, header, and footer always show.
+
+### Related
+
+- [Edit the home page](#edit-the-home-page)
+- [Edit a shared section](#edit-a-shared-section)
+
+## Add a product
+
+You can add a product to the catalog on the home page.
+
+### Before you begin
+
+- Upload the product photo. Follow [Upload an image](#upload-an-image).
+- Have the product's key facts ready, such as capacity and efficiency.
+- If the product is sold online, copy its full web address from the online shop.
+
+### Steps
+
+1. In the **Home** group in the sidebar, click **Products**.
+2. Click **Create New**.
+3. Enter the product name in **Name** and a short line in **Tagline**.
+4. Under **Product image**, select the photo for **Image file** and describe it in **Alt text**.
+5. Select one or more options in **Categories**. The first one you select sets the card colour.
+6. Optional: Select **Mark as a new launch** to show a "New launch" badge and list the product under **New Launches**.
+7. Enter the page the button should open in **“View Product” link**, such as `/solutions/commercial`.
+8. Optional: Select **Add a “Shop Now” button**, then enter the full web address in **Shop link**. Start it with `https://`.
+9. Under **Key facts**, click **Add Row**, then enter a **Label** and a **Value**, such as Capacity and 2 Ton. You can add up to six. The first one is shown largest.
+10. Optional: Under **Variants (optional)**, click **Add Row** for each type of the product, such as four-way and two-way cassettes. Visitors can flip between variants. Leave this empty for a single product.
+11. Optional: Enter a number in **Order**. Lower numbers appear first.
+12. Click **Save**.
+
+The product appears in the catalog on the public home page, under the tabs that match its categories.
+
+> **Note:** The **Shop Now** button appears only when **Add a “Shop Now” button** is selected. If you clear it, the link is kept but not shown.
+
+### Troubleshooting
+
+- **The product doesn't appear:** Check that **Product catalog** is selected on the **Show / hide sections** tab of **Home page**. Then check that the product has a name and an image.
+- **You can't save the product:** If **Shop link** is marked invalid, start the link with `https://`, or clear **Add a “Shop Now” button**.
+
+### Related
+
+- [Edit a product](#edit-a-product)
+- [Edit the home page](#edit-the-home-page)
+
+## Edit a product
+
+You can change a product's details, photo, or position in the catalog.
+
+### Steps
+
+1. In the **Home** group in the sidebar, click **Products**.
+2. Click the product's name.
+3. Edit the field you want to change.
+4. Click **Save**.
+
+Check the product in the catalog on the public home page. To add or remove the **Shop Now** button, select or clear **Add a “Shop Now” button**. To change the product's position, change **Order**. The heading and button text above the catalog are under the **Products section** tab of **Home page**.
+
+### Related
+
+- [Add a product](#add-a-product)
+- [Delete a product](#delete-a-product)
+- [Edit the home page](#edit-the-home-page)
+
+## Delete a product
+
+You can remove a product you no longer sell or show.
+
+> **Warning:** Deleting a product removes it from the home page right away, and you can't undo it. To hide the whole catalog and keep your products, use [Show or hide a home page section](#show-or-hide-a-home-page-section) instead.
+
+### Steps
+
+1. In the **Home** group in the sidebar, click **Products**.
+2. Click the product you want to delete.
+3. Click the three-dot menu next to the save button.
+4. Click **Delete**.
+5. Click **Confirm**.
+
+The product disappears from the catalog on the public home page. If you delete every product, the catalog section is hidden.
+
+### Related
+
+- [Add a product](#add-a-product)
+- [Show or hide a home page section](#show-or-hide-a-home-page-section)
 
 ## Edit the About page
 
@@ -742,17 +855,16 @@ You can edit the text and images the website admin makes available. The develope
 
 ### What you can change
 
-You can update page copy, images, menus, office addresses, blog articles, and job openings. The footer credit line is under **Legal** in **Footer**. You can change the heading above the home page logo wall under **Intro sections** in **Home page**.
+You can update page copy, images, menus, office addresses, products, blog articles, and job openings. You can also hide any home page section. The footer credit line is under **Legal** in **Footer**. You can change the heading above the home page logo wall under **Intro sections** in **Home page**.
 
 ### What the developer changes
 
-- Product catalog
 - Animated home page hero frames and titles
 - About hero video
 - Chatbot knowledge base and phone number
 - Logos in the home page logo wall
-- Home page form copy
-- Home page process scroller
+- Videos in the home page "How it works" section (you can edit the step text)
+- Product categories and filter tab names
 
 ### Related
 
