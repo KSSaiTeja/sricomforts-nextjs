@@ -1,5 +1,6 @@
 export const PRODUCT_BENTO_IMAGE = "/assets/product-bento.png";
 export const PRODUCT_VIEW_LABEL = "View Product";
+export const PRODUCT_SHOP_LABEL = "Shop Now";
 export const PRODUCT_EXPLORE_LABEL = "Read more";
 
 export type ProductCategory =
@@ -45,6 +46,8 @@ export type ProductCatalogItem = {
   image: string;
   imageAlt: string;
   href: string;
+  /** External shop URL — only set where ecommerce applies (e.g. Split inverter). */
+  shopHref?: string;
   /** Optional in-card carousel (chillers, cassette types). */
   variants?: ProductVariant[];
 };
@@ -68,7 +71,7 @@ export const productCatalogItems: ProductCatalogItem[] = [
     tagline: "Variable refrigerant volume for large campuses",
     categories: ["vrv-vrf", "commercial"],
     specs: [
-      { label: "Capacity", value: "8–60 HP" },
+      { label: "Capacity", value: "6–80 HP" },
       { label: "Efficiency", value: "IEER 21+" },
       { label: "Connect", value: "64 indoors" },
       { label: "Pipe run", value: "165 m" },
@@ -210,6 +213,8 @@ export const productCatalogItems: ProductCatalogItem[] = [
     image: "/images/products/new/split-ac.png",
     imageAlt: "Split inverter wall-mounted unit",
     href: "/solutions/residential",
+    shopHref:
+      "https://shop.sricomforts.com/?s=Split+inverter&post_type=product",
   },
   {
     id: "air-purifiers",

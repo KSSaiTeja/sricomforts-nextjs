@@ -13,6 +13,7 @@ import { ProductImageZoom } from "@/components/home/ProductImageZoom";
 import {
   filterProductCatalogItems,
   PRODUCT_BENTO_IMAGE,
+  PRODUCT_SHOP_LABEL,
   PRODUCT_VIEW_LABEL,
   productCatalogFilters,
   productCatalogItems,
@@ -357,12 +358,27 @@ export function ProductCatalog() {
                   ))}
                 </dl>
 
-                <Link href={activeProduct.href} className={styles.stageCta}>
-                  <span>{PRODUCT_VIEW_LABEL}</span>
-                  <span className={styles.stageCtaArrow} aria-hidden="true">
-                    →
-                  </span>
-                </Link>
+                <div className={styles.stageCtaRow}>
+                  {activeProduct.shopHref ? (
+                    <a
+                      href={activeProduct.shopHref}
+                      className={`${styles.stageCta} ${styles.stageCtaShop}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{PRODUCT_SHOP_LABEL}</span>
+                      <span className={styles.stageCtaArrow} aria-hidden="true">
+                        →
+                      </span>
+                    </a>
+                  ) : null}
+                  <Link href={activeProduct.href} className={styles.stageCta}>
+                    <span>{PRODUCT_VIEW_LABEL}</span>
+                    <span className={styles.stageCtaArrow} aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

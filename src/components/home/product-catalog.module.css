@@ -624,11 +624,18 @@
   color: rgb(154 216 245 / 80%);
 }
 
+.stageCtaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
 .stageCta {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 0.35rem;
   padding: 0.85rem 1.15rem;
   border-radius: 999px;
   background: var(--color-neutral-white);
@@ -645,11 +652,22 @@
     transform 0.2s ease;
 }
 
+.stageCtaShop {
+  background: var(--color-brand-primary);
+  color: var(--color-neutral-white);
+}
+
 .stageCta:hover,
 .stageCta:focus-visible {
   background: #9ad8f5;
   outline: none;
   transform: translateY(-1px);
+}
+
+.stageCtaShop:hover,
+.stageCtaShop:focus-visible {
+  background: var(--color-brand-deep);
+  color: var(--color-neutral-white);
 }
 
 .stageCtaArrow {
