@@ -9,6 +9,9 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   if (process.env.NODE_ENV !== "production") return;
   if (process.env.NEXT_PHASE === "phase-production-build") return;
+  // Vercel runs serverless functions: the build already read the CMS and applied migrations,
+  // and there is no long-lived server to refresh after start.
+  if (process.env.VERCEL) return;
 
   const { getCmsMode } = await import("./cms/mode");
   if (getCmsMode() === "static") return;
