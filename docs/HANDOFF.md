@@ -8,7 +8,7 @@
 Marketing site for **Sri Comforts** (Daikin HVAC, Hyderabad) built with **Next.js 16.4.6 + React 19 + GSAP/Lenis**, with a **Payload 3.94 CMS embedded at `/admin`** so the client can edit copy/images without deploys.
 
 - Repo: `github.com/KSSaiTeja/sricomforts-nextjs` (`origin`)
-- Work branch for this handoff: `wip/cms-phase1-handoff` (everything below is committed there; **not pushed**)
+- Work branch for this handoff: `wip/cms-phase1-handoff` (everything below is committed there and **pushed to `origin`**)
 - Host target: client **Render** (web service + Postgres) · media: **Cloudflare R2** · mail: **Resend** (later)
 - Today the live site is still on Vercel; Render cutover is Phase 5
 
@@ -38,6 +38,60 @@ Things that live on the SSD but are **not in git** (they travel with the drive):
 
 Not on the SSD (Mac mini internal disk): Cursor/T3 chat history and `~/.cursor/projects/...` transcripts. That is why this file exists.
 
+### If the SSD is not available (recover from GitHub)
+
+```bash
+git clone https://github.com/KSSaiTeja/sricomforts-nextjs.git
+cd sricomforts-nextjs
+git switch wip/cms-phase1-handoff
+cp .env.example .env     # then fill the values below
+npm ci && npm run dev
+```
+
+`.env` values (names only here — real values are on the SSD's `.env`, never in git):
+
+| Var | Needed for | Where it comes from |
+|---|---|---|
+| `PAYLOAD_SECRET` | Payload auth/session signing | Any long random string locally; Render generates one in prod |
+| `DATABASE_URL` | CMS DB | `file:./payload.db` locally; Render Postgres connection string in prod |
+| `CMS_MODE` | `static` / `shadow` / `cms` | `static` locally unless testing the CMS; `cms` on Render |
+| `GROQ_API_KEY`, `GROQ_MODEL` | AI chat widget (`/api/chat`) | Groq console; model default `openai/gpt-oss-20b` |
+| `NEXT_PUBLIC_SERVER_URL` | Seed script + absolute URLs | `http://localhost:3000` locally; real domain in prod |
+| `SEED_SECRET` | Optional, guards `/api/cms/seed` in prod | Defaults to `PAYLOAD_SECRET` |
+| `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`, `R2_REGION` | CMS media on Cloudflare R2 | Client Cloudflare account; leave empty locally (uploads go to `/media`) |
+
+Optional legacy: `NEXT_PUBLIC_SUPABASE_ASSETS` and Supabase keys, see `docs/supabase-assets.md` (hero frames are served from `public/static/frames`, not Supabase).
+
+If the SQLite `payload.db` is lost, just run `npm run dev` then `npm run seed:cms` and create the first admin at `/admin/create-first-user`.
+
+## 2b. Branches on GitHub
+
+| Branch | Status |
+|---|---|
+| `main` | Production line, unchanged by this handoff |
+| **`wip/cms-phase1-handoff`** | **Active. Start here.** `main` + 4 commits: catalog/logo, graphify, handoff doc, CMS + CI/CD |
+| `pr/portfolio-real-projects` | Already merged into `main` |
+| `pr/brand-white-assets`, `pr/catalog-showroom-products`, `pr/chatbot-hours-location-daikin`, `pr/featured-video-mobile-lenis`, `pr/ui-eyebrows-cta-tonnage` | Older topic branches, **not** merged into `main` by git ancestry. Whether `main` already contains equivalent changes was not verified. Kept only as a backup, do not merge blindly |
+| `wip/split-site-updates` | Old WIP snapshot (`d9aba83`), pre-CMS, superseded. Backup only |
+
+## 2c. Project map
+
+```
+src/app/(frontend)/     marketing pages (/, about, blog, career, contact, services, solutions, resources, api/chat, api/cms/seed)
+src/app/(payload)/      Payload admin + REST/GraphQL routes
+src/payload.config.ts   Payload config (Postgres or SQLite, optional R2, lexical editor)
+src/collections/        users, media
+src/globals/            site-settings, navigation, footer
+src/cms/                mode, getSiteChrome, mapSiteChrome, seed, revalidate, access
+src/components/cms/     admin branding + CmsSiteProvider
+src/data/*              static source-of-truth content (what the CMS is seeded from)
+src/components/*        site UI by section; GSAP/Lenis/canvas code in motion/, preloader/, home/
+src/lib/chat, docs/chatbase-kb   AI chatbot prompt + knowledge base
+docs/                   plans, PRDs, CMS phases, CI-CD, HANDOFF
+```
+
+Other useful docs: `docs/PRD-sri-comforts-ai-chatbot.md`, `docs/chatbase-kb/KB-UPDATE-WORKFLOW.md`, `docs/CMS-PHASE0.md`, `docs/CMS-PHASE1.md`.
+
 ## 3. Where things stand
 
 ### Done — CMS Phase 0 + 1 (foundation)
@@ -63,6 +117,15 @@ Not on the SSD (Mac mini internal disk): Cursor/T3 chat history and `~/.cursor/p
 ### Verified on 2026-11-28
 - `npm run typecheck` ✅ · `npm run lint` ✅ (0 errors, 27 warnings)
 - `npm run build` ✅ (run with `CMS_MODE=static`, a throwaway `PAYLOAD_SECRET`, SQLite DB — same as CI)
+
+### How to verify a clean checkout
+
+```bash
+npm ci
+npm run typecheck && npm run lint
+CMS_MODE=static PAYLOAD_SECRET=ci-only-payload-secret-min-32-chars DATABASE_URL=file:./payload-ci.db npm run build
+rm -f payload-ci.db*
+```
 
 ## 4. Decisions already made (do not re-litigate)
 
