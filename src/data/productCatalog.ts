@@ -238,6 +238,21 @@ export const productCatalogItems: ProductCatalogItem[] = [
     imageAlt: "Room air purifier",
     href: "/solutions/residential",
   },
+  {
+    id: "heat-pump",
+    name: "Daikin Heat Pump",
+    tagline: "Efficient hot water for hotels, hospitals, and residences",
+    categories: ["commercial", "residential"],
+    specs: [
+      { label: "Capacity", value: "30–80 kW" },
+      { label: "COP", value: "Up to 4.59" },
+      { label: "Operating", value: "-10 to 43 °C" },
+      { label: "Modular", value: "Up to 16 units" },
+    ],
+    image: "/images/products/new/heat-pump.png",
+    imageAlt: "Daikin modular air source heat pump water heater",
+    href: "/solutions/hospitality-retail",
+  },
 ];
 
 /** Filter tabs worth showing: "All", plus any tab that has at least one product. */
