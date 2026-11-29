@@ -1,25 +1,24 @@
 # Sri Comforts — Render Blueprint (CD)
 #
+# Target setup: Render web service + Neon Postgres (existing) + Cloudflare R2 (media).
+# The live site is still on Vercel until DNS is switched; see docs/DEPLOY-RENDER.md.
+#
 # Flow:
 #   1. PR → GitHub Actions CI (.github/workflows/ci.yml) must pass
 #   2. Merge to main → Render auto-deploys this service (branch: main)
-#   3. Secrets (R2, Groq, custom domain URL) are set in the Render dashboard
+#   3. Secrets (database, R2, Groq, public URL) are set in the Render dashboard
 #   4. The build never reads the database; the app runs pending DB migrations on start
-#      (src/migrations) and then refreshes pages from the CMS. No email provider is used.
+#      (src/migrations) and then refreshes pages from the CMS (src/instrumentation.ts).
 #
-# First-time setup:
-#   - Blueprint from this file (or link the repo) in the client Render account
-#   - Set every env var marked sync: false in the dashboard
-#   - Set NEXT_PUBLIC_SERVER_URL to the live public URL (https://…)
-#   - Create first /admin user, then optionally: npm run seed:cms against prod URL
-#
-# Docs: docs/CI-CD.md
+# Every env var marked sync: false must be filled in the dashboard after the first sync.
+# Docs: docs/DEPLOY-RENDER.md
 
 services:
   - type: web
     name: sricomforts-web
     runtime: node
-    plan: starter
+    # 2 GB RAM. The 512 MB starter plan is too small for Next.js plus Payload.
+    plan: standard
     region: singapore
     branch: main
     # Deploy only after GitHub CI checks pass (see .github/workflows/ci.yml)
@@ -34,15 +33,15 @@ services:
         value: production
       - key: PAYLOAD_SECRET
         generateValue: true
+      # Neon pooled connection string (the database is not moving)
       - key: DATABASE_URL
-        fromDatabase:
-          name: sricomforts-postgres
-          property: connectionString
+        sync: false
       - key: CMS_MODE
         value: cms
-      # Public site URL — set in dashboard to the real domain / onrender.com URL
+      # Public site URL: https://sricomforts.com once DNS points here
       - key: NEXT_PUBLIC_SERVER_URL
         sync: false
+      # Cloudflare R2 (media). The endpoint looks like https://<account-id>.r2.cloudflarestorage.com
       - key: R2_BUCKET
         sync: false
       - key: R2_ACCESS_KEY_ID
@@ -57,9 +56,3 @@ services:
         sync: false
       - key: GROQ_MODEL
         value: openai/gpt-oss-20b
-
-databases:
-  - name: sricomforts-postgres
-    plan: basic-1gb
-    region: singapore
-    postgresMajorVersion: "16"
