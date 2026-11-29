@@ -1,6 +1,6 @@
 # CI / CD — Sri Comforts
 
-> **The live site now deploys on Vercel.** The CD lane below describes Render, which is kept as an alternative host. For the current setup (Vercel, Neon, Blob), see [Deploy on Vercel](./DEPLOY-VERCEL.md).
+> **The live site deploys on Vercel today** (see [Deploy on Vercel](./DEPLOY-VERCEL.md)). The CD lane below describes Render, the planned new host. The move is described in [Move from Vercel to Render](./DEPLOY-RENDER.md). Render uses the existing Neon database and Cloudflare R2 for media, so the Render database mentioned below is no longer used.
 
 Two clear lanes. **CI checks code. CD ships code.** They do not share a job.
 
@@ -33,7 +33,7 @@ Failing CI should block merge (enable branch protection on `main`: require the *
 | Piece | Value |
 |---|---|
 | Service | `sricomforts-web` (Node) |
-| Database | `sricomforts-postgres` (Postgres 16) |
+| Database | Neon Postgres (existing; set `DATABASE_URL` in the dashboard) |
 | Branch | `main` |
 | Auto-deploy | when GitHub CI checks pass |
 | Region | Singapore |
@@ -44,11 +44,11 @@ Set these on the web service after the Blueprint creates it:
 
 | Var | Notes |
 |---|---|
-| `NEXT_PUBLIC_SERVER_URL` | Full public URL, e.g. `https://www.sricomforts.com` |
+| `NEXT_PUBLIC_SERVER_URL` | Full public URL, e.g. `https://sricomforts.com` |
 | `R2_BUCKET` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` / `R2_ENDPOINT` | Cloudflare R2 for CMS media |
 | `GROQ_API_KEY` | Chat |
 
-Blueprint already wires: `DATABASE_URL` (from Postgres), `PAYLOAD_SECRET` (generated), `CMS_MODE=cms`, `R2_REGION`, `GROQ_MODEL`, `NODE_VERSION`.
+Blueprint already wires: `PAYLOAD_SECRET` (generated), `CMS_MODE=cms`, `R2_REGION`, `GROQ_MODEL`, `NODE_VERSION`. Also set `DATABASE_URL` (Neon pooled string) in the dashboard.
 
 ### Database and deploy flow (important)
 
