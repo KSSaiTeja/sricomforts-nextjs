@@ -13,7 +13,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PaddedCounter } from "@/components/home/PaddedCounter";
 import { SvgMask, type SvgMaskHandle } from "@/components/preloader/SvgMask";
 import { usePreloader } from "@/components/preloader/PreloaderProvider";
-import { featuresSteps } from "@/data/homepage";
+import type { HowItWorksStep } from "@/cms/content/home";
 import { useIsLargeViewport } from "@/hooks/useMediaQuery";
 import { registerGsap } from "@/lib/gsap/register";
 import { useSmoothScroll } from "@/providers/SmoothScrollProvider";
@@ -21,7 +21,6 @@ import { wrapElementWithSplitChars } from "@/lib/text/splitChars";
 import { createNotch, NotchDirection, type Notch } from "@/types/notch";
 
 const NOTCH_SIZE = 0.4;
-const ITEM_COUNT = featuresSteps.items.length;
 
 type ItemPosition = {
   y: number;
@@ -45,8 +44,8 @@ function easePow2Out(progress: number) {
   return 1 - (1 - progress) ** 2;
 }
 
-function notchPositionForIndex(index: number) {
-  const progress = ITEM_COUNT <= 1 ? 0 : index / (ITEM_COUNT - 1);
+function notchPositionForIndex(index: number, itemCount: number) {
+  const progress = itemCount <= 1 ? 0 : index / (itemCount - 1);
   return lerp(NOTCH_SIZE / 2 + 0.1, 1 - NOTCH_SIZE / 2 - 0.1, progress);
 }
 
@@ -124,7 +123,12 @@ function nearestSnapIndex(scrollLeft: number, snapPoints: number[]) {
   return nearest;
 }
 
-export function FeaturesSteps() {
+type FeaturesStepsProps = {
+  items: HowItWorksStep[];
+};
+
+export function FeaturesSteps({ items }: FeaturesStepsProps) {
+  const itemCount = items.length;
   const { isLoaded } = usePreloader();
   const { ready: scrollReady } = useSmoothScroll();
   const isDesktop = useIsLargeViewport();
@@ -150,8 +154,8 @@ export function FeaturesSteps() {
   const sectionInViewRef = useRef(false);
   const charProgressRef = useRef(0);
   const [odometerProgress, setOdometerProgress] = useState(0);
-  const [notchPosition, setNotchPosition] = useState(notchPositionForIndex(0));
-  const notchPositionRef = useRef(notchPositionForIndex(0));
+  const [notchPosition, setNotchPosition] = useState(notchPositionForIndex(0, itemCount));
+  const notchPositionRef = useRef(notchPositionForIndex(0, itemCount));
   const notches = useMemo(
     () => buildNotches(notchPosition, isDesktop),
     [notchPosition, isDesktop],
@@ -204,11 +208,11 @@ export function FeaturesSteps() {
 
   const goToIndex = useCallback(
     (nextIndex: number) => {
-      const clamped = clamp(nextIndex, 0, ITEM_COUNT - 1);
+      const clamped = clamp(nextIndex, 0, itemCount - 1);
       activeIndexRef.current = clamped;
       setActiveIndex(clamped);
-      setNotchPosition(notchPositionForIndex(clamped));
-      updateNotchPosition(notchPositionForIndex(clamped));
+      setNotchPosition(notchPositionForIndex(clamped, itemCount));
+      updateNotchPosition(notchPositionForIndex(clamped, itemCount));
       animateOdometerTo(clamped);
 
       if (!isDesktop && listRef.current) {
@@ -216,7 +220,7 @@ export function FeaturesSteps() {
         listRef.current.scrollTo({ left: snapPoint, behavior: "smooth" });
       }
     },
-    [animateOdometerTo, isDesktop, updateNotchPosition],
+    [itemCount, animateOdometerTo, isDesktop, updateNotchPosition],
   );
 
   useEffect(() => {
@@ -269,7 +273,7 @@ export function FeaturesSteps() {
     }
 
     [activeIndex - 1, activeIndex + 1].forEach((index) => {
-      if (index < 0 || index >= ITEM_COUNT) return;
+      if (index < 0 || index >= itemCount) return;
       const neighbor = videoRefs.current[index];
       if (!neighbor || neighbor.readyState >= 2) return;
       neighbor.preload = "auto";
@@ -294,7 +298,7 @@ export function FeaturesSteps() {
       video.removeEventListener("loadeddata", onReady);
       video.removeEventListener("canplay", onReady);
     };
-  }, [activeIndex, displayIndex]);
+  }, [activeIndex, displayIndex, itemCount]);
 
   useEffect(() => {
     animateOdometerTo(activeIndex);
@@ -448,7 +452,7 @@ export function FeaturesSteps() {
         const index = nearestSnapIndex(list.scrollLeft, snapPointsRef.current);
         activeIndexRef.current = index;
         setActiveIndex(index);
-        const position = notchPositionForIndex(index);
+        const position = notchPositionForIndex(index, itemCount);
         setNotchPosition(position);
         updateNotchPosition(position);
       };
@@ -481,14 +485,14 @@ export function FeaturesSteps() {
       triggers.forEach((trigger) => trigger.kill());
       odometerTweenRef.current?.kill();
     };
-  }, [applyCharProgress, isLoaded, scrollReady, measureItemPositions, updateNotchPosition]);
+  }, [itemCount, applyCharProgress, isLoaded, scrollReady, measureItemPositions, updateNotchPosition]);
 
   return (
     <section
       ref={sectionRef}
       className="features-steps"
       data-motion-ignore
-      style={{ "--314863dd": ITEM_COUNT, "--current-item": activeIndex } as CSSProperties}
+      style={{ "--314863dd": itemCount, "--current-item": activeIndex } as CSSProperties}
     >
       <div
         ref={innerRef}
@@ -498,11 +502,11 @@ export function FeaturesSteps() {
         <div className="content body-2">
           <div ref={headerRef} className="header">
             <PaddedCounter
-              endValue={ITEM_COUNT}
-              progress={ITEM_COUNT <= 1 ? 0 : odometerProgress / (ITEM_COUNT - 1)}
+              endValue={itemCount}
+              progress={itemCount <= 1 ? 0 : odometerProgress / (itemCount - 1)}
             />
             <div className="counter__wrapper__mobile" aria-hidden>
-              {featuresSteps.items.map((_, index) => (
+              {items.map((_, index) => (
                 <div
                   key={index}
                   className={`counter__mobile${index === activeIndex ? " show" : ""}`}
@@ -515,7 +519,7 @@ export function FeaturesSteps() {
 
           <div ref={scrollItemsRef} className="scroll-items">
             <ul ref={listRef} className="scroll-items-list no-scrollbar">
-              {featuresSteps.items.map((item, index) => (
+              {items.map((item, index) => (
                 <li
                   key={item.label}
                   ref={(node) => {
@@ -550,7 +554,7 @@ export function FeaturesSteps() {
           className="svg-mask"
         >
           <div className="images">
-            {featuresSteps.items.map((item, index) => (
+            {items.map((item, index) => (
               <div
                 key={item.label}
                 className={`media-el image${
@@ -568,6 +572,7 @@ export function FeaturesSteps() {
                     }}
                     className="video"
                     src={item.media}
+                    poster={item.poster}
                     preload={isLoaded && index === activeIndex ? "auto" : "none"}
                     muted
                     playsInline
@@ -599,7 +604,7 @@ export function FeaturesSteps() {
               <button
                 type="button"
                 className="button"
-                disabled={activeIndex === ITEM_COUNT - 1}
+                disabled={activeIndex === itemCount - 1}
                 onClick={() => goToIndex(activeIndex + 1)}
                 aria-label="Next feature"
               >

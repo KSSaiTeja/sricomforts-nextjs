@@ -6,9 +6,10 @@ import {
   aboutLeadersIntro,
   aboutStoryValues,
 } from "@/data/about";
+import type { ProductCatalogItem } from "@/data/productCatalog";
 import { hierarchyTiers } from "@/data/teamHierarchy";
 
-import { bridgeTitleMarkup, staticHomeContent } from "./content/home";
+import { bridgeTitleMarkup, productsTitleMarkup, staticHomeContent } from "./content/home";
 import { leadersIntroLines, leadersTitleMarkup } from "./content/about";
 import { staticSharedContent } from "./content/shared";
 import { getPayloadClient } from "./getPayloadClient";
@@ -29,7 +30,7 @@ async function image(payload: Payload, img: Img | undefined) {
 
 async function exists(
   payload: Payload,
-  collection: "team-members" | "testimonials" | "awards",
+  collection: "team-members" | "testimonials" | "awards" | "products",
   where: Record<string, { equals: string }>,
 ) {
   const found = await payload.find({
@@ -124,36 +125,117 @@ export async function seedAbout({ force = false }: SeedOptions = {}) {
   return { page: pageSeeded, members };
 }
 
-/** Home page intro copy and project showcase. */
-export async function seedHome({ force = false }: SeedOptions = {}) {
-  const payload = await getPayloadClient();
-  if (!force && !(await isGlobalEmpty(payload, "home-page", "bridgeTitle"))) {
-    return { page: false };
+/** Products shown in the home page catalog. Entries that already exist (same name) are never touched. */
+async function seedProducts(payload: Payload, items: ProductCatalogItem[]) {
+  let created = 0;
+
+  for (const [index, item] of items.entries()) {
+    if (await exists(payload, "products", { name: { equals: item.name } })) continue;
+
+    const spec = (specs: readonly { label: string; value: string }[] | undefined) =>
+      (specs ?? []).map(({ label, value }) => ({ label, value }));
+
+    await payload.create({
+      collection: "products",
+      data: {
+        name: item.name,
+        tagline: item.tagline,
+        image: await image(payload, { src: item.image, alt: item.imageAlt }),
+        categories: item.categories,
+        isNewLaunch: Boolean(item.isNewLaunch),
+        href: item.href,
+        hasShopLink: Boolean(item.shopHref),
+        shopHref: item.shopHref,
+        specs: spec(item.specs),
+        variants: await Promise.all(
+          (item.variants ?? []).map(async (variant) => ({
+            name: variant.name,
+            image: await image(payload, { src: variant.image, alt: variant.imageAlt }),
+            tagline: variant.tagline,
+            specs: spec(variant.specs),
+          })),
+        ),
+        order: (index + 1) * 10,
+      },
+      overrideAccess: true,
+    });
+    created += 1;
   }
 
+  return created;
+}
+
+/**
+ * Home page copy, product catalog, step text and contact form copy.
+ *
+ * The page is filled in two independent steps so a database seeded before the home sections
+ * existed only gains the new content: the original intro and projects (keyed on `bridgeTitle`),
+ * then the products heading, steps, form copy and section switches (keyed on `productsTitle`).
+ * Existing edits are kept unless `force` is set. Products are never overwritten.
+ */
+export async function seedHome({ force = false }: SeedOptions = {}) {
+  const payload = await getPayloadClient();
   const content = staticHomeContent();
-  await payload.updateGlobal({
-    slug: "home-page",
-    data: {
-      bridgeTitle: bridgeTitleMarkup(),
-      industryLabel: content.industry.label,
-      industryTitle: String(content.industry.title),
-      logoWallIntro: content.logoWallIntro,
-      projects: await Promise.all(
-        content.projects.map(async (project) => ({
-          sector: project.sector,
-          title: project.title,
-          location: project.location,
-          href: project.href,
-          image: await image(payload, project.image),
-        })),
-      ),
-    },
-    overrideAccess: true,
-  });
+  let page = false;
+  let sections = false;
+
+  if (force || (await isGlobalEmpty(payload, "home-page", "bridgeTitle"))) {
+    await payload.updateGlobal({
+      slug: "home-page",
+      data: {
+        bridgeTitle: bridgeTitleMarkup(),
+        industryLabel: content.industry.label,
+        industryTitle: String(content.industry.title),
+        logoWallIntro: content.logoWallIntro,
+        projects: await Promise.all(
+          content.projects.map(async (project) => ({
+            sector: project.sector,
+            title: project.title,
+            location: project.location,
+            href: project.href,
+            image: await image(payload, project.image),
+          })),
+        ),
+      },
+      overrideAccess: true,
+    });
+    page = true;
+  }
+
+  if (force || (await isGlobalEmpty(payload, "home-page", "productsTitle"))) {
+    await payload.updateGlobal({
+      slug: "home-page",
+      data: {
+        productsLabel: content.products.label,
+        productsTitle: productsTitleMarkup(),
+        productsViewLabel: content.products.viewLabel,
+        productsShopLabel: content.products.shopLabel,
+        steps: content.steps.map((step) => ({ label: step.label })),
+        formTitle: rows(content.form.title),
+        formSubtitle: content.form.subtitle,
+        formBullets: rows(content.form.bullets),
+        formTrusted: content.form.trusted,
+        formHelpOptions: rows(content.form.helpOptions),
+        formSuccessMessage: content.form.successMessage,
+        showLogoWall: true,
+        showProducts: true,
+        showStats: true,
+        showBridge: true,
+        showHowItWorks: true,
+        showProjects: true,
+        showTestimonials: true,
+        showAwards: true,
+        showContactForm: true,
+      },
+      overrideAccess: true,
+    });
+    sections = true;
+  }
+
+  const products = await seedProducts(payload, content.products.items);
 
   await revalidateHome();
-  return { page: true };
+  return { page, sections, products };
 }
 
 /** Numbers, testimonials and awards (shared by home + About). */

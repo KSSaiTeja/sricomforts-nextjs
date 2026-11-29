@@ -39,6 +39,7 @@ If both Blob and R2 settings exist, R2 wins. Leave the `R2_*` variables unset on
 ## Everyday changes
 
 - Content edits happen in `/admin` and show up on the site straight away.
+- A release that adds editable content (for example the home page sections in [CMS-HOME-SECTIONS.md](./CMS-HOME-SECTIONS.md)) needs one seed run after the deploy. The seed only fills in what is missing and never overwrites edits, so it is safe to run on the live database.
 - Code changes go through a pull request. CI must pass before you merge.
 - A schema change needs a committed migration. Run `npm run migrate:create -- <name>` against a local Postgres. The header of [`scripts/migrate-create.ts`](../scripts/migrate-create.ts) lists the exact steps. The dev server needs a correctly shaped dummy `BLOB_READ_WRITE_TOKEN`, otherwise the generated migration drops the media `_objectKey` column.
 
