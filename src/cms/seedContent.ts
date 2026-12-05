@@ -73,7 +73,7 @@ async function repairLegacyCover(
   return 1;
 }
 
-export async function seedBlog() {
+export async function seedBlog({ force = false }: SeedOptions = {}) {
   const payload = await getPayloadClient();
   const categoryIds = new Map<string, Id>();
   let createdCategories = 0;
@@ -111,7 +111,8 @@ export async function seedBlog() {
     });
     if (existing.docs[0]) {
       repairedCovers += await repairLegacyCover(payload, existing.docs[0], post.image);
-      // Keep CMS cover in sync when static data points at a new blog asset filename.
+      // Keep CMS cover in sync when static data points at a new blog asset filename,
+      // or when force-seeding after regenerating covers under the same filename.
       const expected = uniqueMediaName(post.image.src);
       const current = await payload.findByID({
         collection: "blog-posts",
@@ -120,13 +121,15 @@ export async function seedBlog() {
         overrideAccess: true,
       });
       const cover = current.coverImage as { filename?: string | null } | null;
-      if (
+      const filenameMismatch =
         cover &&
         typeof cover === "object" &&
         cover.filename &&
-        cover.filename !== expected
-      ) {
-        const mediaId = await ensureMedia(payload, post.image.src, post.image.alt);
+        cover.filename !== expected;
+      if (force || filenameMismatch) {
+        const mediaId = await ensureMedia(payload, post.image.src, post.image.alt, {
+          force,
+        });
         if (mediaId != null) {
           await payload.update({
             collection: "blog-posts",
@@ -141,7 +144,9 @@ export async function seedBlog() {
     }
 
     const category = categoryIds.get(post.category);
-    const coverImage = await ensureMedia(payload, post.image.src, post.image.alt);
+    const coverImage = await ensureMedia(payload, post.image.src, post.image.alt, {
+      force,
+    });
     if (!category || coverImage == null) {
       console.warn(`[cms:seed] skipped article "${post.slug}" (missing category or image)`);
       continue;
@@ -314,7 +319,7 @@ export async function seedContact({ force = false }: SeedOptions = {}) {
 
 /** Phase 2 content: Blog + Careers + Contact copy. */
 export async function seedPhase2Content(options: SeedOptions = {}) {
-  const blog = await seedBlog();
+  const blog = await seedBlog(options);
   const careers = await seedCareers(options);
   const contact = await seedContact(options);
   return { blog, careers, contact };

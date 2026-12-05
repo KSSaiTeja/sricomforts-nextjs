@@ -366,7 +366,7 @@ export async function seedShared({ force = false }: SeedOptions = {}) {
       // after studio image updates.
       const needsPhoto = force || !current.image?.media;
       const media = needsPhoto
-        ? await ensureMedia(payload, item.image, item.alt)
+        ? await ensureMedia(payload, item.image, item.alt, { force })
         : null;
       await payload.update({
         collection: "awards",
@@ -381,7 +381,7 @@ export async function seedShared({ force = false }: SeedOptions = {}) {
       continue;
     }
 
-    const media = await ensureMedia(payload, item.image, item.alt);
+    const media = await ensureMedia(payload, item.image, item.alt, { force });
     if (!media) continue;
     await payload.create({
       collection: "awards",

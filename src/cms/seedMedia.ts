@@ -5,6 +5,11 @@ import type { Payload } from "payload";
 
 export type MediaId = number | string;
 
+export type EnsureMediaOptions = {
+  /** Re-upload bytes even when a Media row with the same filename already exists. */
+  force?: boolean;
+};
+
 const MIME: Record<string, string> = {
   ".webp": "image/webp",
   ".png": "image/png",
@@ -40,17 +45,55 @@ async function findByName(payload: Payload, name: string): Promise<MediaId | nul
   return (existing.docs[0]?.id as MediaId | undefined) ?? null;
 }
 
-/** Upload a file from `public/` into the Media library (deduped by its unique name). */
+async function readImageBytes(src: string): Promise<{ data: Buffer; mimetype: string } | null> {
+  const rel = src.replace(/^\//, "");
+  const filePath = path.join(process.cwd(), "public", rel);
+  const mimetype = MIME[path.extname(rel).toLowerCase()];
+  if (!mimetype) {
+    console.warn(`[cms:seed] unsupported image type, skipped: ${src}`);
+    return null;
+  }
+
+  if (fs.existsSync(filePath)) {
+    return { data: fs.readFileSync(filePath), mimetype };
+  }
+
+  // Vercel serverless has no `public/` disk. Fetch the already-deployed static asset.
+  const base = (
+    process.env.NEXT_PUBLIC_SERVER_URL ||
+    process.env.PAYLOAD_PUBLIC_SERVER_URL ||
+    ""
+  ).replace(/\/$/, "");
+  if (!base) {
+    console.warn(`[cms:seed] image not found locally and no SERVER_URL, skipped: ${src}`);
+    return null;
+  }
+
+  try {
+    const res = await fetch(`${base}/${rel}`);
+    if (!res.ok) {
+      console.warn(`[cms:seed] image fetch ${res.status}, skipped: ${src}`);
+      return null;
+    }
+    return { data: Buffer.from(await res.arrayBuffer()), mimetype };
+  } catch (error) {
+    console.warn(`[cms:seed] image fetch failed, skipped: ${src}`, error);
+    return null;
+  }
+}
+
+/** Upload a file from `public/` (or the live site URL) into the Media library. */
 export function ensureMedia(
   payload: Payload,
   src: string,
   alt: string,
+  options: EnsureMediaOptions = {},
 ): Promise<MediaId | null> {
-  const key = uniqueMediaName(src);
+  const key = `${uniqueMediaName(src)}:${options.force ? "force" : "keep"}`;
   const pending = inFlight.get(key);
   if (pending) return pending;
 
-  const run = uploadMedia(payload, src, alt).finally(() => inFlight.delete(key));
+  const run = uploadMedia(payload, src, alt, options).finally(() => inFlight.delete(key));
   inFlight.set(key, run);
   return run;
 }
@@ -59,29 +102,34 @@ async function uploadMedia(
   payload: Payload,
   src: string,
   alt: string,
+  options: EnsureMediaOptions,
 ): Promise<MediaId | null> {
-  const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-  if (!fs.existsSync(filePath)) {
-    console.warn(`[cms:seed] image not found, skipped: ${src}`);
-    return null;
-  }
-
   const name = uniqueMediaName(src);
   const found = await findByName(payload, name);
-  if (found !== null) return found;
+  if (found !== null && !options.force) return found;
 
-  const data = fs.readFileSync(filePath);
-  const mimetype = MIME[path.extname(filePath).toLowerCase()];
-  if (!mimetype) {
-    console.warn(`[cms:seed] unsupported image type, skipped: ${src}`);
-    return null;
-  }
+  const loaded = await readImageBytes(src);
+  if (!loaded) return null;
+
+  const { data, mimetype } = loaded;
+  const file = { data, mimetype, name, size: data.length };
 
   try {
+    if (found !== null && options.force) {
+      const updated = await payload.update({
+        collection: "media",
+        id: found,
+        data: { alt },
+        file,
+        overrideAccess: true,
+      });
+      return updated.id as MediaId;
+    }
+
     const created = await payload.create({
       collection: "media",
       data: { alt },
-      file: { data, mimetype, name, size: data.length },
+      file,
       overrideAccess: true,
     });
     return created.id as MediaId;
