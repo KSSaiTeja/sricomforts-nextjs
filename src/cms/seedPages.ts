@@ -14,9 +14,9 @@ type Img = { src: string; alt: string };
 const rows = (values: readonly string[] | undefined) =>
   (values ?? []).map((text) => ({ text }));
 
-async function image(payload: Payload, img: Img | undefined) {
+async function image(payload: Payload, img: Img | undefined, force = false) {
   if (!img) return undefined;
-  const media = await ensureMedia(payload, img.src, img.alt);
+  const media = await ensureMedia(payload, img.src, img.alt, { force });
   return { media: media ?? undefined, alt: img.alt };
 }
 
@@ -44,7 +44,7 @@ async function upsertPage(
   return "updated";
 }
 
-async function serviceDoc(payload: Payload, page: ServicePageData) {
+async function serviceDoc(payload: Payload, page: ServicePageData, force = false) {
   return {
     pageName: page.hero.label,
     slug: page.slug,
@@ -64,7 +64,7 @@ async function serviceDoc(payload: Payload, page: ServicePageData) {
         label: item.label,
         title: item.title,
         description: item.description,
-        image: await image(payload, item.image),
+        image: await image(payload, item.image, force),
         ctaLabel: item.cta?.label,
         ctaHref: item.cta?.href,
       })),
@@ -77,7 +77,7 @@ async function serviceDoc(payload: Payload, page: ServicePageData) {
         tabLabel: item.tabLabel,
         title: item.title,
         description: item.description,
-        image: await image(payload, item.image),
+        image: await image(payload, item.image, force),
       })),
     ),
     valueTitle: page.value.title,
@@ -85,13 +85,13 @@ async function serviceDoc(payload: Payload, page: ServicePageData) {
       page.value.cards.map(async (card) => ({
         title: card.title,
         copy: card.copy,
-        image: await image(payload, card.image),
+        image: await image(payload, card.image, force),
       })),
     ),
   };
 }
 
-async function gridDoc(payload: Payload, grid: SolutionGridData) {
+async function gridDoc(payload: Payload, grid: SolutionGridData, force = false) {
   return {
     label: grid.label,
     title: grid.title,
@@ -99,13 +99,13 @@ async function gridDoc(payload: Payload, grid: SolutionGridData) {
       grid.items.map(async (item) => ({
         title: item.title,
         description: item.description,
-        image: await image(payload, item.image),
+        image: await image(payload, item.image, force),
       })),
     ),
   };
 }
 
-async function solutionDoc(payload: Payload, page: SolutionPageData) {
+async function solutionDoc(payload: Payload, page: SolutionPageData, force = false) {
   return {
     pageName: page.hero.label,
     slug: page.slug,
@@ -115,7 +115,7 @@ async function solutionDoc(payload: Payload, page: SolutionPageData) {
       title: page.hero.title,
       paragraphs: rows(page.hero.paragraphs),
     },
-    problem: await gridDoc(payload, page.problem),
+    problem: await gridDoc(payload, page.problem, force),
     solutionIntro: {
       label: page.solutionIntro.label,
       title: page.solutionIntro.title,
@@ -126,7 +126,7 @@ async function solutionDoc(payload: Payload, page: SolutionPageData) {
         page.value.cards.map(async (card) => ({
           title: card.title,
           copy: card.copy,
-          image: await image(payload, card.image),
+          image: await image(payload, card.image, force),
         })),
       ),
     },
@@ -136,12 +136,12 @@ async function solutionDoc(payload: Payload, page: SolutionPageData) {
         page.features.items.map(async (item) => ({
           title: item.title,
           description: item.description,
-          image: await image(payload, item.image),
+          image: await image(payload, item.image, force),
           metrics: item.metrics?.map((metric) => ({ ...metric })) ?? [],
         })),
       ),
     },
-    useCases: await gridDoc(payload, page.useCases),
+    useCases: await gridDoc(payload, page.useCases, force),
     caseStudy: {
       label: page.caseStudy.label,
       title: page.caseStudy.title,
@@ -150,7 +150,7 @@ async function solutionDoc(payload: Payload, page: SolutionPageData) {
       stats: page.caseStudy.stats.map((stat) => ({ ...stat })),
       ctaLabel: page.caseStudy.cta?.label,
       ctaHref: page.caseStudy.cta?.href,
-      logo: await image(payload, page.caseStudy.logo),
+      logo: await image(payload, page.caseStudy.logo, force),
     },
   };
 }
@@ -166,7 +166,7 @@ export async function seedServices({ force = false }: PageSeedOptions = {}) {
       payload,
       "service-pages",
       slug,
-      await serviceDoc(payload, page),
+      await serviceDoc(payload, page, force),
       force,
     );
     result[outcome] += 1;
@@ -187,7 +187,7 @@ export async function seedSolutions({ force = false }: PageSeedOptions = {}) {
       payload,
       "solution-pages",
       slug,
-      await solutionDoc(payload, page),
+      await solutionDoc(payload, page, force),
       force,
     );
     result[outcome] += 1;
