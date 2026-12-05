@@ -1,14 +1,5 @@
 import type { DefaultTypedEditorState } from "@payloadcms/richtext-lexical";
 
-import {
-  aboutWorkImage,
-  homeFullscreenImage,
-  SERVICE_CAROUSEL_IMAGES,
-  SERVICE_FEATURE_IMAGES,
-  solutionFeatureImagePath,
-  solutionMeshImage,
-} from "@/lib/assets/localPaths";
-
 /** Category slug. Editors can add new categories in the CMS, so this is a plain string. */
 export type BlogCategorySlug = string;
 
@@ -42,15 +33,6 @@ export const blogCategories: BlogCategory[] = [
 
 export const BLOG_PAGE_SIZE = 12;
 
-const img = {
-  mesh: (i: number) => solutionMeshImage(i),
-  home: (i: number) => homeFullscreenImage(i),
-  work: (i: number) => aboutWorkImage(i),
-  feat: (i: number) => SERVICE_FEATURE_IMAGES[i % SERVICE_FEATURE_IMAGES.length],
-  carousel: (i: number) => SERVICE_CAROUSEL_IMAGES[i % SERVICE_CAROUSEL_IMAGES.length],
-  sector: (slug: string, i: number) => solutionFeatureImagePath(slug, i),
-};
-
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-size-ac-tonnage-for-your-space",
@@ -59,7 +41,7 @@ export const blogPosts: BlogPost[] = [
       "Wrong tonnage is the #1 reason systems feel loud, damp, or expensive to run. Here's a practical way to size capacity for homes and offices in South India.",
     category: "buying-guides",
     date: "2026-06-18",
-    image: { src: img.feat(0), alt: "HVAC design workshop for tonnage planning" },
+    image: { src: "/images/blog/how-to-size-ac-tonnage-for-your-space.webp", alt: "Engineer measuring an Indian living room for AC tonnage" },
     body: [
       "Tonnage isn't a trophy number — it's a match between heat load and cooling capacity. Oversized units short-cycle; undersized ones never catch up on peak Hyderabad afternoons.",
       "Start with usable area, then factor orientation, glazing, occupancy, and equipment heat. For many apartments, a quick rule of thumb is a starting point only — site surveys still win.",
@@ -73,7 +55,7 @@ export const blogPosts: BlogPost[] = [
       "A maintenance contract isn't paperwork. It's fewer emergency callouts, cleaner coils, and energy bills that don't surprise you every summer.",
     category: "maintenance-and-tips",
     date: "2026-06-04",
-    image: { src: img.carousel(0), alt: "Technician servicing an outdoor AC unit" },
+    image: { src: "/images/blog/five-signs-your-amc-is-saving-you-money.webp", alt: "Indian technician servicing a clean outdoor AC unit" },
     body: [
       "Preventive visits catch refrigerant issues and dirty filters before they become breakdowns during May heat.",
       "Track response times, completed checklists, and before/after amp draws — those numbers show whether the AMC is doing real work.",
@@ -87,7 +69,7 @@ export const blogPosts: BlogPost[] = [
       "Premium residences often face a choice between many splits and a single VRV plant. The right answer depends on zoning, aesthetics, and how you use the house.",
     category: "buying-guides",
     date: "2026-05-22",
-    image: { src: img.sector("residential", 0), alt: "Residential VRV outdoor units" },
+    image: { src: "/images/blog/vrv-vs-split-acs-for-large-homes.webp", alt: "Residential VRV outdoor units on an Indian terrace" },
     body: [
       "Splits are simple and modular. VRV shines when you need many zones, long pipe runs, and quieter indoor units.",
       "Look at lifecycle cost: power, filter access, and who will service the plant for the next decade.",
@@ -101,7 +83,7 @@ export const blogPosts: BlogPost[] = [
       "In clinical spaces, comfort is only half the job. Pressurization, filtration, and air-change rates protect patients and staff.",
     category: "project-spotlights",
     date: "2026-05-10",
-    image: { src: img.sector("healthcare", 1), alt: "Healthcare HVAC corridor installation" },
+    image: { src: "/images/blog/hospital-hvac-why-air-changes-matter.webp", alt: "Ceiling HVAC diffusers in an Indian hospital corridor" },
     body: [
       "Operating theatres, isolation rooms, and ICUs each need different pressure relationships.",
       "Design documents should make those relationships obvious for Facility teams who inherit the plant.",
@@ -115,7 +97,7 @@ export const blogPosts: BlogPost[] = [
       "Setpoint tweaks and dirty filters sound basic — and they still move the needle more than most gadgets.",
     category: "energy-efficiency",
     date: "2026-04-28",
-    image: { src: img.home(0), alt: "Cooling system operating in summer conditions" },
+    image: { src: "/images/blog/cut-summer-power-bills-without-sacrificing-comfort.webp", alt: "Outdoor AC operating during a hot Hyderabad summer" },
     body: [
       "Raising the setpoint by one degree overnight across a portfolio adds up. Pair it with timed setbacks in unused wings.",
       "Coil cleanliness and correct refrigerant charge keep compressors from working overtime.",
@@ -129,7 +111,7 @@ export const blogPosts: BlogPost[] = [
       "Classification, cascading pressure, and validated monitoring decide whether a batch is safe — not just whether the room feels cool.",
     category: "project-spotlights",
     date: "2026-04-14",
-    image: { src: img.sector("industrial-pharma", 2), alt: "Industrial and pharma plant cooling" },
+    image: { src: "/images/blog/pharma-cleanrooms-hvac-basics.webp", alt: "Engineer inspecting HVAC equipment in an Indian pharma cleanroom" },
     body: [
       "Cleanroom HVAC is a process utility. Change a grille without thinking and you can break a cascade.",
       "Spare filtration strategy and alarm response times belong in the design package, not a later punch list.",
@@ -143,7 +125,7 @@ export const blogPosts: BlogPost[] = [
       "Age, spare parts, and rising repair frequency tell you more than a single loud summer night.",
     category: "maintenance-and-tips",
     date: "2026-03-30",
-    image: { src: img.work(1), alt: "Outdoor condenser units on a commercial terrace" },
+    image: { src: "/images/blog/when-to-replace-vs-repair-your-outdoor-unit.webp", alt: "Engineer comparing outdoor condenser units on a commercial terrace" },
     body: [
       "If annual repairs approach a third of replacement cost, plan the swap before peak season.",
       "Newer systems can be quieter and more efficient — but only if ductwork and electrics are ready.",
@@ -157,7 +139,7 @@ export const blogPosts: BlogPost[] = [
       "Sustainability in HVAC is less about slogans and more about efficient plant, leak-tight refrigerant loops, and maintenance you can prove.",
     category: "sustainability",
     date: "2026-03-12",
-    image: { src: img.mesh(1), alt: "Modern efficient HVAC plant room" },
+    image: { src: "/images/blog/green-cooling-choices-that-actually-scale.webp", alt: "Modern energy-efficient HVAC plant room in India" },
     body: [
       "Lower GWP refrigerants help — so does stopping leaks with disciplined install and service.",
       "Heat recovery and right-sized plant beat ornamental dashboards that nobody opens.",
@@ -171,7 +153,7 @@ export const blogPosts: BlogPost[] = [
       "Server floors and open offices fight for capacity. Redundancy planning is how you sleep during load shed weeks.",
     category: "project-spotlights",
     date: "2026-02-26",
-    image: { src: img.sector("it-services", 0), alt: "IT services HVAC installation" },
+    image: { src: "/images/blog/it-park-cooling-uptime-playbook.webp", alt: "Facilities engineer checking cooling on an Indian IT office floor" },
     body: [
       "N+1 isn't a buzzword when one chiller fails on a festival weekend.",
       "Monitoring should flag temperature drift before tickets flood the helpdesk.",
@@ -185,7 +167,7 @@ export const blogPosts: BlogPost[] = [
       "Footfall peaks heat up atriums fast. Staging and zoning keep stores comfortable without roasting the power bill.",
     category: "energy-efficiency",
     date: "2026-02-08",
-    image: { src: img.sector("hospitality-retail", 1), alt: "Retail HVAC in a busy commercial space" },
+    image: { src: "/images/blog/retail-mall-comfort-during-rush-hours.webp", alt: "Air-conditioned shopping mall interior in South India" },
     body: [
       "Schedule boosts around known rush windows instead of running peak plant all afternoon.",
       "Door curtains and vestibule control matter as much as the AHU setpoint.",
@@ -199,7 +181,7 @@ export const blogPosts: BlogPost[] = [
       "A dirty filter masquerades as a 'weak AC.' Here's a weekly and quarterly rhythm that keeps coils breathing.",
     category: "maintenance-and-tips",
     date: "2026-01-21",
-    image: { src: img.carousel(2), alt: "Service engineer inspecting HVAC filters" },
+    image: { src: "/images/blog/filter-hygiene-checklist-for-facility-teams.webp", alt: "Indian service engineer inspecting an HVAC filter" },
     body: [
       "Label filters with install dates. Guesswork leads to clogged coils.",
       "Match MERV or manufacturer grade — not just whatever fits the slot.",
@@ -213,7 +195,7 @@ export const blogPosts: BlogPost[] = [
       "Before you approve a central plant package, pressure-test the assumptions on diversity, redundancy, and who owns commissioning.",
     category: "buying-guides",
     date: "2026-01-07",
-    image: { src: img.sector("commercial", 2), alt: "Commercial HVAC central plant" },
+    image: { src: "/images/blog/commercial-central-plant-questions-to-ask.webp", alt: "Commercial HVAC central plant inspection in India" },
     body: [
       "Who owns the load calculations, and what weather data backs them?",
       "What happens when one pump, tower, or compressor is offline?",
@@ -227,7 +209,7 @@ export const blogPosts: BlogPost[] = [
       "Handling, recovery, and leak checks protect the environment and your ops budget. Here's a no-drama starter kit.",
     category: "sustainability",
     date: "2025-12-15",
-    image: { src: img.work(2), alt: "HVAC service team on a rooftop plant" },
+    image: { src: "/images/blog/refrigerant-stewardship-for-south-india-operators.webp", alt: "Indian HVAC team handling refrigerant recovery equipment responsibly" },
     body: [
       "Train techs on recovery procedures and keep cylinders labeled and logged.",
       "Investigate repeating top-ups — they're telling you about a leak path.",
@@ -241,7 +223,7 @@ export const blogPosts: BlogPost[] = [
       "Guests notice rumble more than pretty grilles. Duct velocity, unit placement, and night setbacks make rooms feel premium.",
     category: "project-spotlights",
     date: "2025-11-28",
-    image: { src: img.sector("hospitality-retail", 3), alt: "Hospitality space HVAC detailing" },
+    image: { src: "/images/blog/quiet-comfort-design-tips-for-hospitality.webp", alt: "Discreet HVAC grille in a quiet South Indian hotel interior" },
     body: [
       "Keep noisy plant away from guest corridors; attenuate where you can't.",
       "Fan coil selection for sleep rooms should prioritize low-speed sound data.",

@@ -77,18 +77,62 @@ export const SERVICE_CAROUSEL_IMAGES = [
   "/images/services/carousel/carousel-04.webp",
 ] as const;
 
+const SERVICE_FEATURE_IMAGES_BY_SLUG = {
+  "how-we-work": [
+    "/images/services/how-we-work/feat-01.webp",
+    "/images/services/how-we-work/feat-02.webp",
+    "/images/services/how-we-work/feat-03.webp",
+    "/images/services/how-we-work/feat-04.webp",
+    "/images/services/how-we-work/feat-05.webp",
+    "/images/services/how-we-work/feat-06.webp",
+    "/images/services/how-we-work/feat-07.webp",
+  ],
+  amc: [
+    "/images/services/amc/feat-01.webp",
+    "/images/services/amc/feat-02.webp",
+    "/images/services/amc/feat-03.webp",
+    "/images/services/amc/feat-04.webp",
+    "/images/services/amc/feat-05.webp",
+    "/images/services/amc/feat-06.webp",
+    "/images/services/amc/feat-07.webp",
+  ],
+} as const satisfies Record<string, readonly string[]>;
+
+const SERVICE_CAROUSEL_IMAGES_BY_SLUG = {
+  "how-we-work": [
+    "/images/services/how-we-work/carousel-01.webp",
+    "/images/services/how-we-work/carousel-02.webp",
+    "/images/services/how-we-work/carousel-03.webp",
+    "/images/services/how-we-work/carousel-04.webp",
+  ],
+  amc: [
+    "/images/services/amc/carousel-01.webp",
+    "/images/services/amc/carousel-02.webp",
+    "/images/services/amc/carousel-03.webp",
+    "/images/services/amc/carousel-04.webp",
+  ],
+} as const satisfies Record<string, readonly string[]>;
+
 export const SERVICE_DARK_BACKGROUND =
   "/images/services/dark-bridge.webp";
 
-export function serviceFeatureImagePath(_slug: string, index: number): string {
-  return SERVICE_FEATURE_IMAGES[index % SERVICE_FEATURE_IMAGES.length];
+export function serviceFeatureImagePath(slug: string, index: number): string {
+  const images =
+    SERVICE_FEATURE_IMAGES_BY_SLUG[
+      slug as keyof typeof SERVICE_FEATURE_IMAGES_BY_SLUG
+    ] ?? SERVICE_FEATURE_IMAGES;
+  return images[index % images.length];
 }
 
 export function serviceCarouselImagePath(
-  _slug: string,
+  slug: string,
   index: number,
 ): string {
-  return SERVICE_CAROUSEL_IMAGES[index % SERVICE_CAROUSEL_IMAGES.length];
+  const images =
+    SERVICE_CAROUSEL_IMAGES_BY_SLUG[
+      slug as keyof typeof SERVICE_CAROUSEL_IMAGES_BY_SLUG
+    ] ?? SERVICE_CAROUSEL_IMAGES;
+  return images[index % images.length];
 }
 
 export const ABOUT_WORK_IMAGES = [

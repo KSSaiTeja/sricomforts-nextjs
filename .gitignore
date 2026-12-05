@@ -96,3 +96,8 @@ website-refs/
 /payload.db
 /payload.db-*
 .env.local
+
+# Codex studio job logs
+public/images/awards/_studio/*.log.txt
+public/images/awards/_studio/*.runner.txt
+public/images/awards/_studio/batch-status.tsv
