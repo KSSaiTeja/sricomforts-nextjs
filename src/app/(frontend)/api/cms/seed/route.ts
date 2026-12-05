@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 
 import { seedAll } from "@/cms/seedAll";
 
+/** Force-seed re-uploads award/blog media from the live CDN; allow a long run on Fluid Compute. */
+export const maxDuration = 800;
+
 /**
  * Local/dev seed endpoint. Disabled in production unless SEED_SECRET matches.
  * POST /api/cms/seed  with header  x-seed-secret: <SEED_SECRET or PAYLOAD_SECRET>
