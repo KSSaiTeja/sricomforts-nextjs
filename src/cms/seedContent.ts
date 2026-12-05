@@ -111,6 +111,32 @@ export async function seedBlog() {
     });
     if (existing.docs[0]) {
       repairedCovers += await repairLegacyCover(payload, existing.docs[0], post.image);
+      // Keep CMS cover in sync when static data points at a new blog asset filename.
+      const expected = uniqueMediaName(post.image.src);
+      const current = await payload.findByID({
+        collection: "blog-posts",
+        id: existing.docs[0].id,
+        depth: 1,
+        overrideAccess: true,
+      });
+      const cover = current.coverImage as { filename?: string | null } | null;
+      if (
+        cover &&
+        typeof cover === "object" &&
+        cover.filename &&
+        cover.filename !== expected
+      ) {
+        const mediaId = await ensureMedia(payload, post.image.src, post.image.alt);
+        if (mediaId != null) {
+          await payload.update({
+            collection: "blog-posts",
+            id: existing.docs[0].id,
+            data: { coverImage: mediaId },
+            overrideAccess: true,
+          });
+          repairedCovers += 1;
+        }
+      }
       continue;
     }
 

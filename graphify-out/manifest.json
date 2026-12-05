@@ -1,20 +1,20 @@
 {
   "eslint.config.mjs": {
-    "mtime": 1795854632.184196,
-    "seen": 1795854915.94281,
+    "mtime": 1795863365.9556248,
+    "seen": 1795867346.11343,
     "ast_hash": "fdc7886f4ff0d324c10c616660d34127",
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1795024996.0237288,
-    "seen": 1795849682.760724,
+    "mtime": 1795863365.9726846,
+    "seen": 1795867346.113441,
     "ast_hash": "0a409920b57c494f51c2d663a5c32757",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1795854542.8480034,
-    "seen": 1795854915.942827,
-    "ast_hash": "5a4b643c8537e324d4c2c4ccd1854df3",
+    "mtime": 1795867225.6704583,
+    "seen": 1795867346.113442,
+    "ast_hash": "14eeec7ed5d4aa066cc6de68befceb25",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -42,8 +42,8 @@
     "semantic_hash": "a6b2cc4fa0ada2fb615623e32989929c"
   },
   "src/components/about/AboutPage.tsx": {
-    "mtime": 1795852913.408844,
-    "seen": 1795853392.7724879,
+    "mtime": 1795863366.0826535,
+    "seen": 1795867346.113546,
     "ast_hash": "c54cc1b50bf3b72fb3a0a47452eeef10",
     "semantic_hash": ""
   },
@@ -54,8 +54,8 @@
     "semantic_hash": ""
   },
   "src/components/brand/FullLogo.tsx": {
-    "mtime": 1790334602.8800879,
-    "seen": 1794473760.588522,
+    "mtime": 1795863361.352997,
+    "seen": 1795867346.1135519,
     "ast_hash": "bb6866b963bddbc5f9a0ff2ce4695bf6",
     "semantic_hash": ""
   },
@@ -78,8 +78,8 @@
     "semantic_hash": "45de8b172a47569a0efd91be8dbef689"
   },
   "src/components/brand/logoDimensions.ts": {
-    "mtime": 1790334602.8818984,
-    "seen": 1794473760.5885282,
+    "mtime": 1795863361.3531492,
+    "seen": 1795867346.113554,
     "ast_hash": "4a402e15fe01b18510849eaaecd635a2",
     "semantic_hash": ""
   },
@@ -96,8 +96,8 @@
     "semantic_hash": "d9a760ae5af1127638406351f7facfca"
   },
   "src/components/contact/ContactPage.tsx": {
-    "mtime": 1795849435.3919187,
-    "seen": 1795849682.760779,
+    "mtime": 1795863366.0839748,
+    "seen": 1795867346.113566,
     "ast_hash": "bb398b766dae5a37ddd8501e237fdd7c",
     "semantic_hash": ""
   },
@@ -126,14 +126,14 @@
     "semantic_hash": "d7567178d65289e1a8fc19b1b43f7476"
   },
   "src/components/contact/ContactWaysGrid.tsx": {
-    "mtime": 1795849435.3918512,
-    "seen": 1795849682.760782,
+    "mtime": 1795863366.08408,
+    "seen": 1795867346.113573,
     "ast_hash": "56e6171c1b84a2e39ac549e82a384ca8",
     "semantic_hash": ""
   },
   "src/components/contact/PromoBannerDownload.tsx": {
-    "mtime": 1795849435.388925,
-    "seen": 1795849682.7607832,
+    "mtime": 1795863366.0841918,
+    "seen": 1795867346.113573,
     "ast_hash": "170c2c4bd1c6e412b0738ac2e91a916d",
     "semantic_hash": ""
   },
@@ -144,14 +144,14 @@
     "semantic_hash": ""
   },
   "src/components/home/FeaturesSteps.tsx": {
-    "mtime": 1790405570.4252818,
-    "seen": 1794473760.588546,
-    "ast_hash": "8b115b1d409d209046cba265bcd28801",
+    "mtime": 1795912974.3738685,
+    "seen": 1796456500.655803,
+    "ast_hash": "65971dbb30e76885e66971ae376eeb00",
     "semantic_hash": ""
   },
   "src/components/home/FormReference.tsx": {
-    "mtime": 1795849435.3787396,
-    "seen": 1795849682.760784,
+    "mtime": 1795863366.0843291,
+    "seen": 1795867346.113575,
     "ast_hash": "b1dfd0f0bc62c44fe72b5dba16c07fbc",
     "semantic_hash": ""
   },
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/components/home/HomePage.tsx": {
-    "mtime": 1795852913.4120774,
-    "seen": 1795853392.7725399,
-    "ast_hash": "d2255aa836261a393815537a8c6e6fc5",
+    "mtime": 1795912974.3739471,
+    "seen": 1796456500.655806,
+    "ast_hash": "59667333f3f1e6cfb8230ebb5ef85147",
     "semantic_hash": ""
   },
   "src/components/home/LogoBorderCell.tsx": {
@@ -186,8 +186,8 @@
     "semantic_hash": "eb6848fa86dba5b202bf21be413bda68"
   },
   "src/components/home/LogoWall.tsx": {
-    "mtime": 1795852710.056516,
-    "seen": 1795853392.772542,
+    "mtime": 1795863366.0891747,
+    "seen": 1795867346.113579,
     "ast_hash": "d8e21c7552eeb1fe5b2056d011506a99",
     "semantic_hash": ""
   },
@@ -204,9 +204,9 @@
     "semantic_hash": "6c404c602c68a1979e074c583dfaa92c"
   },
   "src/components/home/ProductCatalog.tsx": {
-    "mtime": 1794493241.2175667,
-    "seen": 1795849682.76079,
-    "ast_hash": "59857cc3d95a9fc43bfa41ca31cf86f3",
+    "mtime": 1795912974.3740208,
+    "seen": 1796456500.65581,
+    "ast_hash": "74937e61c037cd2cdb1322be05fd75a9",
     "semantic_hash": ""
   },
   "src/components/home/QuoteSection.tsx": {
@@ -228,8 +228,8 @@
     "semantic_hash": "f6ff395aedf3ee983217d3bbd1176ef4"
   },
   "src/components/home/StatsBento.tsx": {
-    "mtime": 1795852710.047264,
-    "seen": 1795853392.772547,
+    "mtime": 1795863366.089548,
+    "seen": 1795867346.113585,
     "ast_hash": "2cfe1ac15c7de5a6794fba06803879f0",
     "semantic_hash": ""
   },
@@ -258,14 +258,14 @@
     "semantic_hash": ""
   },
   "src/components/layout/SiteFooter.tsx": {
-    "mtime": 1795027018.3810763,
-    "seen": 1795849682.7607958,
+    "mtime": 1795863366.0898244,
+    "seen": 1795867346.1135879,
     "ast_hash": "5a79b5e0881ebbd2b96159f1d5a32326",
     "semantic_hash": ""
   },
   "src/components/layout/SiteHeader.tsx": {
-    "mtime": 1795027014.7646308,
-    "seen": 1795849682.760797,
+    "mtime": 1795863366.0899487,
+    "seen": 1795867346.1135879,
     "ast_hash": "20d506371cdee778301faa680f98b47a",
     "semantic_hash": ""
   },
@@ -276,8 +276,8 @@
     "semantic_hash": "75b57b6ce46135b8adb16a753474dce0"
   },
   "src/components/preloader/AnimatedLogo.tsx": {
-    "mtime": 1794472629.6489663,
-    "seen": 1794473760.5885708,
+    "mtime": 1795863366.0900629,
+    "seen": 1795867346.113591,
     "ast_hash": "c8a085d2040c2d9de969ded6a4d97f64",
     "semantic_hash": ""
   },
@@ -432,14 +432,14 @@
     "semantic_hash": ""
   },
   "src/data/contact.ts": {
-    "mtime": 1790334602.91651,
-    "seen": 1794473760.588607,
+    "mtime": 1795863657.8272965,
+    "seen": 1795867346.113616,
     "ast_hash": "041bb44a12b8c29a6eba1023c6c03c39",
     "semantic_hash": ""
   },
   "src/data/homepage.ts": {
-    "mtime": 1795852749.116807,
-    "seen": 1795853392.772583,
+    "mtime": 1795863366.0909438,
+    "seen": 1795867346.113617,
     "ast_hash": "5784804155e8cff44022f8d96f55c286",
     "semantic_hash": ""
   },
@@ -450,9 +450,9 @@
     "semantic_hash": ""
   },
   "src/data/productCatalog.ts": {
-    "mtime": 1794493238.2024565,
-    "seen": 1795849682.760823,
-    "ast_hash": "0c49cb22d5343883b14138ba3d159438",
+    "mtime": 1795912974.3740995,
+    "seen": 1796456500.655859,
+    "ast_hash": "5c6848f580c0321508516d57f7c9c249",
     "semantic_hash": ""
   },
   "src/data/serviceImages.ts": {
@@ -528,10 +528,10 @@
     "semantic_hash": ""
   },
   "src/lib/assets/localPaths.ts": {
-    "mtime": 1783334721.5896623,
-    "seen": 1787629489.5970712,
-    "ast_hash": "5f837cf1c80f95031450c30c1ab8a775",
-    "semantic_hash": "5f837cf1c80f95031450c30c1ab8a775"
+    "mtime": 1796461067.611456,
+    "seen": 1796461079.6336498,
+    "ast_hash": "e24fbfb008f284d072daee3023df2826",
+    "semantic_hash": ""
   },
   "src/lib/canvas/createVideoSequence.ts": {
     "mtime": 1790409847.4729235,
@@ -600,8 +600,8 @@
     "semantic_hash": ""
   },
   "src/providers/SmoothScrollProvider.tsx": {
-    "mtime": 1787991862.269497,
-    "seen": 1787996133.6956081,
+    "mtime": 1795863361.3558798,
+    "seen": 1795867346.1136599,
     "ast_hash": "f19965fde3422d94a8b5fd43cb0d974a",
     "semantic_hash": ""
   },
@@ -618,14 +618,14 @@
     "semantic_hash": ""
   },
   "tsconfig.json": {
-    "mtime": 1795024780.062036,
-    "seen": 1795849682.76085,
+    "mtime": 1795863366.100279,
+    "seen": 1795867346.1136608,
     "ast_hash": "de0c0c3fd37f651192c3f33f223bd838",
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1795024996.7369664,
-    "seen": 1795849682.760851,
+    "mtime": 1795863365.9515922,
+    "seen": 1795867346.113663,
     "ast_hash": "c98dbebb744eadc1acc4b9f58bfe0f42",
     "semantic_hash": ""
   },
@@ -11862,20 +11862,20 @@
     "semantic_hash": ""
   },
   "src/components/shared/TestimonialsSection.tsx": {
-    "mtime": 1795852710.038386,
-    "seen": 1795853392.772563,
+    "mtime": 1795863366.0904129,
+    "seen": 1795867346.113604,
     "ast_hash": "fe87c66aed97e7209f1692afe42a62ec",
     "semantic_hash": ""
   },
   "src/data/testimonials.ts": {
-    "mtime": 1795852710.0423703,
-    "seen": 1795853392.772595,
+    "mtime": 1795863366.09147,
+    "seen": 1795867346.113624,
     "ast_hash": "073302f4f0e0e60dce78ceecae8884fc",
     "semantic_hash": ""
   },
   "src/components/calculator/TonnageCalculator.tsx": {
-    "mtime": 1790334602.8866081,
-    "seen": 1794473760.5885298,
+    "mtime": 1795863361.3533094,
+    "seen": 1795867346.113556,
     "ast_hash": "992ce2f1b2f3a7882e9f54cce38ac029",
     "semantic_hash": ""
   },
@@ -11892,62 +11892,62 @@
     "semantic_hash": "5bca28c929c82f52efebd58a978cff7c"
   },
   "src/lib/tonnage.ts": {
-    "mtime": 1788195943.9188483,
-    "seen": 1794473760.5886421,
+    "mtime": 1795863361.3556304,
+    "seen": 1795867346.113651,
     "ast_hash": "4300f5ae9446010a62c76164ec0f430c",
     "semantic_hash": ""
   },
   "src/components/home/ProjectsCarousel.tsx": {
-    "mtime": 1795852710.0514169,
-    "seen": 1795853392.772545,
+    "mtime": 1795863366.0894287,
+    "seen": 1795867346.113583,
     "ast_hash": "44a1e3867f8bce4c885f973e17d350f6",
     "semantic_hash": ""
   },
   "src/data/awards.ts": {
-    "mtime": 1795860943.075141,
-    "seen": 1795861048.260983,
-    "ast_hash": "f3467b72fdc9beba91fa15cdc56db14a",
+    "mtime": 1796456431.2981915,
+    "seen": 1796456500.655854,
+    "ast_hash": "03dbe29cca8307efb59d4a11d014fb00",
     "semantic_hash": ""
   },
   "src/components/blog/BlogArticlePage.tsx": {
-    "mtime": 1795849351.094052,
-    "seen": 1795849682.760763,
+    "mtime": 1795863366.082923,
+    "seen": 1795867346.113549,
     "ast_hash": "5ea70f31a0b53b2846123a6117f31d2d",
     "semantic_hash": ""
   },
   "src/components/blog/BlogListing.tsx": {
-    "mtime": 1795849351.0857184,
-    "seen": 1795849682.760763,
+    "mtime": 1795863366.0830536,
+    "seen": 1795867346.1135502,
     "ast_hash": "5a9ea04172e25a4a6890fd252cbd83da",
     "semantic_hash": ""
   },
   "src/components/blog/BlogPage.tsx": {
-    "mtime": 1795849351.0895822,
-    "seen": 1795849682.760764,
+    "mtime": 1795863366.0831683,
+    "seen": 1795867346.1135511,
     "ast_hash": "412050216379b8b042f84a21334c5ec1",
     "semantic_hash": ""
   },
   "src/components/career/CareerPage.tsx": {
-    "mtime": 1795849407.0454142,
-    "seen": 1795849682.7607732,
+    "mtime": 1795863366.0833688,
+    "seen": 1795867346.113559,
     "ast_hash": "a1044bd993af31ee3ddb8a9e35fe3c56",
     "semantic_hash": ""
   },
   "src/data/blog.ts": {
-    "mtime": 1795849243.6926713,
-    "seen": 1795849682.76082,
-    "ast_hash": "910e909718968aec02fa724e32ef1391",
+    "mtime": 1796463000.5485554,
+    "seen": 1796463014.041096,
+    "ast_hash": "f386e0f1f2c1a9534573d9b46bd8a65f",
     "semantic_hash": ""
   },
   "src/data/careers.ts": {
-    "mtime": 1795849243.6971543,
-    "seen": 1795849682.760821,
+    "mtime": 1795863366.0908182,
+    "seen": 1795867346.113615,
     "ast_hash": "573b10dbcda31eec254764561826e348",
     "semantic_hash": ""
   },
   "src/components/shared/AwardsAchievements.tsx": {
-    "mtime": 1795852876.2289505,
-    "seen": 1795853392.772562,
+    "mtime": 1795863366.0902913,
+    "seen": 1795867346.1136022,
     "ast_hash": "62d23d72bc797918589690aafacd59b7",
     "semantic_hash": ""
   },
@@ -11964,8 +11964,8 @@
     "semantic_hash": ""
   },
   "src/components/contact/ContactMap.tsx": {
-    "mtime": 1795849435.3852067,
-    "seen": 1795849682.760779,
+    "mtime": 1795863366.083873,
+    "seen": 1795867346.113565,
     "ast_hash": "31300be605219d222df0c7fb9e05dc5d",
     "semantic_hash": ""
   },
@@ -11988,14 +11988,14 @@
     "semantic_hash": ""
   },
   "src/lib/chat/kb.ts": {
-    "mtime": 1790334602.933005,
-    "seen": 1794473760.588633,
+    "mtime": 1795863657.82757,
+    "seen": 1795867346.1136441,
     "ast_hash": "0cf56a71f9c94d3179f569d5faa01621",
     "semantic_hash": ""
   },
   "src/lib/chat/prompt.ts": {
-    "mtime": 1790334602.939116,
-    "seen": 1794473760.588634,
+    "mtime": 1795863657.8323553,
+    "seen": 1795867346.113645,
     "ast_hash": "76d47b6132a6bcb79c6506c0a9cadc74",
     "semantic_hash": ""
   },
@@ -12012,14 +12012,14 @@
     "semantic_hash": ""
   },
   "docs/chatbase-kb/01-company-overview.md": {
-    "mtime": 1787996010.4241946,
-    "seen": 1787996133.695615,
+    "mtime": 1795863657.7928245,
+    "seen": 1795867346.113676,
     "ast_hash": "d6b3b18af4f8f89c0e728b9472d0fb1e",
     "semantic_hash": ""
   },
   "docs/chatbase-kb/02-contact-and-escalation.md": {
-    "mtime": 1790334602.3113544,
-    "seen": 1794473760.588657,
+    "mtime": 1795863657.7979305,
+    "seen": 1795867346.113677,
     "ast_hash": "11f96c7f665538d95d3901800db736f4",
     "semantic_hash": ""
   },
@@ -12036,8 +12036,8 @@
     "semantic_hash": ""
   },
   "docs/chatbase-kb/05-faq.md": {
-    "mtime": 1790334602.3128097,
-    "seen": 1794473760.588659,
+    "mtime": 1795863657.805874,
+    "seen": 1795867346.1136792,
     "ast_hash": "ecc1afe00dc682a4622fba1a8b2c7993",
     "semantic_hash": ""
   },
@@ -12066,8 +12066,8 @@
     "semantic_hash": ""
   },
   "docs/chatbase-kb/SYSTEM-PROMPT.md": {
-    "mtime": 1790334602.3209841,
-    "seen": 1794473760.588681,
+    "mtime": 1795863657.8199224,
+    "seen": 1795867346.113686,
     "ast_hash": "88a5074af668f7bc2285890bffe4f4d5",
     "semantic_hash": ""
   },
@@ -12126,32 +12126,32 @@
     "semantic_hash": ""
   },
   "docs/chatbase-kb/08-why-daikin.md": {
-    "mtime": 1787996023.8708944,
-    "seen": 1787996133.69562,
+    "mtime": 1795863657.8109057,
+    "seen": 1795867346.1136808,
     "ast_hash": "bdc9790eb755065a530729a307b1cad8",
     "semantic_hash": ""
   },
   "public/assets/brand/sricomforts-logo.jpg": {
-    "mtime": 1786219280.4965842,
-    "seen": 1787982512.3820171,
+    "mtime": 1795863361.3451676,
+    "seen": 1795867346.113704,
     "ast_hash": "6a18843a581e4215f36eb8c69c082695",
     "semantic_hash": ""
   },
   "public/logo/full-logo.jpg": {
-    "mtime": 1786219280.6021552,
-    "seen": 1787982512.382082,
+    "mtime": 1795863361.3496568,
+    "seen": 1795867346.1138182,
     "ast_hash": "6a18843a581e4215f36eb8c69c082695",
     "semantic_hash": ""
   },
   "public/assets/brand/sricomforts-logo.png": {
-    "mtime": 1788194996.4438288,
-    "seen": 1794473760.588713,
+    "mtime": 1795863361.3476145,
+    "seen": 1795867346.113704,
     "ast_hash": "cd53cc044d1668cb6612cbd37827a2cd",
     "semantic_hash": ""
   },
   "public/logo/full-logo.png": {
-    "mtime": 1786219280.5990958,
-    "seen": 1787982512.3820832,
+    "mtime": 1795863361.3526335,
+    "seen": 1795867346.113819,
     "ast_hash": "9ae56d5fd15e45c7322de623a7e49512",
     "semantic_hash": ""
   },
@@ -12918,8 +12918,8 @@
     "semantic_hash": ""
   },
   "src/components/about/TeamHierarchy.tsx": {
-    "mtime": 1795852697.4130368,
-    "seen": 1795853392.772491,
+    "mtime": 1795863366.0827887,
+    "seen": 1795867346.113549,
     "ast_hash": "0a37acc97bf6f4960562e25ebaeeed0b",
     "semantic_hash": ""
   },
@@ -12930,45 +12930,45 @@
     "semantic_hash": ""
   },
   "src/data/team.ts": {
-    "mtime": 1795860550.0564094,
-    "seen": 1795861048.2609951,
+    "mtime": 1795863366.0911999,
+    "seen": 1795867346.113622,
     "ast_hash": "05dae764ccfe0e84c25bf94a41a044f4",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-highest-vrv-sales-2016.webp": {
-    "mtime": 1790334602.3300972,
-    "seen": 1794473760.588722,
-    "ast_hash": "766f626784c9409567f49a4c4702ee70",
+    "mtime": 1796461607.809695,
+    "seen": 1796462230.81262,
+    "ast_hash": "021112198519c7ad3960dc6f5bf65483",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-md-club-platinum.webp": {
-    "mtime": 1790334602.3308144,
-    "seen": 1794473760.588723,
-    "ast_hash": "6cd42cce3854a7c3a2295e0f2c942ff4",
+    "mtime": 1796461689.3465242,
+    "seen": 1796462230.812622,
+    "ast_hash": "83f86551be4f3ef74d8c3940af80bfaa",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-quality-effort-vrv.webp": {
-    "mtime": 1790334602.3391125,
-    "seen": 1794473760.588724,
-    "ast_hash": "3b44004928e58193068609e6e6235447",
+    "mtime": 1796461893.8008885,
+    "seen": 1796462230.8126268,
+    "ast_hash": "9dc02f6305ccdea492a534e2c00f42db",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-service-quality-2014.webp": {
-    "mtime": 1790334602.3408463,
-    "seen": 1794473760.588725,
-    "ast_hash": "e29a53cdca4ba807d76c4a081667f29a",
+    "mtime": 1796462590.9726608,
+    "seen": 1796462965.09026,
+    "ast_hash": "b4f22236b80e77600be06ee73ee1030a",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-service-quality-2016.webp": {
-    "mtime": 1795860598.9056427,
-    "seen": 1795861048.261091,
-    "ast_hash": "cfd3c11199903c0a9cc936be6d69289b",
+    "mtime": 1796461967.3779752,
+    "seen": 1796462230.812629,
+    "ast_hash": "d5cb400febdc8d63dc33f9e90771136e",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-vrv-sales-udaan.webp": {
-    "mtime": 1790334602.3559074,
-    "seen": 1794473760.588727,
-    "ast_hash": "bef692a34d4be2d3693db3161af456f1",
+    "mtime": 1796462230.9016302,
+    "seen": 1796462965.090267,
+    "ast_hash": "b2c742d5da33badff8a1e3cdf2b71e5e",
     "semantic_hash": ""
   },
   "public/images/home/recognition.png": {
@@ -13260,8 +13260,8 @@
     "semantic_hash": ""
   },
   "public/logo/full-logo-color.png": {
-    "mtime": 1794472614.0103369,
-    "seen": 1794473760.588817,
+    "mtime": 1795863366.0386088,
+    "seen": 1795867346.113817,
     "ast_hash": "379d5df122042e4a3c490657e69d3ed6",
     "semantic_hash": ""
   },
@@ -13272,819 +13272,2139 @@
     "semantic_hash": ""
   },
   "scripts/seed-cms.ts": {
-    "mtime": 1795854616.0557876,
-    "seen": 1795854915.942834,
+    "mtime": 1795863366.0388699,
+    "seen": 1795867346.113451,
     "ast_hash": "95fb52b6b8cbdbb342e53c846d0a247c",
     "semantic_hash": ""
   },
   "src/app/(frontend)/about/page.tsx": {
-    "mtime": 1795858991.1766398,
-    "seen": 1795859257.6783319,
+    "mtime": 1795863366.0391872,
+    "seen": 1795867346.1134589,
     "ast_hash": "81b8a260ba6e7970bd05e44608ef98c0",
     "semantic_hash": ""
   },
   "src/app/(frontend)/api/chat/route.ts": {
-    "mtime": 1787996265.885074,
-    "seen": 1795849682.7607281,
+    "mtime": 1795863366.0393887,
+    "seen": 1795867346.1134589,
     "ast_hash": "94c96ad3f9eb66e8254b4d77790dbcec",
     "semantic_hash": ""
   },
   "src/app/(frontend)/api/cms/seed/route.ts": {
-    "mtime": 1795852981.5626137,
-    "seen": 1795853392.772375,
+    "mtime": 1795863366.0398736,
+    "seen": 1795867346.113464,
     "ast_hash": "17a0107d4fdf9aa80484d5824c94a61a",
     "semantic_hash": ""
   },
   "src/app/(frontend)/blog/[slug]/page.tsx": {
-    "mtime": 1795849361.9575732,
-    "seen": 1795849682.760729,
+    "mtime": 1795863366.0401506,
+    "seen": 1795867346.113469,
     "ast_hash": "cf8476ea6262b28c49f92f2fa399ec33",
     "semantic_hash": ""
   },
   "src/app/(frontend)/blog/category/[slug]/page.tsx": {
-    "mtime": 1795849361.9620078,
-    "seen": 1795849682.76073,
+    "mtime": 1795863366.040315,
+    "seen": 1795867346.1134799,
     "ast_hash": "a13989f89df635b1614020b8e3d6b17d",
     "semantic_hash": ""
   },
   "src/app/(frontend)/blog/page.tsx": {
-    "mtime": 1795858991.179187,
-    "seen": 1795859257.6783402,
+    "mtime": 1795863366.0404308,
+    "seen": 1795867346.113483,
     "ast_hash": "ab0fd99dd2c562d9ae7b53c8341dbbb9",
     "semantic_hash": ""
   },
   "src/app/(frontend)/career/page.tsx": {
-    "mtime": 1795858991.1812587,
-    "seen": 1795859257.6783412,
+    "mtime": 1795863366.0408244,
+    "seen": 1795867346.1134899,
     "ast_hash": "dbb58a082b7f3e555f7a46e313952060",
     "semantic_hash": ""
   },
   "src/app/(frontend)/contact/page.tsx": {
-    "mtime": 1795858991.182553,
-    "seen": 1795859257.6783419,
+    "mtime": 1795863366.0409868,
+    "seen": 1795867346.1134899,
     "ast_hash": "0718019892838433ed3f5f9e06328ef4",
     "semantic_hash": ""
   },
   "src/app/(frontend)/error.tsx": {
-    "mtime": 1788196075.243669,
-    "seen": 1795849682.760733,
+    "mtime": 1795863366.0411067,
+    "seen": 1795867346.113491,
     "ast_hash": "ccbf9f8edcb0108414837af0d1bae6a1",
     "semantic_hash": ""
   },
   "src/app/(frontend)/global-error.tsx": {
-    "mtime": 1788196072.4220154,
-    "seen": 1795849682.760733,
+    "mtime": 1795863366.041323,
+    "seen": 1795867346.113492,
     "ast_hash": "1fc582c924aa772842bd528ae7257057",
     "semantic_hash": ""
   },
   "src/app/(frontend)/layout.tsx": {
-    "mtime": 1795027022.6221688,
-    "seen": 1795849682.7607338,
+    "mtime": 1795863366.0415728,
+    "seen": 1795867346.113493,
     "ast_hash": "d347bf0c8f6ed8f56dc6b267f454ab23",
     "semantic_hash": ""
   },
   "src/app/(frontend)/not-found.tsx": {
-    "mtime": 1783780938.7812257,
-    "seen": 1795849682.7607338,
+    "mtime": 1795863366.042064,
+    "seen": 1795867346.113493,
     "ast_hash": "c7e644e7da729aca48661b91c207afa0",
     "semantic_hash": ""
   },
   "src/app/(frontend)/page.tsx": {
-    "mtime": 1795858991.1850126,
-    "seen": 1795859257.678346,
+    "mtime": 1795863366.0421922,
+    "seen": 1795867346.113494,
     "ast_hash": "8e39af0a9f24bdc3f72b476a52972428",
     "semantic_hash": ""
   },
   "src/app/(frontend)/resources/ac-tonnage-calculator/page.tsx": {
-    "mtime": 1787994700.391635,
-    "seen": 1795849682.760735,
+    "mtime": 1795863366.0537465,
+    "seen": 1795867346.113495,
     "ast_hash": "50a40ab8960b11e7bb6ad277e4fc3904",
     "semantic_hash": ""
   },
   "src/app/(frontend)/services/[slug]/page.tsx": {
-    "mtime": 1795852074.1780953,
-    "seen": 1795852338.4855318,
+    "mtime": 1795863366.0539808,
+    "seen": 1795867346.113495,
     "ast_hash": "71f0639c8d06c3be34ceb8f951398a0e",
     "semantic_hash": ""
   },
   "src/app/(frontend)/solutions/[slug]/page.tsx": {
-    "mtime": 1795852074.1846302,
-    "seen": 1795852338.485533,
+    "mtime": 1795863366.0541663,
+    "seen": 1795867346.113496,
     "ast_hash": "5ee1c389e38a2bb6cb8ebe0f680fb022",
     "semantic_hash": ""
   },
   "src/app/(payload)/admin/[[...segments]]/not-found.tsx": {
-    "mtime": 1795024762.6787715,
-    "seen": 1795849682.7607381,
+    "mtime": 1795863366.0543857,
+    "seen": 1795867346.113497,
     "ast_hash": "dcccfd083ccad334102be885d0fc5545",
     "semantic_hash": ""
   },
   "src/app/(payload)/admin/[[...segments]]/page.tsx": {
-    "mtime": 1795024760.4690337,
-    "seen": 1795849682.7607381,
+    "mtime": 1795863366.0544615,
+    "seen": 1795867346.1134982,
     "ast_hash": "29b4189e80c8c0609b4b43b060ab726a",
     "semantic_hash": ""
   },
   "src/app/(payload)/admin/importMap.js": {
-    "mtime": 1795851875.0014417,
-    "seen": 1795852338.485535,
-    "ast_hash": "6fe88c71a0c34e81cf4e860abc2409e7",
+    "mtime": 1795913452.1366053,
+    "seen": 1796456500.65573,
+    "ast_hash": "b7a576bd0659802c1a489487780c1111",
     "semantic_hash": ""
   },
   "src/app/(payload)/api/[...slug]/route.ts": {
-    "mtime": 1795024765.0721097,
-    "seen": 1795849682.76074,
+    "mtime": 1795863366.0547574,
+    "seen": 1795867346.113499,
     "ast_hash": "8afdf4f15f7d3202994af53a16e0ff38",
     "semantic_hash": ""
   },
   "src/app/(payload)/api/graphql-playground/route.ts": {
-    "mtime": 1795024767.3881907,
-    "seen": 1795849682.76074,
+    "mtime": 1795863366.0548801,
+    "seen": 1795867346.113503,
     "ast_hash": "94598d05612aa608473405b6bff1a8ef",
     "semantic_hash": ""
   },
   "src/app/(payload)/api/graphql/route.ts": {
-    "mtime": 1795024766.1547503,
-    "seen": 1795849682.7607412,
+    "mtime": 1795863366.055007,
+    "seen": 1795867346.113504,
     "ast_hash": "319dbaf2c8709d87c47269b7a4651228",
     "semantic_hash": ""
   },
   "src/app/(payload)/layout.tsx": {
-    "mtime": 1795024826.4078603,
-    "seen": 1795849682.7607412,
+    "mtime": 1795863366.0551596,
+    "seen": 1795867346.113504,
     "ast_hash": "f6b20946e73311403126454af42ea370",
     "semantic_hash": ""
   },
   "src/cms/access.ts": {
-    "mtime": 1795026943.2112732,
-    "seen": 1795849682.760742,
+    "mtime": 1795863366.055285,
+    "seen": 1795867346.1135051,
     "ast_hash": "dc7a6f62ee5e6e5158ffd8446ecf4fb5",
     "semantic_hash": ""
   },
   "src/cms/content/blog.ts": {
-    "mtime": 1795849272.8064833,
-    "seen": 1795849682.760742,
+    "mtime": 1795863366.0554743,
+    "seen": 1795867346.113507,
     "ast_hash": "34fed3539993f063aeac6518571030db",
     "semantic_hash": ""
   },
   "src/cms/content/careers.ts": {
-    "mtime": 1795849284.8451664,
-    "seen": 1795849682.760743,
+    "mtime": 1795863366.0555525,
+    "seen": 1795867346.113508,
     "ast_hash": "ff32c659fe26614c4f9809c9bf44e0c0",
     "semantic_hash": ""
   },
   "src/cms/content/contact.ts": {
-    "mtime": 1795849300.6334124,
-    "seen": 1795849682.760743,
+    "mtime": 1795863366.0556328,
+    "seen": 1795867346.11351,
     "ast_hash": "ab0ca60af23dea9a4f845efe974342a4",
     "semantic_hash": ""
   },
   "src/cms/content/lexical.ts": {
-    "mtime": 1795849265.7214813,
-    "seen": 1795849682.7607439,
+    "mtime": 1795863366.055865,
+    "seen": 1795867346.113512,
     "ast_hash": "d597c8958daa3690aad4292697fb4a44",
     "semantic_hash": ""
   },
   "src/cms/content/resolve.ts": {
-    "mtime": 1795849260.499627,
-    "seen": 1795849682.760745,
+    "mtime": 1795863366.056003,
+    "seen": 1795867346.113514,
     "ast_hash": "71f71947c65835806a796abccd884f75",
     "semantic_hash": ""
   },
   "src/cms/content/types.ts": {
-    "mtime": 1795849255.7619436,
-    "seen": 1795849682.760745,
+    "mtime": 1795863366.056512,
+    "seen": 1795867346.1135192,
     "ast_hash": "c2162968e6156e5d912babdf2ea912d7",
     "semantic_hash": ""
   },
   "src/cms/fields/linkFields.ts": {
-    "mtime": 1795026950.228691,
-    "seen": 1795849682.760746,
+    "mtime": 1795863366.0566347,
+    "seen": 1795867346.1135201,
     "ast_hash": "ada2cf3cc338655bef74c8d0672a9c57",
     "semantic_hash": ""
   },
   "src/cms/fields/slugField.ts": {
-    "mtime": 1795849186.156942,
-    "seen": 1795849682.760747,
+    "mtime": 1795863366.056791,
+    "seen": 1795867346.1135209,
     "ast_hash": "e4a52d68c240e229bf632285931ce515",
     "semantic_hash": ""
   },
   "src/cms/getPayloadClient.ts": {
-    "mtime": 1795026948.9537554,
-    "seen": 1795849682.760747,
+    "mtime": 1795863366.056865,
+    "seen": 1795867346.1135218,
     "ast_hash": "2bc6d71ae308f539027f25007934faa5",
     "semantic_hash": ""
   },
   "src/cms/getSiteChrome.ts": {
-    "mtime": 1795027000.5929105,
-    "seen": 1795849682.7607481,
+    "mtime": 1795863366.0655766,
+    "seen": 1795867346.1135218,
     "ast_hash": "051b364af96b2be23a6e5cebc3f5de26",
     "semantic_hash": ""
   },
   "src/cms/mapSiteChrome.ts": {
-    "mtime": 1795026993.086231,
-    "seen": 1795849682.7607481,
+    "mtime": 1795863366.0656958,
+    "seen": 1795867346.113523,
     "ast_hash": "28197e4fedfdf5ddea9c83531b3f4a73",
     "semantic_hash": ""
   },
   "src/cms/mode.ts": {
-    "mtime": 1795854689.0883818,
-    "seen": 1795854915.942934,
-    "ast_hash": "5a4c8c507f982bb2f2020cb6e04f7ec5",
+    "mtime": 1795867225.6793914,
+    "seen": 1795867346.113523,
+    "ast_hash": "59a3596312339e077571ab3495e64206",
     "semantic_hash": ""
   },
   "src/cms/revalidate.ts": {
-    "mtime": 1795858991.1733842,
-    "seen": 1795859257.6783721,
+    "mtime": 1795863366.0659006,
+    "seen": 1795867346.113524,
     "ast_hash": "1f11f2ea6fb59424ff7f0983677f9181",
     "semantic_hash": ""
   },
   "src/cms/seedAll.ts": {
-    "mtime": 1795858991.2124598,
-    "seen": 1795859257.6783738,
+    "mtime": 1795863366.0797594,
+    "seen": 1795867346.113525,
     "ast_hash": "6912bb884d0b89618fdabd4d2b8133fb",
     "semantic_hash": ""
   },
   "src/cms/seedContent.ts": {
-    "mtime": 1795852056.4266632,
-    "seen": 1795852338.485557,
-    "ast_hash": "50b17ce2715e73aa457de66b4047d2d7",
+    "mtime": 1796462830.992914,
+    "seen": 1796462965.089824,
+    "ast_hash": "29abe7384d4af67a52f93209ba4ba115",
     "semantic_hash": ""
   },
   "src/cms/seedSiteChrome.ts": {
-    "mtime": 1795028311.2160912,
-    "seen": 1795849682.7607522,
+    "mtime": 1795863366.0813956,
+    "seen": 1795867346.1135302,
     "ast_hash": "a791e4a6e91aa213834242820787e384",
     "semantic_hash": ""
   },
   "src/cms/tags.ts": {
-    "mtime": 1795858991.172273,
-    "seen": 1795859257.6783779,
+    "mtime": 1795863366.0814896,
+    "seen": 1795867346.1135309,
     "ast_hash": "60521627eae4a6571ffe32cbd13f7000",
     "semantic_hash": ""
   },
   "src/cms/types.ts": {
-    "mtime": 1795026980.1252806,
-    "seen": 1795849682.760753,
+    "mtime": 1795863366.0815768,
+    "seen": 1795867346.1135318,
     "ast_hash": "d155eb4882467192fcabb65bff5250c7",
     "semantic_hash": ""
   },
   "src/collections/BlogCategories.ts": {
-    "mtime": 1795849190.7483473,
-    "seen": 1795849682.760753,
+    "mtime": 1795863366.0818236,
+    "seen": 1795867346.113534,
     "ast_hash": "44acbb5480ad684cf457425cfe5ec06c",
     "semantic_hash": ""
   },
   "src/collections/BlogPosts.ts": {
-    "mtime": 1795849195.776609,
-    "seen": 1795849682.7607539,
+    "mtime": 1795863366.0818927,
+    "seen": 1795867346.113534,
     "ast_hash": "82248229b8daac91c8e8b476a455154a",
     "semantic_hash": ""
   },
   "src/collections/Jobs.ts": {
-    "mtime": 1795849200.2053392,
-    "seen": 1795849682.7607539,
+    "mtime": 1795863366.081957,
+    "seen": 1795867346.113535,
     "ast_hash": "92f0cb2ddbb7395423deb4e591bbab8c",
     "semantic_hash": ""
   },
   "src/collections/Media.ts": {
-    "mtime": 1795027274.6629324,
-    "seen": 1795849682.760755,
+    "mtime": 1795863366.0820246,
+    "seen": 1795867346.113539,
     "ast_hash": "33bcd1d29167bee7521341d170b861e1",
     "semantic_hash": ""
   },
   "src/collections/Users.ts": {
-    "mtime": 1795028309.4826534,
-    "seen": 1795849682.760755,
+    "mtime": 1795863366.0824947,
+    "seen": 1795867346.1135418,
     "ast_hash": "0e11299b5df417d1dfb9292821631836",
     "semantic_hash": ""
   },
   "src/components/career/CareerApplyDialog.tsx": {
-    "mtime": 1795849407.0391285,
-    "seen": 1795849682.760772,
+    "mtime": 1795863366.0832505,
+    "seen": 1795867346.113558,
     "ast_hash": "dccd5ac7ffd92027778e5271b1484c53",
     "semantic_hash": ""
   },
   "src/components/cms/AdminIcon.tsx": {
-    "mtime": 1795026085.109169,
-    "seen": 1795849682.7607749,
+    "mtime": 1795863366.0834749,
+    "seen": 1795867346.1135612,
     "ast_hash": "62c92d0fa791919f43d2f07b9cd7bd0c",
     "semantic_hash": ""
   },
   "src/components/cms/AdminLogo.tsx": {
-    "mtime": 1795026288.1736894,
-    "seen": 1795849682.760776,
+    "mtime": 1795863366.0835419,
+    "seen": 1795867346.1135612,
     "ast_hash": "ea391266a0bad4acb470adb86cffdf7d",
     "semantic_hash": ""
   },
   "src/components/cms/CmsSiteProvider.tsx": {
-    "mtime": 1795027001.9859455,
-    "seen": 1795849682.760776,
+    "mtime": 1795863366.0836132,
+    "seen": 1795867346.113562,
     "ast_hash": "1b032b9f85e1d016f965a1042fbf41c0",
     "semantic_hash": ""
   },
   "src/components/cms/ForceLightTheme.tsx": {
-    "mtime": 1795026286.9583588,
-    "seen": 1795849682.760777,
+    "mtime": 1795863366.0836813,
+    "seen": 1795867346.1135628,
     "ast_hash": "90aeea02ff9ca83672747c508560e667",
     "semantic_hash": ""
   },
   "src/components/cms/PasswordRevealProvider.tsx": {
-    "mtime": 1795028364.6813102,
-    "seen": 1795849682.760777,
+    "mtime": 1795863366.0837593,
+    "seen": 1795867346.113564,
     "ast_hash": "6b39189f8a3182ec1c57d3e67dd9663e",
     "semantic_hash": ""
   },
   "src/globals/CareersPage.ts": {
-    "mtime": 1795849209.3311534,
-    "seen": 1795849682.7608268,
+    "mtime": 1795863366.0916448,
+    "seen": 1795867346.113625,
     "ast_hash": "e21f1ded63fbd9708f665a601d8946f9",
     "semantic_hash": ""
   },
   "src/globals/ContactPage.ts": {
-    "mtime": 1795849220.8816664,
-    "seen": 1795849682.760828,
+    "mtime": 1795863366.0917103,
+    "seen": 1795867346.113627,
     "ast_hash": "236f3d16ec12b94f91d28554c35b0558",
     "semantic_hash": ""
   },
   "src/globals/Footer.ts": {
-    "mtime": 1795028307.6333475,
-    "seen": 1795849682.760829,
+    "mtime": 1795863366.0917764,
+    "seen": 1795867346.113628,
     "ast_hash": "11a573c31d0bfbc3a513bad56657ff42",
     "semantic_hash": ""
   },
   "src/globals/Navigation.ts": {
-    "mtime": 1795028308.155492,
-    "seen": 1795849682.760829,
+    "mtime": 1795863366.0919237,
+    "seen": 1795867346.11363,
     "ast_hash": "001d65974fabc7d8b528a8519bfe70b7",
     "semantic_hash": ""
   },
   "src/globals/SiteSettings.ts": {
-    "mtime": 1795028308.5889726,
-    "seen": 1795849682.76083,
+    "mtime": 1795863366.0921745,
+    "seen": 1795867346.113632,
     "ast_hash": "3e7495bcb537d38c52b23b01d4bc4bb1",
     "semantic_hash": ""
   },
   "src/lib/careers/applicationMailto.ts": {
-    "mtime": 1795849381.589366,
-    "seen": 1795849682.7608378,
+    "mtime": 1795863366.0923688,
+    "seen": 1795867346.113643,
     "ast_hash": "148a074ed75fe3dd0a6c37b12ef63aef",
     "semantic_hash": ""
   },
   "src/payload.config.ts": {
-    "mtime": 1795858991.186597,
-    "seen": 1795859257.678495,
-    "ast_hash": "73bfde9b7f7c564b38b99c95f5a95741",
+    "mtime": 1795912974.374659,
+    "seen": 1796456500.655902,
+    "ast_hash": "84ea34a0f6117aa01b9540e4c1d50958",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1795854796.2787056,
-    "seen": 1795854915.9431071,
+    "mtime": 1795863365.951386,
+    "seen": 1795867346.113662,
     "ast_hash": "dd7c71fa05ae3dab1761bd1bbb062a8a",
     "semantic_hash": ""
   },
   "docs/CI-CD.md": {
-    "mtime": 1795854796.282399,
-    "seen": 1795854915.94311,
-    "ast_hash": "984422a8321dfa6281b00a1df791fb45",
+    "mtime": 1795916360.1622872,
+    "seen": 1796456500.655936,
+    "ast_hash": "a6709c2c60d30534585b4cf268e1eddf",
     "semantic_hash": ""
   },
   "docs/CMS-IMPLEMENTATION-PLAN.md": {
-    "mtime": 1795860546.8200448,
-    "seen": 1795861048.261039,
+    "mtime": 1795863365.9517794,
+    "seen": 1795867346.113666,
     "ast_hash": "3d6c70b03cd73bddd996a964ce31d4c4",
     "semantic_hash": ""
   },
   "docs/CMS-PHASE0.md": {
-    "mtime": 1795027048.0037923,
-    "seen": 1795849682.760855,
+    "mtime": 1795863365.9544585,
+    "seen": 1795867346.113666,
     "ast_hash": "e6f0f660fd20fa223babec2c4f19bc7d",
     "semantic_hash": ""
   },
   "docs/CMS-PHASE1.md": {
-    "mtime": 1795849674.6038578,
-    "seen": 1795849682.7608562,
+    "mtime": 1795863365.9545355,
+    "seen": 1795867346.113667,
     "ast_hash": "759c0a231eab2b94da32a33d5f2e51e5",
     "semantic_hash": ""
   },
   "docs/CMS-PHASE2.md": {
-    "mtime": 1795854782.5212424,
-    "seen": 1795854915.9431129,
+    "mtime": 1795863365.9546053,
+    "seen": 1795867346.113667,
     "ast_hash": "12ba8dce74d065697eac50e05b58036e",
     "semantic_hash": ""
   },
   "docs/HANDOFF.md": {
-    "mtime": 1795861025.1889246,
-    "seen": 1795861048.261046,
+    "mtime": 1795863365.9554157,
+    "seen": 1795867346.113673,
     "ast_hash": "6ed980e27c7edb8ccc5980dc67c83010",
     "semantic_hash": ""
   },
   "render.yaml": {
-    "mtime": 1795854796.284698,
-    "seen": 1795854915.943137,
-    "ast_hash": "6a626de6e810c06de71ec2f208b8fd00",
+    "mtime": 1795916360.1624749,
+    "seen": 1796456500.655707,
+    "ast_hash": "ce868d3cabae9a0d2199a3294c60bd2a",
     "semantic_hash": ""
   },
   "src/app/(frontend)/apple-icon.png": {
-    "mtime": 1786218929.3024738,
-    "seen": 1795849682.762186,
+    "mtime": 1795863366.0399964,
+    "seen": 1795867346.1152372,
     "ast_hash": "194870716da0f2b602a85ab6801e9d97",
     "semantic_hash": ""
   },
   "src/app/(frontend)/icon.png": {
-    "mtime": 1786218929.296216,
-    "seen": 1795849682.762186,
+    "mtime": 1795863366.0414975,
+    "seen": 1795867346.115238,
     "ast_hash": "8ad82a6a32e635581656db9ba4388567",
     "semantic_hash": ""
   },
   "src/cms/content/docs.ts": {
-    "mtime": 1795852011.7175634,
-    "seen": 1795852338.485544,
+    "mtime": 1795909670.6841223,
+    "seen": 1796456500.6557388,
     "ast_hash": "341afaf4007539fdedbeecf50a0cea37",
     "semantic_hash": ""
   },
   "src/cms/content/services.ts": {
-    "mtime": 1795852021.1188047,
-    "seen": 1795852338.4855459,
+    "mtime": 1795863366.056204,
+    "seen": 1795867346.113517,
     "ast_hash": "b21dabb51008d81215b7e931fd65ebad",
     "semantic_hash": ""
   },
   "src/cms/content/solutions.ts": {
-    "mtime": 1795852056.3796246,
-    "seen": 1795852338.485547,
+    "mtime": 1795863366.0564268,
+    "seen": 1795867346.113518,
     "ast_hash": "a66b90aa3b6b9c06c94338de3e540831",
     "semantic_hash": ""
   },
   "src/cms/fields/pageFields.ts": {
-    "mtime": 1795851982.7002497,
-    "seen": 1795852338.4855502,
+    "mtime": 1795863366.056718,
+    "seen": 1795867346.1135201,
     "ast_hash": "da1ae65b0d0c3e7268b69ed1d9af9f66",
     "semantic_hash": ""
   },
   "src/cms/seedMedia.ts": {
-    "mtime": 1795851977.6719294,
-    "seen": 1795852338.485557,
-    "ast_hash": "deeb0dce97ada8b9dc2ffce419ce21c8",
+    "mtime": 1795867225.682212,
+    "seen": 1795867346.113526,
+    "ast_hash": "9eb47811b2403bcc080564df3643c046",
     "semantic_hash": ""
   },
   "src/cms/seedPages.ts": {
-    "mtime": 1795852056.392081,
-    "seen": 1795852338.485558,
+    "mtime": 1795863366.0812173,
+    "seen": 1795867346.113527,
     "ast_hash": "90f9e8ec3d7505a8acc65295ec7f3cfd",
     "semantic_hash": ""
   },
   "src/collections/ServicePages.ts": {
-    "mtime": 1795852003.3944495,
-    "seen": 1795852338.485566,
+    "mtime": 1795863366.0821161,
+    "seen": 1795867346.1135402,
     "ast_hash": "aba948ab690a59ec96789592219b5cc2",
     "semantic_hash": ""
   },
   "src/collections/SolutionPages.ts": {
-    "mtime": 1795852003.3978653,
-    "seen": 1795852338.485567,
+    "mtime": 1795863366.0821896,
+    "seen": 1795867346.1135402,
     "ast_hash": "d1444c9fbc0523cdeae5e5a36188b082",
     "semantic_hash": ""
   },
   "docs/CMS-PHASE3.md": {
-    "mtime": 1795852325.2671092,
-    "seen": 1795852338.485684,
+    "mtime": 1795863365.9546726,
+    "seen": 1795867346.1136682,
     "ast_hash": "725b5f28a0dee15f4b246ed4ac7248e2",
     "semantic_hash": ""
   },
   "src/cms/content/about.ts": {
-    "mtime": 1795852890.8954155,
-    "seen": 1795853392.772429,
+    "mtime": 1795863366.0554028,
+    "seen": 1795867346.113506,
     "ast_hash": "931285cacd64b79dcef208e747c80563",
     "semantic_hash": ""
   },
   "src/cms/content/home.ts": {
-    "mtime": 1795852895.5811386,
-    "seen": 1795853392.772436,
-    "ast_hash": "58efd440a5f9bed04fa98d5d6067eb74",
+    "mtime": 1795912974.3735805,
+    "seen": 1796456500.65574,
+    "ast_hash": "19f3a1d7e87741b9c872ce5f30f164a9",
     "semantic_hash": ""
   },
   "src/cms/content/markup.ts": {
-    "mtime": 1795852749.1340535,
-    "seen": 1795853392.772438,
+    "mtime": 1795863366.055933,
+    "seen": 1795867346.113513,
     "ast_hash": "4966f9bf2ca8840ff1152d157e8466d0",
     "semantic_hash": ""
   },
   "src/cms/content/shared.ts": {
-    "mtime": 1795860666.2993774,
-    "seen": 1795861048.260886,
+    "mtime": 1795863366.056318,
+    "seen": 1795867346.113518,
     "ast_hash": "564cbf3a9de554c9a9244b5736a85af3",
     "semantic_hash": ""
   },
   "src/cms/seedAbout.ts": {
-    "mtime": 1795860666.305239,
-    "seen": 1795861048.260895,
-    "ast_hash": "ad29dd46363ca2e7cbed814c7e1f0ce6",
+    "mtime": 1796461141.9148357,
+    "seen": 1796462230.812256,
+    "ast_hash": "b6de2f04fb61d1e9971ece93f6d6e34b",
     "semantic_hash": ""
   },
   "src/collections/Awards.ts": {
-    "mtime": 1795860666.3019695,
-    "seen": 1795861048.2609,
+    "mtime": 1795863366.0817444,
+    "seen": 1795867346.1135318,
     "ast_hash": "16ca8d4935605b436761e448e8978e9f",
     "semantic_hash": ""
   },
   "src/collections/TeamMembers.ts": {
-    "mtime": 1795852824.1374812,
-    "seen": 1795853392.7724679,
+    "mtime": 1795863366.0822582,
+    "seen": 1795867346.1135411,
     "ast_hash": "4da1d2d93e70691a03ca04265bdc9ece",
     "semantic_hash": ""
   },
   "src/collections/Testimonials.ts": {
-    "mtime": 1795852791.4758832,
-    "seen": 1795853392.7724779,
+    "mtime": 1795863366.0823395,
+    "seen": 1795867346.1135411,
     "ast_hash": "97340bd18aecd2269fe3f0332150038d",
     "semantic_hash": ""
   },
   "src/data/teamHierarchy.ts": {
-    "mtime": 1795860550.0604427,
-    "seen": 1795861048.260996,
+    "mtime": 1795863366.0913281,
+    "seen": 1795867346.1136231,
     "ast_hash": "cc0225c95e733f5e9f122877f5ebaf0a",
     "semantic_hash": ""
   },
   "src/globals/AboutPage.ts": {
-    "mtime": 1795852770.6055298,
-    "seen": 1795853392.772596,
+    "mtime": 1795863366.091579,
+    "seen": 1795867346.113624,
     "ast_hash": "e9a941e9be35dec619359ba23eeb4950",
     "semantic_hash": ""
   },
   "src/globals/HomePage.ts": {
-    "mtime": 1795852770.6093225,
-    "seen": 1795853392.7726002,
-    "ast_hash": "f51b3a45fdd5637c236eea842ae315b5",
+    "mtime": 1795912974.3741717,
+    "seen": 1796456500.6558678,
+    "ast_hash": "99586b1476306c88c50761314281d12d",
     "semantic_hash": ""
   },
   "src/globals/SharedSections.ts": {
-    "mtime": 1795852770.620433,
-    "seen": 1795853392.7726011,
+    "mtime": 1795863366.0921013,
+    "seen": 1795867346.113631,
     "ast_hash": "ec1b04ecc74e7cd7c550577a15507b47",
     "semantic_hash": ""
   },
   "docs/CMS-PHASE4.md": {
-    "mtime": 1795861025.179489,
-    "seen": 1795861048.2610419,
-    "ast_hash": "1cddf0a46a3f26f6cee36b0b7717a8aa",
+    "mtime": 1795912974.3719485,
+    "seen": 1796456500.655941,
+    "ast_hash": "dea374d44814b1273e5a9c0add07a931",
     "semantic_hash": ""
   },
   "src/app/(frontend)/api/cms/migration/route.ts": {
-    "mtime": 1795859148.7243044,
-    "seen": 1795859257.678335,
+    "mtime": 1795863366.0396152,
+    "seen": 1795867346.11346,
     "ast_hash": "ccb6b49388ea3196723c75dc29c305b4",
     "semantic_hash": ""
   },
   "src/app/(frontend)/api/cms/refresh/route.ts": {
-    "mtime": 1795854689.098347,
-    "seen": 1795854915.9428768,
+    "mtime": 1795863366.039742,
+    "seen": 1795867346.113463,
     "ast_hash": "ee45f9f94c2d6bec1505fda59bdd7f5c",
     "semantic_hash": ""
   },
   "src/instrumentation.ts": {
-    "mtime": 1795854689.09394,
-    "seen": 1795854915.943084,
-    "ast_hash": "6c6b0d79fd15b362be23557daea7e8a3",
+    "mtime": 1795867225.685179,
+    "seen": 1795867346.1136398,
+    "ast_hash": "5f288e71418421a9066fcc917cbbbf57",
     "semantic_hash": ""
   },
   "src/migrations/20261128_082020_initial.json": {
-    "mtime": 1795854020.0485394,
-    "seen": 1795854915.9431,
+    "mtime": 1795863366.0927584,
+    "seen": 1795867346.113652,
     "ast_hash": "60f47ba07c609a8a50f97d3db5242767",
     "semantic_hash": ""
   },
   "src/migrations/20261128_082020_initial.ts": {
-    "mtime": 1795854020.0489259,
-    "seen": 1795854915.943101,
+    "mtime": 1795863366.0929348,
+    "seen": 1795867346.113652,
     "ast_hash": "b34ada59ff58515c5dc56ac3cec90711",
     "semantic_hash": ""
   },
   "src/migrations/index.ts": {
-    "mtime": 1795860726.001593,
-    "seen": 1795861048.261031,
-    "ast_hash": "d3b51cbb020440f1e04c6b5e5937039f",
+    "mtime": 1796461113.7907736,
+    "seen": 1796461135.2483919,
+    "ast_hash": "d28b4f8ef5380887102fcc7f7b0f1c1a",
     "semantic_hash": ""
   },
   "src/migrations/runOnce.ts": {
-    "mtime": 1795854308.5260708,
-    "seen": 1795854915.943102,
+    "mtime": 1795863366.099801,
+    "seen": 1795867346.1136582,
     "ast_hash": "659a5ae06a9c7c3fc939b22df9e992b4",
     "semantic_hash": ""
   },
   "docs/CMS-PHASE5.md": {
-    "mtime": 1795854813.5092976,
-    "seen": 1795854915.943114,
+    "mtime": 1795863365.9548426,
+    "seen": 1795867346.1136692,
     "ast_hash": "a0d37ce035938c433625fe51e4ec572c",
     "semantic_hash": ""
   },
   "src/cms/content/seo.ts": {
-    "mtime": 1795858991.0337949,
-    "seen": 1795859257.6783612,
+    "mtime": 1795863366.0561152,
+    "seen": 1795867346.113515,
     "ast_hash": "1441900ceaa5a7398089a8e17b349d0c",
     "semantic_hash": ""
   },
   "src/cms/seedSeo.ts": {
-    "mtime": 1795858991.2190833,
-    "seen": 1795859257.678377,
+    "mtime": 1795863366.081321,
+    "seen": 1795867346.113528,
     "ast_hash": "803f7ea09ca061ff78096ee3be62695b",
     "semantic_hash": ""
   },
   "src/globals/PageSeo.ts": {
-    "mtime": 1795858991.0307562,
-    "seen": 1795859257.67847,
+    "mtime": 1795863366.092029,
+    "seen": 1795867346.11363,
     "ast_hash": "a7e7d4b1ab703b668198e61806e0254a",
     "semantic_hash": ""
   },
   "src/migrations/20261128_094356_page_seo.json": {
-    "mtime": 1795859036.9238503,
-    "seen": 1795859257.6784918,
+    "mtime": 1795863366.093357,
+    "seen": 1795867346.113653,
     "ast_hash": "d38549260d58fd7f6038fef588fd5da3",
     "semantic_hash": ""
   },
   "src/migrations/20261128_094356_page_seo.ts": {
-    "mtime": 1795859036.9242957,
-    "seen": 1795859257.678493,
+    "mtime": 1795863366.0934544,
+    "seen": 1795867346.113654,
     "ast_hash": "8282035a0a3a318f46f806b9a22baad9",
     "semantic_hash": ""
   },
   "src/migrations/20261128_161500_award_categories.json": {
-    "mtime": 1795860725.9853494,
-    "seen": 1795861048.261029,
+    "mtime": 1795863366.093866,
+    "seen": 1795867346.113654,
     "ast_hash": "ea3b60f9bc3626b36154d824e23328d0",
     "semantic_hash": ""
   },
   "src/migrations/20261128_161500_award_categories.ts": {
-    "mtime": 1795860725.9980698,
-    "seen": 1795861048.26103,
+    "mtime": 1795863366.0996277,
+    "seen": 1795867346.113655,
     "ast_hash": "ec094a6dc84812cb19408009a33a066d",
     "semantic_hash": ""
   },
   "docs/CMS-PHASE6.md": {
-    "mtime": 1795860371.2368054,
-    "seen": 1795861048.2610428,
+    "mtime": 1795863365.9549434,
+    "seen": 1795867346.1136699,
     "ast_hash": "e514f2e80a8f4258d221fd625bfd8f8d",
     "semantic_hash": ""
   },
   "docs/DOC-STYLE-GUIDE.md": {
-    "mtime": 1795859865.82882,
-    "seen": 1795861048.261044,
+    "mtime": 1795863365.9550624,
+    "seen": 1795867346.1136708,
     "ast_hash": "298eda02238b1c8c8ab8fa10100507ca",
     "semantic_hash": ""
   },
   "docs/EDITOR-GUIDE.md": {
-    "mtime": 1795861025.1864326,
-    "seen": 1795861048.261045,
-    "ast_hash": "49df66fc591896c9ffaae7a8887707fd",
+    "mtime": 1796461342.1387215,
+    "seen": 1796462230.812483,
+    "ast_hash": "d0e985d08494f785ac58f45a288430fe",
     "semantic_hash": ""
   },
   "docs/EDITOR-WALKTHROUGH.md": {
-    "mtime": 1795860489.8022954,
-    "seen": 1795861048.261045,
+    "mtime": 1795863365.9553032,
+    "seen": 1795867346.113672,
     "ast_hash": "0e47e179623b5bff9a43dedf0305ecf7",
     "semantic_hash": ""
   },
   "docs/HANDOVER.md": {
-    "mtime": 1795860575.2295837,
-    "seen": 1795861048.261046,
-    "ast_hash": "53970578f5fb77d3613af6b0ba325855",
-    "semantic_hash": ""
-  },
-  "public/images/awards/bni-referral-quality-2025.webp": {
-    "mtime": 1795860599.5696888,
-    "seen": 1795861048.26108,
-    "ast_hash": "8094fd2d621e929dcd03702aea69711a",
+    "mtime": 1795867225.6459517,
+    "seen": 1795867346.113673,
+    "ast_hash": "1f5842087b27d02bded5d99f2e0310c7",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-all-india-chiller-2020.webp": {
-    "mtime": 1795860598.4965153,
-    "seen": 1795861048.261081,
-    "ast_hash": "b9cea7a21bbb6c9ff54b34d567cb5a6a",
+    "mtime": 1796462331.664565,
+    "seen": 1796462965.090245,
+    "ast_hash": "3fd286abbf430d09b156cc6efb1dc844",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-all-india-chiller-2021.webp": {
-    "mtime": 1795860598.2676682,
-    "seen": 1795861048.261081,
-    "ast_hash": "afb88fc43352ddcdfec9d434ffd00c65",
+    "mtime": 1796461229.9336915,
+    "seen": 1796462230.812614,
+    "ast_hash": "d232b17180f205d01d3d0cac40998665",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-all-india-service-quality-2015.webp": {
-    "mtime": 1795860598.9736514,
-    "seen": 1795861048.2610822,
-    "ast_hash": "18c6415b7a67770f938c8de02c5f965f",
+    "mtime": 1796462399.4062512,
+    "seen": 1796462965.090247,
+    "ast_hash": "951ba124c8edf792aaedddd84f96fa36",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-all-india-vrv-2010.webp": {
-    "mtime": 1795860599.2403095,
-    "seen": 1795861048.2610822,
-    "ast_hash": "e47fa4ef763990f706572d438a899aba",
+    "mtime": 1796461303.51637,
+    "seen": 1796462230.8126159,
+    "ast_hash": "1c749968c06ccd384d42b0eb24048da9",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-all-india-vrv-2011.webp": {
-    "mtime": 1795860599.176274,
-    "seen": 1795861048.261083,
-    "ast_hash": "561714d864eddc4dc36ca17a1d72b76b",
+    "mtime": 1796461375.8812068,
+    "seen": 1796462230.812617,
+    "ast_hash": "4120ff008d7ac7c51aa344513b5ed5a5",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-chiller-sales-2023.webp": {
-    "mtime": 1795860598.0168214,
-    "seen": 1795861048.261083,
-    "ast_hash": "595c12ac877475c9b2d2119a426c9f2b",
+    "mtime": 1796461388.9524922,
+    "seen": 1796462230.812618,
+    "ast_hash": "20466812411182fced6813dbf6f22e2e",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-highest-vrv-2014.webp": {
-    "mtime": 1795860599.109453,
-    "seen": 1795861048.2610838,
-    "ast_hash": "9cd4c64c5fa1478cf0286a4668008f09",
+    "mtime": 1796461534.8190198,
+    "seen": 1796462230.812619,
+    "ast_hash": "1d5ea6fc3015f5c22051dfb1ace7f222",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-highest-vrv-2018.webp": {
-    "mtime": 1795860598.7689712,
-    "seen": 1795861048.2610838,
-    "ast_hash": "56e91d09c7e6f46d74720a6b4f35e7d8",
+    "mtime": 1796461460.0476544,
+    "seen": 1796462230.812619,
+    "ast_hash": "e952c4b06796ed4bee618458b822af1d",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-md-club-platinum-2008.webp": {
-    "mtime": 1795860599.4277983,
-    "seen": 1795861048.261086,
-    "ast_hash": "26527ccd86c03b8e71826dd77a53ea83",
+    "mtime": 1796461612.209022,
+    "seen": 1796462230.812621,
+    "ast_hash": "991b99739518c2f989195eface3eafa8",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-outstanding-chiller-2019.webp": {
-    "mtime": 1795860598.7038152,
-    "seen": 1795861048.261087,
-    "ast_hash": "dc94c086608985db55a8b462bb045cd7",
+    "mtime": 1796461681.2678642,
+    "seen": 1796462230.812623,
+    "ast_hash": "9df75a40e8d45a6de7eba52d646ab9c2",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-outstanding-ra-2020.webp": {
-    "mtime": 1795860598.5689723,
-    "seen": 1795861048.261087,
-    "ast_hash": "5b7c55dee8b5c3072f46f1985e440b8e",
+    "mtime": 1796462800.293364,
+    "seen": 1796462965.090256,
+    "ast_hash": "ea99228f1ed93c97e0e530b21f98a285",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-outstanding-vrv-2017.webp": {
-    "mtime": 1795860598.835814,
-    "seen": 1795861048.261088,
-    "ast_hash": "89b5da173ac8c66f895ad0f48f0528ed",
+    "mtime": 1796461755.4101129,
+    "seen": 1796462230.812624,
+    "ast_hash": "e6a5d13379e9254b58ac7104170f74f6",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-outstanding-vrv-2023.webp": {
-    "mtime": 1795860598.1661873,
-    "seen": 1795861048.261088,
-    "ast_hash": "ab6b3df1855b4f6bfe065aa25272a469",
+    "mtime": 1796461826.9872599,
+    "seen": 1796462230.812625,
+    "ast_hash": "23624e725fb8b6d81307aa7d5595f956",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-power-of-excellence-second-2008.webp": {
-    "mtime": 1795860599.3651574,
-    "seen": 1795861048.261089,
-    "ast_hash": "8e363c7e3f23d2b280fd4a3e61b8ad26",
+    "mtime": 1796462590.9434443,
+    "seen": 1796462965.090258,
+    "ast_hash": "9c95f4bb5f41034fbe011442df04e459",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-service-quality-2015.webp": {
-    "mtime": 1795860599.040254,
-    "seen": 1795861048.261091,
-    "ast_hash": "440b8611bbab0beebe23b44338f37968",
+    "mtime": 1796462660.9002783,
+    "seen": 1796462965.090261,
+    "ast_hash": "638986a82cde429e30d70a3d710efdbe",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-south-chiller-2021.webp": {
-    "mtime": 1795860598.3643641,
-    "seen": 1795861048.2610922,
-    "ast_hash": "2b57a012dba446c7134560feed2f7a21",
+    "mtime": 1796462741.9228504,
+    "seen": 1796462965.090262,
+    "ast_hash": "dc6a6ac79b7474cfba2d066df88d6c30",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-turnover-2023.webp": {
-    "mtime": 1795860597.803198,
-    "seen": 1795861048.2610931,
-    "ast_hash": "8ec27ac5bbf95b1145b784d0af06a8c2",
+    "mtime": 1796462230.859245,
+    "seen": 1796462965.0902631,
+    "ast_hash": "217e25aacefc8312cd365ca82bd6c126",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-turnover-2024.webp": {
-    "mtime": 1795860597.6567528,
-    "seen": 1795861048.2610931,
-    "ast_hash": "4a1e1e08927a9d1a00d7b4791f7ada0d",
+    "mtime": 1796461114.1258917,
+    "seen": 1796461135.248533,
+    "ast_hash": "8545f6cd4cd37aa987dc70a71fab0e1c",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-vrv-project-management-2019.webp": {
-    "mtime": 1795860598.6376207,
-    "seen": 1795861048.2610939,
-    "ast_hash": "c3d2bf19bed49cc1e49626b239714ae5",
+    "mtime": 1796462797.529729,
+    "seen": 1796462965.090265,
+    "ast_hash": "136d69853ed6a16fa9e5b8fb17abad72",
     "semantic_hash": ""
   },
   "public/images/awards/daikin-vrv-sales-2009.webp": {
-    "mtime": 1795860599.3038568,
-    "seen": 1795861048.2610939,
-    "ast_hash": "098dfc2aab00f6bdc01c9e7892a50cb2",
+    "mtime": 1796462230.8888652,
+    "seen": 1796462965.0902662,
+    "ast_hash": "0d8faf2581cb215110712d5f81b81389",
     "semantic_hash": ""
   },
   "public/images/awards/mahindra-safety-2026.webp": {
-    "mtime": 1795860599.5060663,
-    "seen": 1795861048.261096,
-    "ast_hash": "920eaa422b36c26fef1c115c09d24fa1",
+    "mtime": 1796462230.9121203,
+    "seen": 1796462965.090268,
+    "ast_hash": "fa2150dc49d99327bac8cb3100c137f2",
     "semantic_hash": ""
   },
   "public/images/team/members/kalyanaraman.webp": {
-    "mtime": 1790334602.8362443,
-    "seen": 1795861048.26116,
+    "mtime": 1795863366.0171707,
+    "seen": 1795867346.113806,
     "ast_hash": "87f500ce32992421fa759c97bbd9ac7b",
+    "semantic_hash": ""
+  },
+  "scripts/migrate-create.ts": {
+    "mtime": 1795867225.6737008,
+    "seen": 1795867346.1134489,
+    "ast_hash": "87ea2fce137a526fb66fb4cbe08633b4",
+    "semantic_hash": ""
+  },
+  "src/migrations/20261128_170000_storage_object_key.json": {
+    "mtime": 1795867225.6896226,
+    "seen": 1795867346.113656,
+    "ast_hash": "c747cb3bf331d0ecae0884bdc46ec73d",
+    "semantic_hash": ""
+  },
+  "src/migrations/20261128_170000_storage_object_key.ts": {
+    "mtime": 1795867225.693262,
+    "seen": 1795867346.113657,
+    "ast_hash": "2c00f6c9dda1c17a6a4a986333ee2f6b",
+    "semantic_hash": ""
+  },
+  "docs/DEPLOY-VERCEL.md": {
+    "mtime": 1796462214.5110042,
+    "seen": 1796462230.812481,
+    "ast_hash": "5f3fabe9a52300da5a424c2a06028d3d",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/globals.css": {
+    "mtime": 1795863366.0414178,
+    "seen": 1796456500.655722,
+    "ast_hash": "d44cba3294b329c8166bd4347b46ec14",
+    "semantic_hash": ""
+  },
+  "src/app/(payload)/custom.css": {
+    "mtime": 1795863366.055081,
+    "seen": 1796456500.655733,
+    "ast_hash": "547d4b0681e810b271efd3ef94cb75e5",
+    "semantic_hash": ""
+  },
+  "src/collections/Products.ts": {
+    "mtime": 1795912974.373757,
+    "seen": 1796456500.655765,
+    "ast_hash": "df9d4685fe512c75434de3052ab0ebf3",
+    "semantic_hash": ""
+  },
+  "src/components/about/about-hero.module.css": {
+    "mtime": 1784895544.0164945,
+    "seen": 1796456500.655777,
+    "ast_hash": "3184b5ab65162bbd5cb4f9f299e74fd4",
+    "semantic_hash": ""
+  },
+  "src/components/about/about-story-values.module.css": {
+    "mtime": 1786217934.7724953,
+    "seen": 1796456500.655777,
+    "ast_hash": "2d112b5b3a47bd6e05ad68a0989ca8a3",
+    "semantic_hash": ""
+  },
+  "src/components/about/team-hierarchy.module.css": {
+    "mtime": 1790334602.8787618,
+    "seen": 1796456500.655778,
+    "ast_hash": "508fb7d89ef3c62fb47f4c60c4cc0dfc",
+    "semantic_hash": ""
+  },
+  "src/components/home/cross-flicker.module.css": {
+    "mtime": 1783235182.3391454,
+    "seen": 1796456500.655817,
+    "ast_hash": "41fab6f353d1ec5ee1e1ef1027f79c02",
+    "semantic_hash": ""
+  },
+  "src/components/home/fullscreen-features.module.css": {
+    "mtime": 1784077583.8723514,
+    "seen": 1796456500.655818,
+    "ast_hash": "178bce0012248113f70c87e0b13cb737",
+    "semantic_hash": ""
+  },
+  "src/components/home/logo-grid.module.css": {
+    "mtime": 1784077583.872476,
+    "seen": 1796456500.655819,
+    "ast_hash": "bd5faf9b316ce177a73ca966e026a3f0",
+    "semantic_hash": ""
+  },
+  "src/components/home/logo-wall.module.css": {
+    "mtime": 1785145916.6462398,
+    "seen": 1796456500.655819,
+    "ast_hash": "396f08471ece4b4d015bacfb8709eb47",
+    "semantic_hash": ""
+  },
+  "src/components/home/product-catalog.module.css": {
+    "mtime": 1795863366.0896873,
+    "seen": 1796456500.6558201,
+    "ast_hash": "8ee351f8829a2da0306401689be27938",
+    "semantic_hash": ""
+  },
+  "src/components/home/quote-section.module.css": {
+    "mtime": 1783235182.2383595,
+    "seen": 1796456500.655821,
+    "ast_hash": "cb7b2258e1d165314692b1ba57f73595",
+    "semantic_hash": ""
+  },
+  "src/components/home/separator-notch.module.css": {
+    "mtime": 1790405247.2260365,
+    "seen": 1796456500.655822,
+    "ast_hash": "2f0f5e183863cae3fe23efc6051cc381",
+    "semantic_hash": ""
+  },
+  "src/components/home/stats-bento.module.css": {
+    "mtime": 1790231550.4168158,
+    "seen": 1796456500.655822,
+    "ast_hash": "4b388683abe2d741861109bb40aed81f",
+    "semantic_hash": ""
+  },
+  "src/components/home/video-carousel.module.css": {
+    "mtime": 1790407310.1338003,
+    "seen": 1796456500.655823,
+    "ast_hash": "961503493d2989cebd0b8c8426ec26ba",
+    "semantic_hash": ""
+  },
+  "src/components/layout/site-header.module.css": {
+    "mtime": 1784077583.8687801,
+    "seen": 1796456500.655828,
+    "ast_hash": "f3660f3fa0a8795cd4013754ee543ba7",
+    "semantic_hash": ""
+  },
+  "src/components/preloader/preloader.module.css": {
+    "mtime": 1795863366.090171,
+    "seen": 1796456500.655835,
+    "ast_hash": "968d3e52b9a91f6b854cae952b275ff7",
+    "semantic_hash": ""
+  },
+  "src/components/shared/awards-achievements.module.css": {
+    "mtime": 1795863361.3540463,
+    "seen": 1796456500.655841,
+    "ast_hash": "fc6f5e4c4ff37004089c7386a6ac28a8",
+    "semantic_hash": ""
+  },
+  "src/components/shared/testimonials.module.css": {
+    "mtime": 1790334602.9092417,
+    "seen": 1796456500.655842,
+    "ast_hash": "6d626e575691ee9076964926d8201b95",
+    "semantic_hash": ""
+  },
+  "src/migrations/20261128_235130_home_sections.json": {
+    "mtime": 1795912974.3744116,
+    "seen": 1796456500.6558988,
+    "ast_hash": "b980b60c7af35257696b55d05f480160",
+    "semantic_hash": ""
+  },
+  "src/migrations/20261128_235130_home_sections.ts": {
+    "mtime": 1795912974.3744981,
+    "seen": 1796456500.6558988,
+    "ast_hash": "12fb49f38c2e02db6faa0446ee3d3feb",
+    "semantic_hash": ""
+  },
+  "src/styles/about-leaders.css": {
+    "mtime": 1784894217.0647883,
+    "seen": 1796456500.6559029,
+    "ast_hash": "f0c9284c659f77d0770c7dfed0abf9d1",
+    "semantic_hash": ""
+  },
+  "src/styles/about-page.css": {
+    "mtime": 1786217934.7801404,
+    "seen": 1796456500.655904,
+    "ast_hash": "8e2c3ca3579cbc2bfa0f2804ca4c14a4",
+    "semantic_hash": ""
+  },
+  "src/styles/about-section-intro.css": {
+    "mtime": 1784895541.3695095,
+    "seen": 1796456500.655904,
+    "ast_hash": "50abda657f8551d019af8cf6a7695bdb",
+    "semantic_hash": ""
+  },
+  "src/styles/background-canvas.css": {
+    "mtime": 1783235182.2545738,
+    "seen": 1796456500.655905,
+    "ast_hash": "2a57c6e352650b4382b58fb271961bd3",
+    "semantic_hash": ""
+  },
+  "src/styles/blog-page.css": {
+    "mtime": 1795863366.1000545,
+    "seen": 1796456500.655906,
+    "ast_hash": "2150b95a7a40b3282601b63eabba4835",
+    "semantic_hash": ""
+  },
+  "src/styles/border-hover.css": {
+    "mtime": 1784077583.8724952,
+    "seen": 1796456500.655906,
+    "ast_hash": "e86b8bdfe1eda3223e04683f90d1fcc5",
+    "semantic_hash": ""
+  },
+  "src/styles/brand-logo.css": {
+    "mtime": 1795863361.3559992,
+    "seen": 1796456500.6559072,
+    "ast_hash": "5f5d0cf18d78ce63e91c76628e809c31",
+    "semantic_hash": ""
+  },
+  "src/styles/button-tilt.css": {
+    "mtime": 1783235182.2379963,
+    "seen": 1796456500.655908,
+    "ast_hash": "eb281f040b177f1453fde0903f4d9e58",
+    "semantic_hash": ""
+  },
+  "src/styles/career-page.css": {
+    "mtime": 1795863366.1001756,
+    "seen": 1796456500.655908,
+    "ast_hash": "ab42a808b43f5576a38d5d541aca326b",
+    "semantic_hash": ""
+  },
+  "src/styles/case-study.css": {
+    "mtime": 1784077881.052567,
+    "seen": 1796456500.655909,
+    "ast_hash": "e241153ed6fd45a28ab33cd0ecf6384f",
+    "semantic_hash": ""
+  },
+  "src/styles/chat-widget.css": {
+    "mtime": 1786219290.0965202,
+    "seen": 1796456500.6559098,
+    "ast_hash": "55f221e5196c37720285c1e1a4030ba1",
+    "semantic_hash": ""
+  },
+  "src/styles/contact-cta.css": {
+    "mtime": 1786217934.7813056,
+    "seen": 1796456500.6559098,
+    "ast_hash": "8b1595fc7557e098e084e615060356e2",
+    "semantic_hash": ""
+  },
+  "src/styles/contact-map.css": {
+    "mtime": 1790334602.943538,
+    "seen": 1796456500.655911,
+    "ast_hash": "c684563b28a58a4387cbd0349f6741e3",
+    "semantic_hash": ""
+  },
+  "src/styles/contact-ways.css": {
+    "mtime": 1787987964.6853101,
+    "seen": 1796456500.655912,
+    "ast_hash": "3cab4f6398906f7e411d64980b63c3b0",
+    "semantic_hash": ""
+  },
+  "src/styles/cross-flicker.css": {
+    "mtime": 1783156654.8839,
+    "seen": 1796456500.655912,
+    "ast_hash": "c9062dc49a77c594404edf9af906f3d4",
+    "semantic_hash": ""
+  },
+  "src/styles/features-carousel-expandable.css": {
+    "mtime": 1786217934.781802,
+    "seen": 1796456500.6559129,
+    "ast_hash": "9f8fdcc0f066ba36257202d4f5b4f4bf",
+    "semantic_hash": ""
+  },
+  "src/styles/features-carousel.css": {
+    "mtime": 1790334602.9463058,
+    "seen": 1796456500.655914,
+    "ast_hash": "d2ef7f095cc2d78bff5a8ca0764a4abf",
+    "semantic_hash": ""
+  },
+  "src/styles/features-grid.css": {
+    "mtime": 1784895269.3700988,
+    "seen": 1796456500.655914,
+    "ast_hash": "52aae57304b5d70f2a9e519a401d0b87",
+    "semantic_hash": ""
+  },
+  "src/styles/features-steps.css": {
+    "mtime": 1790407360.3492498,
+    "seen": 1796456500.655915,
+    "ast_hash": "bac3912196ec201b84a6cf40b1409e5f",
+    "semantic_hash": ""
+  },
+  "src/styles/form-builder.css": {
+    "mtime": 1783235182.1853127,
+    "seen": 1796456500.655916,
+    "ast_hash": "782cf770602b2d9310ce06b2faa681ed",
+    "semantic_hash": ""
+  },
+  "src/styles/form-button.css": {
+    "mtime": 1786217934.782413,
+    "seen": 1796456500.655916,
+    "ast_hash": "22b296c45f73fe7b45f10327e7d2013b",
+    "semantic_hash": ""
+  },
+  "src/styles/form-field.css": {
+    "mtime": 1783235182.3613005,
+    "seen": 1796456500.6559172,
+    "ast_hash": "dcb13d019b1db9b25b0b7b96d64db67f",
+    "semantic_hash": ""
+  },
+  "src/styles/form-reference.css": {
+    "mtime": 1790407348.9984677,
+    "seen": 1796456500.6559181,
+    "ast_hash": "9a588aee13a23307caac35e33a511743",
+    "semantic_hash": ""
+  },
+  "src/styles/logo-grid.css": {
+    "mtime": 1784893890.8329294,
+    "seen": 1796456500.6559181,
+    "ast_hash": "059feff49cd32919d0b412a5cca97605",
+    "semantic_hash": ""
+  },
+  "src/styles/logo-wall.css": {
+    "mtime": 1785145916.4458718,
+    "seen": 1796456500.655919,
+    "ast_hash": "0a1842ebef70d5a9b89b138442724b7e",
+    "semantic_hash": ""
+  },
+  "src/styles/nav-dropdown.css": {
+    "mtime": 1784077583.8722732,
+    "seen": 1796456500.655919,
+    "ast_hash": "44b27fa4c70371e4b57af73037c77bff",
+    "semantic_hash": ""
+  },
+  "src/styles/not-found-page.css": {
+    "mtime": 1784895349.13061,
+    "seen": 1796456500.65592,
+    "ast_hash": "773651efb28832eebaf9d50d4b138418",
+    "semantic_hash": ""
+  },
+  "src/styles/padded-counter.css": {
+    "mtime": 1787991862.270482,
+    "seen": 1796456500.655921,
+    "ast_hash": "3ac96a92753a69c8ebf365154a713346",
+    "semantic_hash": ""
+  },
+  "src/styles/path-background.css": {
+    "mtime": 1783235182.377351,
+    "seen": 1796456500.655921,
+    "ast_hash": "ad7410a8e7dc118bd3262859224d495f",
+    "semantic_hash": ""
+  },
+  "src/styles/projects-carousel.css": {
+    "mtime": 1790334602.9500504,
+    "seen": 1796456500.655922,
+    "ast_hash": "00ce7ed5aab6284e940602172a2ad565",
+    "semantic_hash": ""
+  },
+  "src/styles/promo-banner-download.css": {
+    "mtime": 1784895298.5231984,
+    "seen": 1796456500.655922,
+    "ast_hash": "4850ef75477d5b4f355517247acfddfd",
+    "semantic_hash": ""
+  },
+  "src/styles/section-introduction.css": {
+    "mtime": 1790405512.0610945,
+    "seen": 1796456500.655923,
+    "ast_hash": "75a7697dbe9f7f6c3a9236f1f1a54a93",
+    "semantic_hash": ""
+  },
+  "src/styles/sections-grid.css": {
+    "mtime": 1786217934.7835438,
+    "seen": 1796456500.655924,
+    "ast_hash": "e205bc98135cb2617a5c070b25767c24",
+    "semantic_hash": ""
+  },
+  "src/styles/services-page.css": {
+    "mtime": 1784895349.1303678,
+    "seen": 1796456500.655924,
+    "ast_hash": "f8b726d7777bbb1202b9a2a7f891df23",
+    "semantic_hash": ""
+  },
+  "src/styles/site-footer.css": {
+    "mtime": 1790407293.7157948,
+    "seen": 1796456500.655925,
+    "ast_hash": "390bb5b8b935bf8fda02aa92d46e1297",
+    "semantic_hash": ""
+  },
+  "src/styles/site-header.css": {
+    "mtime": 1790409814.7249084,
+    "seen": 1796456500.655925,
+    "ast_hash": "ff111558af36004ea395b245783fff87",
+    "semantic_hash": ""
+  },
+  "src/styles/solutions-page.css": {
+    "mtime": 1790334602.9561615,
+    "seen": 1796456500.655926,
+    "ast_hash": "00a91cb373afb74cb51f7fc03e31a13c",
+    "semantic_hash": ""
+  },
+  "src/styles/solutions-value.css": {
+    "mtime": 1786217934.7861283,
+    "seen": 1796456500.655927,
+    "ast_hash": "f980a1025207d25d2d1e7214193fb304",
+    "semantic_hash": ""
+  },
+  "src/styles/text-reveal-char.css": {
+    "mtime": 1783235182.3394852,
+    "seen": 1796456500.655927,
+    "ast_hash": "57107b7b5bb8106b502d42fe110fa4f9",
+    "semantic_hash": ""
+  },
+  "src/styles/text-reveal.css": {
+    "mtime": 1783235182.2994854,
+    "seen": 1796456500.6559281,
+    "ast_hash": "952b4bc0f2888ca956049092ae1887d8",
+    "semantic_hash": ""
+  },
+  "src/styles/tokens.css": {
+    "mtime": 1784895537.159546,
+    "seen": 1796456500.655929,
+    "ast_hash": "4a9d88a253f14a9bfd09124f695d4cec",
+    "semantic_hash": ""
+  },
+  "src/styles/tonnage-calculator.css": {
+    "mtime": 1790334602.957848,
+    "seen": 1796456500.655929,
+    "ast_hash": "374e306325c51e924b5fcba7a7352e57",
+    "semantic_hash": ""
+  },
+  "src/styles/tonnage-widget.css": {
+    "mtime": 1784895928.843406,
+    "seen": 1796456500.65593,
+    "ast_hash": "cbb0ad558874b9798099fffa082a7410",
+    "semantic_hash": ""
+  },
+  "docs/CMS-HOME-SECTIONS.md": {
+    "mtime": 1795912974.3718114,
+    "seen": 1796456500.655937,
+    "ast_hash": "ae1753cf9d9f431e8a9c522ef03b08ba",
+    "semantic_hash": ""
+  },
+  "docs/DEPLOY-RENDER.md": {
+    "mtime": 1795916360.1623726,
+    "seen": 1796456500.6559439,
+    "ast_hash": "19e0bd20f0c2e3491180de50d3d70b90",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/pilot-codex-last-message.txt": {
+    "mtime": 1796461101.8754056,
+    "seen": 1796461135.248472,
+    "ast_hash": "72974681c49a09b647bde9039b2fc687",
+    "semantic_hash": ""
+  },
+  "todo.md": {
+    "mtime": 1796462985.7837865,
+    "seen": 1796462987.9469981,
+    "ast_hash": "da8c7685138450f6fb436fd124c463bd",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-turnover-2024.webp": {
+    "mtime": 1796456419.3734293,
+    "seen": 1796456500.655989,
+    "ast_hash": "4a1e1e08927a9d1a00d7b4791f7ada0d",
+    "semantic_hash": ""
+  },
+  "public/images/products/new/heat-pump.png": {
+    "mtime": 1795912974.3734467,
+    "seen": 1796456500.656023,
+    "ast_hash": "df0845d902fa9e6c02f057a301852b14",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/carousel-01.webp": {
+    "mtime": 1796461371.4928305,
+    "seen": 1796462230.8126662,
+    "ast_hash": "f8c0fb22a65169721149ebe0a7efa1d0",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/carousel-02.webp": {
+    "mtime": 1796461423.6445436,
+    "seen": 1796462230.8126678,
+    "ast_hash": "f49a2cf12998855d5fa193f1d2f5d1d0",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/carousel-03.webp": {
+    "mtime": 1796461548.9779205,
+    "seen": 1796462230.812669,
+    "ast_hash": "3bbf7fa3cf1fa8eaf1defa01bcafd348",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/carousel-04.webp": {
+    "mtime": 1796461597.7736912,
+    "seen": 1796462230.812669,
+    "ast_hash": "c88873a59c24950812238fc8da036489",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/feat-01.webp": {
+    "mtime": 1796461228.8945198,
+    "seen": 1796462230.81267,
+    "ast_hash": "35803c94a8668ba5a9e62ca179510b9e",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/feat-02.webp": {
+    "mtime": 1796461334.2793615,
+    "seen": 1796462230.812671,
+    "ast_hash": "0228dc2d6f8017a5b7972c9b077fe893",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/feat-03.webp": {
+    "mtime": 1796461406.1956034,
+    "seen": 1796462230.812672,
+    "ast_hash": "98fc857eafb3ecf4fbec524d8419a272",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/feat-04.webp": {
+    "mtime": 1796461476.6476564,
+    "seen": 1796462230.812672,
+    "ast_hash": "ae49529c359331dcf990622c3bf7ec4a",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/feat-05.webp": {
+    "mtime": 1796461547.3673308,
+    "seen": 1796462230.812673,
+    "ast_hash": "32520d68bbe9977398251a50be764be6",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/feat-06.webp": {
+    "mtime": 1796461618.564712,
+    "seen": 1796462230.812674,
+    "ast_hash": "54ff659e863dd88993c0763c71b798df",
+    "semantic_hash": ""
+  },
+  "public/images/services/amc/feat-07.webp": {
+    "mtime": 1796461324.9904368,
+    "seen": 1796462230.812675,
+    "ast_hash": "a72d99f7c1113eab7bc42bd20f960675",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/carousel-01.webp": {
+    "mtime": 1796461772.7894464,
+    "seen": 1796462230.812685,
+    "ast_hash": "ea1604183256fb18ff401d21d640b494",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/carousel-02.webp": {
+    "mtime": 1796461887.732912,
+    "seen": 1796462230.812685,
+    "ast_hash": "3027b9dc94a356294d2fc7b27f83b716",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/carousel-03.webp": {
+    "mtime": 1796461935.6368861,
+    "seen": 1796462230.812686,
+    "ast_hash": "baed3ffaa9f930796b407935b1256632",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/carousel-04.webp": {
+    "mtime": 1796462032.6096365,
+    "seen": 1796462230.8126872,
+    "ast_hash": "f51bd20ada7635aa4daaa19fc09a3f66",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-01.webp": {
+    "mtime": 1796462134.7543015,
+    "seen": 1796462230.8126879,
+    "ast_hash": "1de5fcc60de83c71dc9609afad64d2f5",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-02.webp": {
+    "mtime": 1796462178.4985304,
+    "seen": 1796462230.8126888,
+    "ast_hash": "95f8b66761fe5a454d99df0f4477752f",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-03.webp": {
+    "mtime": 1796462221.8827944,
+    "seen": 1796462230.8126888,
+    "ast_hash": "a18359bf59bebc05bef4289be6e474b3",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-04.webp": {
+    "mtime": 1796462862.160308,
+    "seen": 1796462965.090344,
+    "ast_hash": "6e6c9bafb0290532f56e0b830a1f366d",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-05.webp": {
+    "mtime": 1796462939.6214442,
+    "seen": 1796462965.090345,
+    "ast_hash": "7de0b96006cf89f67d9b300843675b5c",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-06.webp": {
+    "mtime": 1796463010.2185397,
+    "seen": 1796463014.041419,
+    "ast_hash": "e30077de3e50513e3a62b8a49ac4f273",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-07.webp": {
+    "mtime": 1796461722.8378916,
+    "seen": 1796462230.8126929,
+    "ast_hash": "322fe6cc2aaa6b06ea9afd00a6cd5f61",
+    "semantic_hash": ""
+  },
+  "src/migrations/20261205_143000_award_regions.json": {
+    "mtime": 1796461113.7269564,
+    "seen": 1796461135.248391,
+    "ast_hash": "44f054fe2a5103777bae1498cd00f1f4",
+    "semantic_hash": ""
+  },
+  "src/migrations/20261205_143000_award_regions.ts": {
+    "mtime": 1796461106.8266518,
+    "seen": 1796461135.2483919,
+    "ast_hash": "d47f8266f7b7dca360942c86e85dac8e",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-all-india-chiller-2020.webp": {
+    "mtime": 1796461114.1399987,
+    "seen": 1796461135.2484941,
+    "ast_hash": "b9cea7a21bbb6c9ff54b34d567cb5a6a",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-all-india-chiller-2021.webp": {
+    "mtime": 1796461114.1493275,
+    "seen": 1796461135.248495,
+    "ast_hash": "afb88fc43352ddcdfec9d434ffd00c65",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-all-india-service-quality-2015.webp": {
+    "mtime": 1796461114.1582618,
+    "seen": 1796461135.248496,
+    "ast_hash": "18c6415b7a67770f938c8de02c5f965f",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-all-india-vrv-2010.webp": {
+    "mtime": 1796461114.2080605,
+    "seen": 1796461135.248497,
+    "ast_hash": "e47fa4ef763990f706572d438a899aba",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-all-india-vrv-2011.webp": {
+    "mtime": 1796461114.217773,
+    "seen": 1796461135.248498,
+    "ast_hash": "561714d864eddc4dc36ca17a1d72b76b",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-chiller-sales-2023.webp": {
+    "mtime": 1796461114.2255328,
+    "seen": 1796461135.248498,
+    "ast_hash": "595c12ac877475c9b2d2119a426c9f2b",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-highest-vrv-2014.webp": {
+    "mtime": 1796461114.2334166,
+    "seen": 1796461135.248499,
+    "ast_hash": "9cd4c64c5fa1478cf0286a4668008f09",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-highest-vrv-2018.webp": {
+    "mtime": 1796461114.2420335,
+    "seen": 1796461135.2484999,
+    "ast_hash": "56e91d09c7e6f46d74720a6b4f35e7d8",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-highest-vrv-sales-2016.webp": {
+    "mtime": 1796461114.2502496,
+    "seen": 1796461135.2484999,
+    "ast_hash": "766f626784c9409567f49a4c4702ee70",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-md-club-platinum-2008.webp": {
+    "mtime": 1796461114.2571828,
+    "seen": 1796461135.248501,
+    "ast_hash": "26527ccd86c03b8e71826dd77a53ea83",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-md-club-platinum.webp": {
+    "mtime": 1796461114.267032,
+    "seen": 1796461135.248502,
+    "ast_hash": "6cd42cce3854a7c3a2295e0f2c942ff4",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-outstanding-chiller-2019.webp": {
+    "mtime": 1796461114.272915,
+    "seen": 1796461135.248502,
+    "ast_hash": "dc94c086608985db55a8b462bb045cd7",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-outstanding-ra-2020.webp": {
+    "mtime": 1796461114.280202,
+    "seen": 1796461135.248503,
+    "ast_hash": "5b7c55dee8b5c3072f46f1985e440b8e",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-outstanding-vrv-2017.webp": {
+    "mtime": 1796461114.2873147,
+    "seen": 1796461135.2485042,
+    "ast_hash": "89b5da173ac8c66f895ad0f48f0528ed",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-outstanding-vrv-2023.webp": {
+    "mtime": 1796461114.2948215,
+    "seen": 1796461135.2485042,
+    "ast_hash": "ab6b3df1855b4f6bfe065aa25272a469",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-power-of-excellence-second-2008.webp": {
+    "mtime": 1796461114.3019977,
+    "seen": 1796461135.248505,
+    "ast_hash": "8e363c7e3f23d2b280fd4a3e61b8ad26",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-quality-effort-vrv.webp": {
+    "mtime": 1796461114.3091178,
+    "seen": 1796461135.248506,
+    "ast_hash": "3b44004928e58193068609e6e6235447",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-service-quality-2014.webp": {
+    "mtime": 1796461114.316656,
+    "seen": 1796461135.2485068,
+    "ast_hash": "e29a53cdca4ba807d76c4a081667f29a",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-service-quality-2015.webp": {
+    "mtime": 1796461114.3232188,
+    "seen": 1796461135.2485068,
+    "ast_hash": "440b8611bbab0beebe23b44338f37968",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-service-quality-2016.webp": {
+    "mtime": 1796461114.331342,
+    "seen": 1796461135.248508,
+    "ast_hash": "cfd3c11199903c0a9cc936be6d69289b",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-south-chiller-2021.webp": {
+    "mtime": 1796461114.3390253,
+    "seen": 1796461135.248509,
+    "ast_hash": "2b57a012dba446c7134560feed2f7a21",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-turnover-2023.webp": {
+    "mtime": 1796461114.3498333,
+    "seen": 1796461135.24851,
+    "ast_hash": "8ec27ac5bbf95b1145b784d0af06a8c2",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-vrv-project-management-2019.webp": {
+    "mtime": 1796461114.3670163,
+    "seen": 1796461135.248511,
+    "ast_hash": "c3d2bf19bed49cc1e49626b239714ae5",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-vrv-sales-2009.webp": {
+    "mtime": 1796461114.374324,
+    "seen": 1796461135.248512,
+    "ast_hash": "098dfc2aab00f6bdc01c9e7892a50cb2",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/daikin-vrv-sales-udaan.webp": {
+    "mtime": 1796461114.3836076,
+    "seen": 1796461135.248513,
+    "ast_hash": "bef692a34d4be2d3693db3161af456f1",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_originals/mahindra-safety-2026.webp": {
+    "mtime": 1796461114.3922505,
+    "seen": 1796461135.248514,
+    "ast_hash": "920eaa422b36c26fef1c115c09d24fa1",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-turnover-2024.studio.webp": {
+    "mtime": 1796461097.070111,
+    "seen": 1796461135.248514,
+    "ast_hash": "8545f6cd4cd37aa987dc70a71fab0e1c",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-chiller-2020.log.txt": {
+    "mtime": 1796462331.3682158,
+    "seen": 1796462965.0901089,
+    "ast_hash": "4100f68bb0348c338c91e2eeacf2faf1",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-chiller-2020.runner.txt": {
+    "mtime": 1796462331.3847291,
+    "seen": 1796462965.090111,
+    "ast_hash": "d5e3c1cbc2f20adc7a3941f0fab9be6e",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-chiller-2021.log.txt": {
+    "mtime": 1796461229.5716016,
+    "seen": 1796462230.81251,
+    "ast_hash": "2d3767ed0220b8e95dbed835a0fafbfe",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-chiller-2021.runner.txt": {
+    "mtime": 1796461229.5731199,
+    "seen": 1796462230.812511,
+    "ast_hash": "a0b7c950da982d92cd05c033cfedc135",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-service-quality-2015.runner.txt": {
+    "mtime": 1796462398.0800095,
+    "seen": 1796462965.090116,
+    "ast_hash": "24d04fb962e446930756b03b11e835aa",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-vrv-2010.log.txt": {
+    "mtime": 1796461303.1748426,
+    "seen": 1796462230.812513,
+    "ast_hash": "160fa48f182320f7ddefe04defe6434b",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-vrv-2010.runner.txt": {
+    "mtime": 1796461303.1762266,
+    "seen": 1796462230.812513,
+    "ast_hash": "f68cbe27a9a61fa79cf23d294ce80a1f",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-vrv-2011.log.txt": {
+    "mtime": 1796461375.7026336,
+    "seen": 1796462230.812514,
+    "ast_hash": "8a342543c9695d5a56c92bf95480d45a",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-vrv-2011.runner.txt": {
+    "mtime": 1796461375.7037008,
+    "seen": 1796462230.812515,
+    "ast_hash": "b64335a0d112dc1181e8a5ef71ae4170",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-chiller-sales-2023.log.txt": {
+    "mtime": 1796461388.6668735,
+    "seen": 1796462230.8125162,
+    "ast_hash": "46794bd972acffdeb4736c05d2a0213b",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-chiller-sales-2023.runner.txt": {
+    "mtime": 1796461388.668237,
+    "seen": 1796462230.8125172,
+    "ast_hash": "bd79e103b6e62e77b1876d7d6e099416",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-2014.log.txt": {
+    "mtime": 1796461534.5886183,
+    "seen": 1796462230.812518,
+    "ast_hash": "4014700cad4e79b28ce2ae1d1ebc1b4a",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-2014.runner.txt": {
+    "mtime": 1796461534.5908995,
+    "seen": 1796462230.8125188,
+    "ast_hash": "476176a6647600a197be3b8f519fcf87",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-2018.log.txt": {
+    "mtime": 1796461459.6170592,
+    "seen": 1796462230.8125188,
+    "ast_hash": "98c8ce45c10e15424a7f29294fe8ae98",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-2018.runner.txt": {
+    "mtime": 1796461459.6186187,
+    "seen": 1796462230.81252,
+    "ast_hash": "ed493eee2894d4a25ae81b4089d84372",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-sales-2016.log.txt": {
+    "mtime": 1796461607.4838052,
+    "seen": 1796462230.812521,
+    "ast_hash": "421ca66f0269ce1923ac04dd8d5633c1",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-sales-2016.runner.txt": {
+    "mtime": 1796461607.4855647,
+    "seen": 1796462230.812522,
+    "ast_hash": "d544c354841137a47b3b9702f593756b",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-md-club-platinum-2008.log.txt": {
+    "mtime": 1796461611.8840618,
+    "seen": 1796462230.812522,
+    "ast_hash": "bd6f7956ececba16ea17e66147a88785",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-md-club-platinum-2008.runner.txt": {
+    "mtime": 1796461611.8888578,
+    "seen": 1796462230.8125231,
+    "ast_hash": "0fb291c8e25f74f18cc7ad9f23e19cbf",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-md-club-platinum.log.txt": {
+    "mtime": 1796461689.0602553,
+    "seen": 1796462230.812524,
+    "ast_hash": "b9ddfc0abadfa295f0eaf52be46200fd",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-md-club-platinum.runner.txt": {
+    "mtime": 1796461689.0626612,
+    "seen": 1796462230.812525,
+    "ast_hash": "dd689dc62ce99d4f7ab59ee784be2f0a",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-chiller-2019.log.txt": {
+    "mtime": 1796461680.8998606,
+    "seen": 1796462230.812525,
+    "ast_hash": "eb5cbf6f45c005e908852fdcd7b28cef",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-chiller-2019.runner.txt": {
+    "mtime": 1796461680.9016557,
+    "seen": 1796462230.812526,
+    "ast_hash": "5a0ed4b56e6fcda54ff1c612508c36e8",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-ra-2020.runner.txt": {
+    "mtime": 1796462485.6748378,
+    "seen": 1796462965.090137,
+    "ast_hash": "3fc0e57237d11dc5f7e1aa88fac9c51e",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-vrv-2017.log.txt": {
+    "mtime": 1796461755.1263342,
+    "seen": 1796462230.8125281,
+    "ast_hash": "608708cfa05a09f1a2e84c5a82f0ec47",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-vrv-2017.runner.txt": {
+    "mtime": 1796461755.1278234,
+    "seen": 1796462230.8125288,
+    "ast_hash": "339f94c676629f5d1295c74ff636c98d",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-vrv-2023.log.txt": {
+    "mtime": 1796461826.6014934,
+    "seen": 1796462230.8125298,
+    "ast_hash": "87c17d35bf8ab2c460e73c21e8ccb10d",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-vrv-2023.runner.txt": {
+    "mtime": 1796461826.603415,
+    "seen": 1796462230.812531,
+    "ast_hash": "3b49cf41148e440e272a5b9d51315570",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-power-of-excellence-second-2008.runner.txt": {
+    "mtime": 1796462590.3995273,
+    "seen": 1796462965.090144,
+    "ast_hash": "2f42f3fa14b6d14d47c08653e1b0df74",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-quality-effort-vrv.log.txt": {
+    "mtime": 1796461893.4824712,
+    "seen": 1796462230.812534,
+    "ast_hash": "62f9826f1c7202dc9ad7ee6107c6274a",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-quality-effort-vrv.runner.txt": {
+    "mtime": 1796461893.4841301,
+    "seen": 1796462230.812535,
+    "ast_hash": "554e350d64965dcf649969bbd03b579c",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2014.runner.txt": {
+    "mtime": 1796461827.3728569,
+    "seen": 1796462230.812536,
+    "ast_hash": "3dd2cd27cafb188e87db930d7e14b58d",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2015.log.txt": {
+    "mtime": 1796462660.042358,
+    "seen": 1796462965.0901492,
+    "ast_hash": "9bf98e1d649897a3ada6ab9a5d1d2630",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2015.runner.txt": {
+    "mtime": 1796462660.04619,
+    "seen": 1796462965.0901499,
+    "ast_hash": "7294b88c238e41927327c26559efed4a",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2016.log.txt": {
+    "mtime": 1796461967.0807092,
+    "seen": 1796462230.8125381,
+    "ast_hash": "0e08cd91184d623508a024c728466e16",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2016.runner.txt": {
+    "mtime": 1796461967.0830784,
+    "seen": 1796462230.8125389,
+    "ast_hash": "b2d7478d3c1f18aa9264b54a8d838089",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-south-chiller-2021.runner.txt": {
+    "mtime": 1796462741.5493407,
+    "seen": 1796462965.090153,
+    "ast_hash": "c242826127e4e8988f2dd9e84a41f2f1",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-turnover-2023.log.txt": {
+    "mtime": 1796462036.5360289,
+    "seen": 1796462230.812541,
+    "ast_hash": "26b53a1b41a04fa07409d36aeedde66e",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-turnover-2023.runner.txt": {
+    "mtime": 1796462036.5378292,
+    "seen": 1796462230.812542,
+    "ast_hash": "0591784868a4133b0b228e4567a7bccb",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-project-management-2019.log.txt": {
+    "mtime": 1796462797.1265452,
+    "seen": 1796462965.090156,
+    "ast_hash": "5311efab6fc2e184f40bbe950c2b192f",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-project-management-2019.runner.txt": {
+    "mtime": 1796462797.1289937,
+    "seen": 1796462965.090157,
+    "ast_hash": "9b1eb984417786f85673eea734c3d55f",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-sales-2009.log.txt": {
+    "mtime": 1796462129.2164857,
+    "seen": 1796462230.812545,
+    "ast_hash": "2a5df4ef8d3993a5e948913abbd207a0",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-sales-2009.runner.txt": {
+    "mtime": 1796462129.219724,
+    "seen": 1796462230.812546,
+    "ast_hash": "4b744d4b2ea2489025620e8a31b42482",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-sales-udaan.log.txt": {
+    "mtime": 1796462194.4329839,
+    "seen": 1796462230.812547,
+    "ast_hash": "d0d10d086d4582aa5cb1f64433ce3486",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-sales-udaan.runner.txt": {
+    "mtime": 1796462194.4348397,
+    "seen": 1796462230.8125482,
+    "ast_hash": "c55dfae316cb03243a0aab57ceb1d3c2",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/mahindra-safety-2026.log.txt": {
+    "mtime": 1796462203.2781594,
+    "seen": 1796462230.812549,
+    "ast_hash": "21ee24124391645e5a04d5372634341c",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/mahindra-safety-2026.runner.txt": {
+    "mtime": 1796462203.280039,
+    "seen": 1796462230.8125498,
+    "ast_hash": "7cf22e4e61b76a9cfd7f812a36ce1792",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-chiller-2021.studio.webp": {
+    "mtime": 1796461223.258517,
+    "seen": 1796462230.812599,
+    "ast_hash": "d232b17180f205d01d3d0cac40998665",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-vrv-2010.studio.webp": {
+    "mtime": 1796461298.895576,
+    "seen": 1796462230.8126001,
+    "ast_hash": "1c749968c06ccd384d42b0eb24048da9",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-vrv-2011.studio.webp": {
+    "mtime": 1796461371.4662323,
+    "seen": 1796462230.812601,
+    "ast_hash": "4120ff008d7ac7c51aa344513b5ed5a5",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-chiller-sales-2023.studio.webp": {
+    "mtime": 1796461381.8664424,
+    "seen": 1796462230.812601,
+    "ast_hash": "20466812411182fced6813dbf6f22e2e",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-2014.studio.webp": {
+    "mtime": 1796461529.77135,
+    "seen": 1796462230.812602,
+    "ast_hash": "1d5ea6fc3015f5c22051dfb1ace7f222",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-2018.studio.webp": {
+    "mtime": 1796461455.3687785,
+    "seen": 1796462230.812603,
+    "ast_hash": "e952c4b06796ed4bee618458b822af1d",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-highest-vrv-sales-2016.studio.webp": {
+    "mtime": 1796461602.8416212,
+    "seen": 1796462230.812604,
+    "ast_hash": "021112198519c7ad3960dc6f5bf65483",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-md-club-platinum-2008.studio.webp": {
+    "mtime": 1796461603.5880513,
+    "seen": 1796462230.812604,
+    "ast_hash": "991b99739518c2f989195eface3eafa8",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-md-club-platinum.studio.webp": {
+    "mtime": 1796461685.156199,
+    "seen": 1796462230.812605,
+    "ast_hash": "83f86551be4f3ef74d8c3940af80bfaa",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-chiller-2019.studio.webp": {
+    "mtime": 1796461676.9238749,
+    "seen": 1796462230.8126059,
+    "ast_hash": "9df75a40e8d45a6de7eba52d646ab9c2",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-vrv-2017.studio.webp": {
+    "mtime": 1796461751.4756649,
+    "seen": 1796462230.812607,
+    "ast_hash": "e6a5d13379e9254b58ac7104170f74f6",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-vrv-2023.studio.webp": {
+    "mtime": 1796461823.1688092,
+    "seen": 1796462230.812607,
+    "ast_hash": "23624e725fb8b6d81307aa7d5595f956",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-quality-effort-vrv.studio.webp": {
+    "mtime": 1796461890.0152209,
+    "seen": 1796462230.812608,
+    "ast_hash": "9dc02f6305ccdea492a534e2c00f42db",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2016.studio.webp": {
+    "mtime": 1796461962.523891,
+    "seen": 1796462230.812609,
+    "ast_hash": "d5cb400febdc8d63dc33f9e90771136e",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-turnover-2023.studio.webp": {
+    "mtime": 1796462032.5582118,
+    "seen": 1796462230.812609,
+    "ast_hash": "217e25aacefc8312cd365ca82bd6c126",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-sales-2009.studio.webp": {
+    "mtime": 1796462125.3576267,
+    "seen": 1796462230.812611,
+    "ast_hash": "0d8faf2581cb215110712d5f81b81389",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-sales-udaan.studio.webp": {
+    "mtime": 1796462191.1109567,
+    "seen": 1796462230.812612,
+    "ast_hash": "b2c742d5da33badff8a1e3cdf2b71e5e",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/mahindra-safety-2026.studio.webp": {
+    "mtime": 1796462199.1390376,
+    "seen": 1796462230.812613,
+    "ast_hash": "fa2150dc49d99327bac8cb3100c137f2",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-service-quality-2015.log.txt": {
+    "mtime": 1796462398.0718,
+    "seen": 1796462965.090115,
+    "ast_hash": "051cb06d5ce141c6ca8c1bdcb7dc2b60",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-ra-2020.log.txt": {
+    "mtime": 1796462485.6727676,
+    "seen": 1796462965.090137,
+    "ast_hash": "df14a07aa16fd8f3ece907d71c00771b",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-power-of-excellence-second-2008.log.txt": {
+    "mtime": 1796462590.394277,
+    "seen": 1796462965.090143,
+    "ast_hash": "83c4f5259b517e4a9d375cecaea9a535",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2014.log.txt": {
+    "mtime": 1796462568.2847018,
+    "seen": 1796462965.090147,
+    "ast_hash": "78666f8bbd0e01da049dc8da0def8629",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-south-chiller-2021.log.txt": {
+    "mtime": 1796462741.5456393,
+    "seen": 1796462965.090152,
+    "ast_hash": "229f638b878de3ae2db46e1023854e14",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-04.log.txt": {
+    "mtime": 1796462867.1785018,
+    "seen": 1796462965.090165,
+    "ast_hash": "71297662f465f4ac95b299a842e77a2e",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-05.log.txt": {
+    "mtime": 1796462943.6079686,
+    "seen": 1796462965.090166,
+    "ast_hash": "63fe24e050786d8cc466c4832937c796",
+    "semantic_hash": ""
+  },
+  "public/images/services/how-we-work/feat-06.log.txt": {
+    "mtime": 1796463016.6971674,
+    "seen": 1796463084.0741289,
+    "ast_hash": "f153b6007bf93ba6343eac6e0f975db6",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-chiller-2020.studio.webp": {
+    "mtime": 1796462325.7004495,
+    "seen": 1796462965.090219,
+    "ast_hash": "3fd286abbf430d09b156cc6efb1dc844",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-all-india-service-quality-2015.studio.webp": {
+    "mtime": 1796462393.5824287,
+    "seen": 1796462965.0902212,
+    "ast_hash": "951ba124c8edf792aaedddd84f96fa36",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-outstanding-ra-2020.studio.webp": {
+    "mtime": 1796462478.7585378,
+    "seen": 1796462965.090231,
+    "ast_hash": "ea99228f1ed93c97e0e530b21f98a285",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-power-of-excellence-second-2008.studio.webp": {
+    "mtime": 1796462584.1911745,
+    "seen": 1796462965.090234,
+    "ast_hash": "9c95f4bb5f41034fbe011442df04e459",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2014.studio.webp": {
+    "mtime": 1796462563.9635863,
+    "seen": 1796462965.090236,
+    "ast_hash": "b4f22236b80e77600be06ee73ee1030a",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-service-quality-2015.studio.webp": {
+    "mtime": 1796462654.5074043,
+    "seen": 1796462965.090236,
+    "ast_hash": "638986a82cde429e30d70a3d710efdbe",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-south-chiller-2021.studio.webp": {
+    "mtime": 1796462737.7099383,
+    "seen": 1796462965.0902379,
+    "ast_hash": "dc6a6ac79b7474cfba2d066df88d6c30",
+    "semantic_hash": ""
+  },
+  "public/images/awards/_studio/daikin-vrv-project-management-2019.studio.webp": {
+    "mtime": 1796462793.9780788,
+    "seen": 1796462965.090241,
+    "ast_hash": "136d69853ed6a16fa9e5b8fb17abad72",
+    "semantic_hash": ""
+  },
+  "public/images/blog/commercial-central-plant-questions-to-ask.webp": {
+    "mtime": 1796462754.6168928,
+    "seen": 1796462965.0902689,
+    "ast_hash": "91bb924c1de63820381de9330157f57b",
+    "semantic_hash": ""
+  },
+  "public/images/blog/cut-summer-power-bills-without-sacrificing-comfort.webp": {
+    "mtime": 1796462654.570238,
+    "seen": 1796462965.09027,
+    "ast_hash": "4ecc3d64e1c57c7b24f5d0e71d79e0a2",
+    "semantic_hash": ""
+  },
+  "public/images/blog/filter-hygiene-checklist-for-facility-teams.webp": {
+    "mtime": 1796462683.3217325,
+    "seen": 1796462965.090271,
+    "ast_hash": "60f0cf25e966f714cb6fe8254c39c63f",
+    "semantic_hash": ""
+  },
+  "public/images/blog/five-signs-your-amc-is-saving-you-money.webp": {
+    "mtime": 1796462500.9908557,
+    "seen": 1796462965.090271,
+    "ast_hash": "c0e619d30685b3a5a3fe425af1c487a8",
+    "semantic_hash": ""
+  },
+  "public/images/blog/green-cooling-choices-that-actually-scale.webp": {
+    "mtime": 1796462481.2421582,
+    "seen": 1796462965.090272,
+    "ast_hash": "70547c555edb5bab44be6efe22f7966a",
+    "semantic_hash": ""
+  },
+  "public/images/blog/hospital-hvac-why-air-changes-matter.webp": {
+    "mtime": 1796462599.7697566,
+    "seen": 1796462965.0902731,
+    "ast_hash": "970efb90a4044f1fd2a809281c7b8d18",
+    "semantic_hash": ""
+  },
+  "public/images/blog/how-to-size-ac-tonnage-for-your-space.webp": {
+    "mtime": 1796462457.1462464,
+    "seen": 1796462965.090276,
+    "ast_hash": "a47992a376368234c12f90ca9806c303",
+    "semantic_hash": ""
+  },
+  "public/images/blog/it-park-cooling-uptime-playbook.webp": {
+    "mtime": 1796462550.183473,
+    "seen": 1796462965.0902772,
+    "ast_hash": "accf04be686878afc5443a6b358319ff",
+    "semantic_hash": ""
+  },
+  "public/images/blog/pharma-cleanrooms-hvac-basics.webp": {
+    "mtime": 1796462701.1276355,
+    "seen": 1796462965.0902772,
+    "ast_hash": "65b68d735ba5a9606e360df3c49afed6",
+    "semantic_hash": ""
+  },
+  "public/images/blog/quiet-comfort-design-tips-for-hospitality.webp": {
+    "mtime": 1796462963.9342246,
+    "seen": 1796462965.090278,
+    "ast_hash": "87244894fab2717e9ca8fa20f6c2503f",
+    "semantic_hash": ""
+  },
+  "public/images/blog/refrigerant-stewardship-for-south-india-operators.webp": {
+    "mtime": 1796462963.719763,
+    "seen": 1796462965.0902789,
+    "ast_hash": "632a2bc582903d5dd78f876c20e900dc",
+    "semantic_hash": ""
+  },
+  "public/images/blog/retail-mall-comfort-during-rush-hours.webp": {
+    "mtime": 1796462616.1265712,
+    "seen": 1796462965.0902798,
+    "ast_hash": "4f8f927a78cc51c5b30606246c3ce472",
+    "semantic_hash": ""
+  },
+  "public/images/blog/vrv-vs-split-acs-for-large-homes.webp": {
+    "mtime": 1796462552.3210468,
+    "seen": 1796462965.090281,
+    "ast_hash": "4275d86fac4b8e80f3789189f4154607",
+    "semantic_hash": ""
+  },
+  "public/images/blog/when-to-replace-vs-repair-your-outdoor-unit.webp": {
+    "mtime": 1796462754.6145341,
+    "seen": 1796462965.090281,
+    "ast_hash": "c1bf88bc4e3a26951c7b302e72f3193d",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1795867225.6631713,
+    "seen": 1796456500.6575959,
+    "ast_hash": "bdcad2b6c46ff9f5642c2841a44806b2",
     "semantic_hash": ""
   }
 }

@@ -36,6 +36,20 @@ If both Blob and R2 settings exist, R2 wins. Leave the `R2_*` variables unset on
    3. Run `POST /api/cms/seed` with the `x-seed-secret` header set to `SEED_SECRET` (or `PAYLOAD_SECRET`). The first run takes a few minutes. The seed is safe to run again. Existing edits are kept unless you add `?force=1`.
 3. Open `/admin/create-first-user` and create the first administrator.
 
+## After the awards region migration
+
+Merge includes `20261205_143000_award_regions` (new award categories, BNI removed, rows remapped). The Vercel build applies it automatically.
+
+Then from a local checkout with production `DATABASE_URL` + Blob token:
+
+```bash
+npm run seed:cms
+# or with photo refresh after studio image updates:
+# POST /api/cms/seed?force=1  (with x-seed-secret)
+```
+
+`seedShared` updates existing awards’ category/order/copy, deletes BNI rows, and with `force` refreshes award photos from `public/images/awards`.
+
 ## Everyday changes
 
 - Content edits happen in `/admin` and show up on the site straight away.

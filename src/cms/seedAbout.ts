@@ -311,33 +311,81 @@ export async function seedShared({ force = false }: SeedOptions = {}) {
     testimonials += 1;
   }
 
+  // Drop retired BNI (and similar) awards so CMS matches the public catalogue.
+  {
+    const retired = await payload.find({
+      collection: "awards",
+      where: {
+        or: [
+          { title: { contains: "BNI" } },
+          { title: { contains: "Best Referral Quality" } },
+        ],
+      },
+      limit: 50,
+      depth: 0,
+      overrideAccess: true,
+      pagination: false,
+    });
+    for (const doc of retired.docs) {
+      await payload.delete({
+        collection: "awards",
+        id: doc.id,
+        overrideAccess: true,
+      });
+    }
+  }
+
   for (const [index, item] of content.awards.section.items.entries()) {
-    if (
-      await exists(payload, "awards", {
+    const fields = {
+      title: item.title,
+      year: item.year,
+      category: item.category,
+      presenter: item.presenter,
+      event: item.event,
+      scope: item.scope,
+      recipient: item.recipient,
+      citation: item.citation,
+      description: item.description,
+      order: (index + 1) * 10,
+    };
+    const found = await payload.find({
+      collection: "awards",
+      where: {
         title: { equals: item.title },
         year: { equals: item.year },
         scope: { equals: item.scope },
-      })
-    ) {
+      },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    });
+    const current = found.docs[0];
+
+    if (current) {
+      // Keep CMS fields in sync. Refresh the photo when missing, or when force-seeding
+      // after studio image updates.
+      const needsPhoto = force || !current.image?.media;
+      const media = needsPhoto
+        ? await ensureMedia(payload, item.image, item.alt)
+        : null;
+      await payload.update({
+        collection: "awards",
+        id: current.id,
+        data:
+          media != null
+            ? { ...fields, image: { media, alt: item.alt } }
+            : fields,
+        overrideAccess: true,
+      });
+      awards += 1;
       continue;
     }
+
     const media = await ensureMedia(payload, item.image, item.alt);
     if (!media) continue;
     await payload.create({
       collection: "awards",
-      data: {
-        title: item.title,
-        year: item.year,
-        category: item.category,
-        presenter: item.presenter,
-        event: item.event,
-        scope: item.scope,
-        recipient: item.recipient,
-        citation: item.citation,
-        description: item.description,
-        image: { media, alt: item.alt },
-        order: (index + 1) * 10,
-      },
+      data: { ...fields, image: { media, alt: item.alt } },
       overrideAccess: true,
     });
     awards += 1;
