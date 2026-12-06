@@ -30,6 +30,7 @@ import {
   type Doc,
 } from "./docs";
 import { parseMarkupLines, toMarkupLines, type MarkupPart } from "./markup";
+import { mediaUrl } from "./mediaUrl";
 import { resolveContent } from "./resolve";
 
 export type AboutContent = {
@@ -86,7 +87,7 @@ type MemberWithDivision = HierarchicalMember & { division: string };
 
 function mapMember(doc: Doc): MemberWithDivision | null {
   const name = asString(doc.name);
-  const photo = asString(asDoc(doc.photo).url);
+  const photo = mediaUrl(doc.photo);
   const division = asString(doc.division);
   if (!name || !photo || !division) return null;
   return {

@@ -1,5 +1,7 @@
 /** Small, defensive accessors for untyped Payload documents. */
 
+import { mediaUrl } from "./mediaUrl";
+
 export type Doc = Record<string, unknown>;
 
 export function asDoc(value: unknown): Doc {
@@ -39,7 +41,7 @@ export function asImage(
 ): { src: string; alt: string } {
   const group = asDoc(value);
   const media = asDoc(group.media);
-  const src = asString(media.url);
+  const src = mediaUrl(media);
   if (!src) return { src: fallback.src, alt: asString(group.alt) ?? fallback.alt };
   return {
     src,

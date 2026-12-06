@@ -189,7 +189,8 @@ export default buildConfig({
       ? [
           vercelBlobStorage({
             collections: {
-              media: true,
+              // Serve files from the Blob CDN URL instead of streaming through a Payload function.
+              media: { disablePayloadAccessControl: true },
             },
             token: blobToken,
             // Upload straight from the browser: Vercel functions reject request bodies over 4.5 MB.
