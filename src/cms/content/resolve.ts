@@ -1,4 +1,5 @@
 import { getCmsMode, shouldPreferCms, shouldQueryCms } from "../mode";
+import { mediaUrl } from "./mediaUrl";
 
 /**
  * Resolve page content for the marketing site.
@@ -49,8 +50,9 @@ export function mediaToImage(
   media: MediaLike,
   fallback: { src: string; alt: string },
 ): { src: string; alt: string } {
-  if (media && typeof media === "object" && media.url) {
-    return { src: media.url, alt: media.alt?.trim() || fallback.alt };
+  const src = mediaUrl(media);
+  if (src && media && typeof media === "object") {
+    return { src, alt: media.alt?.trim() || fallback.alt };
   }
   return fallback;
 }

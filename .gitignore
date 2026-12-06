@@ -79,6 +79,7 @@ website-refs/
 # Keep seed-cms.ts tracked; ignore one-off local generators under scripts/
 /scripts/*
 !/scripts/seed-cms.ts
+!/scripts/gen-static-media-manifest.mjs
 
 # Temp imports / staging
 .tmp/

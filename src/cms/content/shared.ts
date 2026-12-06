@@ -19,6 +19,7 @@ import {
 import { getPayloadClient } from "../getPayloadClient";
 import { CMS_TAGS } from "../tags";
 import { asArray, asDoc, asImage, asString, mapList, pick, type Doc } from "./docs";
+import { mediaUrl } from "./mediaUrl";
 import { resolveContent } from "./resolve";
 
 /** Sections shared by the home page and /about. */
@@ -40,7 +41,7 @@ export function staticSharedContent(): SharedContent {
 }
 
 function urlOf(value: unknown): string | undefined {
-  return asString(asDoc(value).url);
+  return mediaUrl(value);
 }
 
 function mapTestimonial(doc: Doc): Testimonial | null {
@@ -60,7 +61,7 @@ function mapTestimonial(doc: Doc): Testimonial | null {
     badge: asString(doc.badge),
     documentUrl: urlOf(doc.document),
     documentLabel: asString(doc.documentLabel),
-    image: asString(photo.url),
+    image: mediaUrl(photo),
     imageAlt: asString(photo.alt) ?? name,
   };
 }
