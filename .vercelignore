@@ -1,7 +1,8 @@
 terminal-industries-clone
 website-refs
 /assets
-scripts
+/scripts/*
+!/scripts/gen-static-media-manifest.mjs
 .agents
 .cursor
 graphify-out
