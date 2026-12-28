@@ -10,7 +10,7 @@ import { formSection } from "@/data/homepage";
 import { CONTACT_ICONS } from "@/lib/assets/localPaths";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import { cleanList, mediaToImage, resolveContent } from "./resolve";
 import type { ContactContent, ContactWayCard } from "./types";
 
@@ -232,7 +232,7 @@ async function fetchContactFromCms(): Promise<ContactContent | null> {
   };
 }
 
-const loadCachedContact = unstable_cache(fetchContactFromCms, ["cms-contact"], {
+const loadCachedContact = unstable_cache(fetchContactFromCms, ["cms-contact", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.contact, CMS_TAGS.media],
   revalidate: false,
 });

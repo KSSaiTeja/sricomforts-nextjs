@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { blogCategories, blogPosts, type BlogCategory, type BlogPost } from "@/data/blog";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import { hasLexicalContent } from "./lexical";
 import { mediaToImage, resolveContent } from "./resolve";
 import type { BlogContent } from "./types";
@@ -84,7 +84,7 @@ async function fetchBlogFromCms(): Promise<BlogContent | null> {
   return { categories, posts };
 }
 
-const loadCachedBlog = unstable_cache(fetchBlogFromCms, ["cms-blog"], {
+const loadCachedBlog = unstable_cache(fetchBlogFromCms, ["cms-blog", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.blog, CMS_TAGS.media],
   revalidate: false,
 });

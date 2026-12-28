@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import { asDoc, asString } from "./docs";
 import { resolveContent } from "./resolve";
 
@@ -59,7 +59,7 @@ async function fetchSeoFromCms(): Promise<SeoMap | null> {
   return map;
 }
 
-const loadCachedSeo = unstable_cache(fetchSeoFromCms, ["cms-seo"], {
+const loadCachedSeo = unstable_cache(fetchSeoFromCms, ["cms-seo", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.seo],
   revalidate: false,
 });

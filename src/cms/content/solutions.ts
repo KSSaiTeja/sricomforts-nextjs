@@ -7,7 +7,7 @@ import {
 } from "@/data/solutions";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import { asArray, asDoc, asImage, asString, mapList, pick, textRows, type Doc } from "./docs";
 import { resolveContent } from "./resolve";
 
@@ -140,7 +140,7 @@ async function fetchSolutionPageFromCms(slug: string): Promise<SolutionPageData 
   return mapSolutionDoc(doc, fallback);
 }
 
-const loadCachedSolutionPage = unstable_cache(fetchSolutionPageFromCms, ["cms-solution-page"], {
+const loadCachedSolutionPage = unstable_cache(fetchSolutionPageFromCms, ["cms-solution-page", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.solutions, CMS_TAGS.media],
   revalidate: false,
 });

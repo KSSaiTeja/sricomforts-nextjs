@@ -13,7 +13,7 @@ import {
 import { useHorizontalDragScroll } from "@/hooks/useHorizontalDragScroll";
 import styles from "./awards-achievements.module.css";
 
-function LaurelBadge({ year }: { year: string }) {
+function LaurelBadge() {
   return (
     <div className={styles.laurel} aria-hidden>
       <svg
@@ -49,7 +49,6 @@ function LaurelBadge({ year }: { year: string }) {
           fill="var(--color-brand-primary)"
         />
       </svg>
-      <span className={`body-6 ${styles.laurelYear}`}>{year}</span>
     </div>
   );
 }
@@ -64,7 +63,7 @@ function AwardCard({ item, index }: { item: AwardItem; index: number }) {
           <span className={`label-5 ${styles.awardIndex}`}>{order}</span>
           <span className={styles.awardCategory}>{item.category}</span>
         </div>
-        <LaurelBadge year={item.year} />
+        <LaurelBadge />
       </div>
 
       <div className={styles.awardImageWrapper}>

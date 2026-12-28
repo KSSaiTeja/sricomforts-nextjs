@@ -23,7 +23,7 @@ import {
 } from "@/data/productCatalog";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import {
   asArray,
   asDoc,
@@ -300,7 +300,7 @@ async function fetchHomeFromCms(): Promise<HomeContent | null> {
   };
 }
 
-const loadCachedHome = unstable_cache(fetchHomeFromCms, ["cms-home"], {
+const loadCachedHome = unstable_cache(fetchHomeFromCms, ["cms-home", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.home, CMS_TAGS.media],
   revalidate: false,
 });

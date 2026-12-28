@@ -18,7 +18,7 @@ import {
 } from "@/data/teamHierarchy";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import {
   asArray,
   asDoc,
@@ -215,7 +215,7 @@ async function fetchAboutFromCms(): Promise<AboutContent | null> {
   };
 }
 
-const loadCachedAbout = unstable_cache(fetchAboutFromCms, ["cms-about"], {
+const loadCachedAbout = unstable_cache(fetchAboutFromCms, ["cms-about", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.about, CMS_TAGS.media],
   revalidate: false,
 });

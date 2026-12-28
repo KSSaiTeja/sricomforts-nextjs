@@ -17,3 +17,11 @@ export const CMS_TAGS = {
 } as const;
 
 export type CmsTag = (typeof CMS_TAGS)[keyof typeof CMS_TAGS];
+
+/**
+ * Part of every CMS `unstable_cache` key. Vercel keeps the data cache across
+ * deployments, so without this a new deploy keeps serving entries built by old
+ * code (e.g. stale media URLs). Each deployment fetches fresh once, then caches.
+ */
+export const CMS_CACHE_VERSION =
+  process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "local";

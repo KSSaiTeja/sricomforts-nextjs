@@ -77,20 +77,6 @@ export const awardsSection = {
   titleTrail: "Journey.",
   items: [
     {
-      id: "mahindra-national-safety-week-2026",
-      year: "2026",
-      title: "National Safety Day & Week Best Performance Award",
-      presenter: "Mahindra University",
-      event: "55th National Safety Day & Week Celebrations",
-      scope: "Safety Excellence",
-      category: "National Awards",
-      recipient: "Sri Comfort Air Products & Services",
-      citation: "55th National Safety Day & Week Celebrations — Best Performance Award, Year 2026",
-      description: "Presented to Sri Comfort Air Products & Services in appreciation of excellent performance in maintaining health, safety and environmental management standards, achieving 1 million+ safe man-hours without lost-time injury till 11 March 2026.",
-      image: "/images/awards/mahindra-safety-2026.webp",
-      alt: "Mahindra University 55th National Safety Day & Week Celebrations Best Performance Award 2026 trophy",
-    },
-    {
       id: "all-india-highest-chiller-sales-2021",
       year: "2021",
       title: "All India Highest Chiller Sales Award",
