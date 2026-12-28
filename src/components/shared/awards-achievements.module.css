@@ -416,13 +416,6 @@
   transition: transform 0.45s var(--ease-out);
 }
 
-.laurelYear {
-  margin: 0.1rem 0 0;
-  color: var(--awards-ink);
-  letter-spacing: 0.12em;
-  line-height: 1 !important;
-}
-
 .awardCopy {
   padding-top: 0;
   min-width: 0;

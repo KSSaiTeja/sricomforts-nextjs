@@ -8,7 +8,7 @@ import {
   staticSiteChrome,
 } from "./mapSiteChrome";
 import { getCmsMode, shouldPreferCms, shouldQueryCms } from "./mode";
-import { CMS_TAGS } from "./tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "./tags";
 import type { SiteChromeData } from "./types";
 
 async function fetchSiteChromeFromCms(): Promise<Partial<SiteChromeData> | null> {
@@ -41,7 +41,7 @@ async function fetchSiteChromeFromCms(): Promise<Partial<SiteChromeData> | null>
 
 const getCachedCmsChrome = unstable_cache(
   async () => fetchSiteChromeFromCms(),
-  ["cms-site-chrome"],
+  ["cms-site-chrome", CMS_CACHE_VERSION],
   {
     tags: [
       CMS_TAGS.siteChrome,

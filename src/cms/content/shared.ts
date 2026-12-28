@@ -17,7 +17,7 @@ import {
 } from "@/data/testimonials";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import { asArray, asDoc, asImage, asString, mapList, pick, type Doc } from "./docs";
 import { mediaUrl } from "./mediaUrl";
 import { resolveContent } from "./resolve";
@@ -186,7 +186,7 @@ async function fetchSharedFromCms(): Promise<SharedContent | null> {
   };
 }
 
-const loadCachedShared = unstable_cache(fetchSharedFromCms, ["cms-shared"], {
+const loadCachedShared = unstable_cache(fetchSharedFromCms, ["cms-shared", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.shared, CMS_TAGS.media],
   revalidate: false,
 });

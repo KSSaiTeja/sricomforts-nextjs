@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { getServicePage, type ServicePageData } from "@/data/services";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import { asArray, asDoc, asImage, asString, mapList, pick, textRows, type Doc } from "./docs";
 import { resolveContent } from "./resolve";
 
@@ -111,7 +111,7 @@ async function fetchServicePageFromCms(slug: string): Promise<ServicePageData | 
   return mapServiceDoc(doc, fallback);
 }
 
-const loadCachedServicePage = unstable_cache(fetchServicePageFromCms, ["cms-service-page"], {
+const loadCachedServicePage = unstable_cache(fetchServicePageFromCms, ["cms-service-page", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.services, CMS_TAGS.media],
   revalidate: false,
 });

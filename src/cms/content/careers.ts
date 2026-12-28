@@ -13,7 +13,7 @@ import {
 } from "@/data/careers";
 
 import { getPayloadClient } from "../getPayloadClient";
-import { CMS_TAGS } from "../tags";
+import { CMS_CACHE_VERSION, CMS_TAGS } from "../tags";
 import { cleanList, mediaToImage, resolveContent } from "./resolve";
 import type { CareersContent } from "./types";
 
@@ -135,7 +135,7 @@ async function fetchCareersFromCms(): Promise<CareersContent | null> {
   };
 }
 
-const loadCachedCareers = unstable_cache(fetchCareersFromCms, ["cms-careers"], {
+const loadCachedCareers = unstable_cache(fetchCareersFromCms, ["cms-careers", CMS_CACHE_VERSION], {
   tags: [CMS_TAGS.careers, CMS_TAGS.media],
   revalidate: false,
 });
